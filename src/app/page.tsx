@@ -35,7 +35,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -85,13 +85,13 @@ const thematicIcons: { [key: string]: React.ElementType } = {
   'velocidad-sedimentacion': AlignVerticalSpaceAround,
   'conteo-leucocitario': UsersRound,
   'contadores-automaticos': CircuitBoard,
-  'reactivos-peligrosos': Biohazard, // Placeholder, no specific icon in request, using Biohazard
+  'reactivos-peligrosos': Biohazard, 
   'estabilidad-muestras': ThermometerSnowflake,
-  'parametros-hematologicos': ListChecks, // Placeholder
+  'parametros-hematologicos': ListChecks, 
   'tecnologia-contadores': Cog, 
   'valores-alerta': BellRing, 
   'interpretacion-hemograma': BarChart3, 
-  'simuladores-interactivos': BrainCircuit, // Placeholder
+  'simuladores-interactivos': BrainCircuit, 
 };
 
 function AppLogo() {
@@ -1084,17 +1084,6 @@ export default function HomeApp() {
           </SidebarContent>
           <SidebarFooter className="border-t border-sidebar-border pt-2">
             <SidebarMenu>
-              <SidebarMenuItem>
-                 <a 
-                    href="https://placehold.co/hematologia_basica.pdf" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-none ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0"
-                  >
-                  <Download className="h-5 w-5" />
-                  <span>Descargar Guía PDF</span>
-                 </a>
-              </SidebarMenuItem>
                  {isFirebaseInitialized && !authLoading && !user && (
                     <SidebarMenuItem>
                         <SidebarMenuButton onClick={handleSignInWithGoogle} tooltip="Iniciar Sesión">
