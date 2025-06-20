@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AlertTriangle, Info, Syringe, TestTubeDiagonal, Dna, Microscope, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, CircuitBoard, Gauge, ShieldCheck, Droplet, ThermometerSnowflake, ListChecks, Cog, BellRing, BarChart3, BrainCircuit } from 'lucide-react';
+import { DifferentialCounter } from '@/components/hematogo/differential-counter';
 
 export interface ThematicSection {
   id: string;
@@ -142,7 +143,7 @@ export const thematicSectionsData: ThematicSection[] = [
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="font-semibold" colSpan={4}>Serie Roja</TableHead>
+                  <TableHead className="font-semibold text-center" colSpan={4}>Serie Roja</TableHead>
                 </TableRow>
                 <TableRow>
                   <TableHead className="font-medium">Grupo Etario</TableHead>
@@ -166,7 +167,7 @@ export const thematicSectionsData: ThematicSection[] = [
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="font-semibold" colSpan={4}>Índices Eritrocitarios</TableHead>
+                  <TableHead className="font-semibold text-center" colSpan={4}>Índices Eritrocitarios</TableHead>
                 </TableRow>
                 <TableRow>
                   <TableHead className="font-medium">Grupo Etario</TableHead>
@@ -181,7 +182,7 @@ export const thematicSectionsData: ThematicSection[] = [
                 <TableRow><TableCell>1 año a 4 años</TableCell><TableCell>75 – 87</TableCell><TableCell>22 – 33</TableCell><TableCell>32 – 36</TableCell></TableRow>
                 <TableRow><TableCell>5 años a 16 años</TableCell><TableCell>78 – 93</TableCell><TableCell>23 – 34</TableCell><TableCell>32 – 36</TableCell></TableRow>
                 <TableRow><TableCell>Adultos</TableCell><TableCell>82 – 96</TableCell><TableCell>28 – 33</TableCell><TableCell>32 – 36</TableCell></TableRow>
-                 <TableRow><TableCell colSpan={4}><strong>RDW (Amplitud de Distribución Eritrocitaria):</strong> 12 - 14 %; 39 - 46 fL (DE)</TableCell></TableRow>
+                 <TableRow><TableCell colSpan={4} className="text-center"><strong>RDW (Amplitud de Distribución Eritrocitaria):</strong> 12 - 14 %; 39 - 46 fL (DE)</TableCell></TableRow>
               </TableBody>
             </Table>
           </div>
@@ -190,7 +191,7 @@ export const thematicSectionsData: ThematicSection[] = [
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="font-semibold" colSpan={5}>Reticulocitos</TableHead>
+                  <TableHead className="font-semibold text-center" colSpan={5}>Reticulocitos</TableHead>
                 </TableRow>
                 <TableRow>
                   <TableHead className="font-medium">Grupo Etario</TableHead>
@@ -211,7 +212,7 @@ export const thematicSectionsData: ThematicSection[] = [
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="font-semibold" colSpan={2}>Recuento de Glóbulos Blancos</TableHead>
+                  <TableHead className="font-semibold text-center" colSpan={2}>Recuento de Glóbulos Blancos</TableHead>
                 </TableRow>
                 <TableRow>
                   <TableHead className="font-medium">Grupo Etario</TableHead>
@@ -227,12 +228,15 @@ export const thematicSectionsData: ThematicSection[] = [
               </TableBody>
             </Table>
           </div>
-
-          <h3 className={subHeadingStyle}>Intervalos de Referencia y Valores Críticos</h3>
+          
+          <h3 className={subHeadingStyle}>Piano de Conteo Diferencial Interactivo</h3>
           <p className={commonTextStyle}>
-            Los intervalos de referencia pueden variar ligeramente entre laboratorios, edad y sexo. Los valores críticos son aquellos que representan un riesgo inmediato para la vida del paciente y requieren notificación urgente.
+            Utiliza el siguiente simulador para practicar el conteo diferencial de leucocitos. Intenta contar hasta 100 células y observa los porcentajes.
           </p>
-          <Alert variant="default" className="bg-secondary border-secondary-foreground/30">
+          <DifferentialCounter />
+
+
+          <Alert variant="default" className="bg-secondary border-secondary-foreground/30 mt-8">
             <Info className="h-5 w-5 text-secondary-foreground" />
             <AlertTitle className="font-headline text-secondary-foreground">Importante</AlertTitle>
             <AlertDescription className="text-secondary-foreground/90">
