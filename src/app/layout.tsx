@@ -1,11 +1,12 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'HematoGO: Hematología UST 2025',
-  description: 'Guía interactiva para el estudio de la Hematología Clínica – UST 2025',
+  title: 'HematoGO: Guía de Hematología',
+  description: 'Guía interactiva para el estudio de la Hematología Clínica',
 };
 
 export default function RootLayout({

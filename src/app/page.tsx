@@ -23,14 +23,19 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Image from 'next/image';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Progress } from "@/components/ui/progress";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Label } from "@/components/ui/label"
+import { useToast } from "@/hooks/use-toast"
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
 import { glossaryTermsData, type GlossaryTerm } from '@/content/glossary-terms';
+import { hematologySearch } from '@/ai/flows/hematology-search-flow';
 
 type PageName = 
   | "inicio"
@@ -86,48 +91,172 @@ function AppLogo() {
       </svg>
       <div className="flex flex-col">
         <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
-        <p className="text-xs text-muted-foreground">UST 2025</p>
+        <p className="text-xs text-muted-foreground">Guía de Hematología</p>
       </div>
     </div>
   );
 }
 
+const phlebotomySteps = [
+  { id: "prep-1", title: "Verificación y Preparación Inicial", description: "Verificar la solicitud médica y los datos del paciente. Preparar todos los materiales: guantes, torniquete, antiséptico, tubos, gasas, curitas.", points: ["Solicitud verificada", "Paciente identificado", "Materiales listos"] },
+  { id: "prep-2", title: "Interacción con el Paciente", description: "Explicar el procedimiento al paciente y asegurar su comodidad y consentimiento.", points: ["Procedimiento explicado", "Paciente cómodo"] },
+  { id: "select-1", title: "Selección de Vena", description: "Colocar el torniquete (3-4 dedos por encima del sitio de punción, no más de 1 minuto). Palpar y seleccionar una vena adecuada (generalmente cefálica o basílica en fosa antecubital).", points: ["Torniquete aplicado", "Vena seleccionada"] },
+  { id: "select-2", title: "Asepsia", description: "Realizar la asepsia del sitio de punción con alcohol al 70% (movimiento circular del centro a la periferia). Dejar secar al aire.", points: ["Asepsia realizada", "Sitio seco"] },
+  { id: "punc-1", title: "Venopunción", description: "Fijar la vena con el pulgar. Realizar la venopunción con el bisel de la aguja hacia arriba, en un ángulo de 15-30°.", points: ["Vena fijada", "Aguja insertada correctamente"] },
+  { id: "recol-1", title: "Recolección de Tubos", description: "Conectar y llenar los tubos en el orden correcto. Invertir suavemente los tubos con aditivos 8-10 veces (NO agitar).", points: ["Tubos llenados en orden", "Tubos mezclados suavemente"] },
+  { id: "final-1", title: "Retirada", description: "Retirar el torniquete ANTES de retirar la aguja. Retirar la aguja con movimiento suave y aplicar presión inmediata con gasa estéril.", points: ["Torniquete retirado", "Aguja retirada, presión aplicada"] },
+  { id: "final-2", title: "Descarte y Etiquetado", description: "Descartar la aguja inmediatamente en contenedor para cortopunzantes. Etiquetar correctamente los tubos FRENTE al paciente. Colocar curita.", points: ["Aguja descartada", "Tubos etiquetados", "Curita colocada"] }
+];
+
+const sampleHemogramCase = {
+  patientInfo: "Paciente: Ana Gómez, 32 años. Motivo: Chequeo de rutina, refiere cansancio.",
+  results: [
+    { parameter: "Glóbulos Rojos (RBC)", value: "3.2 x10¹²/L", ref: "4.0-5.4", status: "Bajo" },
+    { parameter: "Hemoglobina (HGB)", value: "9.5 g/dL", ref: "12.0-16.0", status: "Bajo" },
+    { parameter: "Hematocrito (HCT)", value: "28 %", ref: "36-48", status: "Bajo" },
+    { parameter: "Volumen Corpuscular Medio (VCM)", value: "70 fL", ref: "80-100", status: "Bajo" },
+    { parameter: "Hemoglobina Corpuscular Media (HCM)", value: "25 pg", ref: "27-33", status: "Bajo" },
+    { parameter: "Conc. HCM (CHCM)", value: "30 g/dL", ref: "32-36", status: "Bajo" },
+    { parameter: "Ancho Dist. Eritrocitaria (ADE/RDW)", value: "18 %", ref: "11.5-14.5", status: "Alto" },
+    { parameter: "Leucocitos (WBC)", value: "7.5 x10⁹/L", ref: "4.5-11.0", status: "Normal" },
+    { parameter: "Neutrófilos", value: "60 %", ref: "40-75", status: "Normal" },
+    { parameter: "Linfocitos", value: "30 %", ref: "20-45", status: "Normal" },
+    { parameter: "Plaquetas (PLT)", value: "280 x10⁹/L", ref: "150-450", status: "Normal" },
+  ],
+  interpretations: [
+    { id: "interp1", text: "Hemograma normal, variaciones dentro de lo esperado." },
+    { id: "interp2", text: "Anemia microcítica hipocrómica, posiblemente ferropénica." },
+    { id: "interp3", text: "Anemia macrocítica, sugiere deficiencia de B12 o folato." },
+    { id: "interp4", text: "Leucocitosis con neutrofilia, posible infección bacteriana." },
+  ],
+  correctInterpretationId: "interp2",
+  explanation: "El caso presenta disminución de Glóbulos Rojos, Hemoglobina y Hematocrito, indicando anemia. El VCM y HCM bajos señalan que los glóbulos rojos son pequeños (microcíticos) y contienen menos hemoglobina de lo normal (hipocrómicos). El ADE (RDW) elevado indica anisocitosis (variación en el tamaño de los glóbulos rojos). Este perfil es característico de una anemia ferropénica (deficiencia de hierro)."
+};
+
+
 export default function HomeApp() {
   const [currentPage, setCurrentPage] = useState<PageName>("inicio");
   const [currentPageDetail, setCurrentPageDetail] = useState<CurrentPageDetail | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [searchResults, setSearchResults] = useState<{ type: string; item: any }[]>([]);
+  const [aiSearchResult, setAiSearchResult] = useState<string | null>(null);
+  const [isSearchingAI, setIsSearchingAI] = useState(false);
+  const { toast } = useToast();
 
-  const handleSearch = () => {
+  // Phlebotomy simulator state
+  const [currentPhlebotomyStep, setCurrentPhlebotomyStep] = useState(0);
+  const [phlebotomyStepsCompleted, setPhlebotomyStepsCompleted] = useState<boolean[]>(Array(phlebotomySteps.length).fill(false));
+  const phlebotomyProgress = (phlebotomyStepsCompleted.filter(Boolean).length / phlebotomySteps.length) * 100;
+
+  // Microhematocrit simulator state
+  const [microhematocritReading, setMicrohematocritReading] = useState("");
+  const [microhematocritFeedback, setMicrohematocritFeedback] = useState<string | null>(null);
+  const [showMicrohematocritAnswer, setShowMicrohematocritAnswer] = useState(false);
+  const correctMicrohematocritValue = 42; // Example correct value
+
+  // Hemogram simulator state
+  const [selectedInterpretation, setSelectedInterpretation] = useState<string | null>(null);
+  const [hemogramFeedback, setHemogramFeedback] = useState<string | null>(null);
+  const [showHemogramAnswer, setShowHemogramAnswer] = useState(false);
+
+
+  const handleSearch = async () => {
     if (!searchTerm.trim()) {
-      setSearchResults([]);
+      setAiSearchResult(null);
       return;
     }
-    const lowerSearchTerm = searchTerm.toLowerCase();
-    const themeResults = thematicSectionsData
-      .filter(section => 
-        section.title.toLowerCase().includes(lowerSearchTerm) ||
-        (typeof section.content === 'function' && typeof section.content() === 'string' && (section.content() as string).toLowerCase().includes(lowerSearchTerm)) // Basic content search
-      )
-      .map(item => ({ type: 'tema', item }));
-
-    const glossaryResults = glossaryTermsData
-      .filter(term => 
-        term.term.toLowerCase().includes(lowerSearchTerm) || 
-        term.definition.toLowerCase().includes(lowerSearchTerm)
-      )
-      .map(item => ({ type: 'glosario', item }));
-    
-    setSearchResults([...themeResults, ...glossaryResults]);
+    setIsSearchingAI(true);
+    setAiSearchResult(null);
+    try {
+      const result = await hematologySearch({ query: searchTerm });
+      setAiSearchResult(result.response);
+    } catch (error) {
+      console.error("AI search error:", error);
+      setAiSearchResult("Hubo un error al procesar tu búsqueda. Intenta de nuevo.");
+      toast({
+        variant: "destructive",
+        title: "Error en la búsqueda",
+        description: "No se pudo conectar con el asistente de IA.",
+      });
+    } finally {
+      setIsSearchingAI(false);
+    }
   };
+  
+  const resetPhlebotomySimulator = () => {
+    setCurrentPhlebotomyStep(0);
+    setPhlebotomyStepsCompleted(Array(phlebotomySteps.length).fill(false));
+  };
+
+  const handlePhlebotomyStepComplete = (index: number) => {
+    const newCompleted = [...phlebotomyStepsCompleted];
+    newCompleted[index] = true;
+    setPhlebotomyStepsCompleted(newCompleted);
+    if (index < phlebotomySteps.length - 1) {
+      setCurrentPhlebotomyStep(index + 1);
+      // Automatically open next accordion item
+      setTimeout(() => {
+        const nextTrigger = document.querySelector(`#phleb-item-${index + 1}-trigger`) as HTMLElement;
+        if (nextTrigger && nextTrigger.getAttribute('data-state') === 'closed') {
+          nextTrigger.click();
+        }
+        const currentTrigger = document.querySelector(`#phleb-item-${index}-trigger`) as HTMLElement;
+         if (currentTrigger && currentTrigger.getAttribute('data-state') === 'open') {
+          // currentTrigger.click(); // Optionally close current
+        }
+      }, 100);
+    } else {
+       toast({ title: "¡Simulación Completada!", description: "Has completado todos los pasos de la toma de muestra." });
+    }
+  };
+
+  const resetMicrohematocritSimulator = () => {
+    setMicrohematocritReading("");
+    setMicrohematocritFeedback(null);
+    setShowMicrohematocritAnswer(false);
+  };
+
+  const checkMicrohematocritReading = () => {
+    const userValue = parseFloat(microhematocritReading);
+    if (isNaN(userValue)) {
+      setMicrohematocritFeedback("Por favor, ingresa un valor numérico.");
+      return;
+    }
+    // Allow a small tolerance, e.g., +/- 2
+    if (userValue >= correctMicrohematocritValue - 2 && userValue <= correctMicrohematocritValue + 2) {
+      setMicrohematocritFeedback(`¡Correcto! El valor ${userValue}% está dentro del rango esperado. El valor de referencia es ${correctMicrohematocritValue}%.`);
+       toast({ title: "¡Lectura Correcta!", variant: "default", description: "Tu valor está en el rango esperado." });
+    } else if (userValue < correctMicrohematocritValue - 2) {
+      setMicrohematocritFeedback(`El valor ${userValue}% es demasiado bajo. Intenta de nuevo o revisa la respuesta. El valor de referencia es ${correctMicrohematocritValue}%.`);
+    } else {
+      setMicrohematocritFeedback(`El valor ${userValue}% es demasiado alto. Intenta de nuevo o revisa la respuesta. El valor de referencia es ${correctMicrohematocritValue}%.`);
+    }
+  };
+
+  const resetHemogramSimulator = () => {
+    setSelectedInterpretation(null);
+    setHemogramFeedback(null);
+    setShowHemogramAnswer(false);
+  };
+
+  const checkHemogramInterpretation = () => {
+    if (!selectedInterpretation) {
+      setHemogramFeedback("Por favor, selecciona una interpretación.");
+      return;
+    }
+    if (selectedInterpretation === sampleHemogramCase.correctInterpretationId) {
+      setHemogramFeedback("¡Interpretación Correcta! " + sampleHemogramCase.explanation);
+      toast({ title: "¡Interpretación Correcta!", description: "Buen trabajo analizando el caso.", variant: "default" });
+    } else {
+      setHemogramFeedback("Interpretación incorrecta. Revisa los datos e intenta de nuevo, o muestra la explicación.");
+    }
+  };
+
 
   const navigateTo = (page: PageName, detail: CurrentPageDetail | null = null) => {
     setCurrentPage(page);
     setCurrentPageDetail(detail);
     const mobileSidebarTrigger = document.querySelector('[data-sidebar="trigger"]') as HTMLElement;
     if (mobileSidebarTrigger && window.innerWidth < 768) {
-      // This attempts to close the sidebar if it's open by simulating a click on the trigger.
-      // Ensure your Sidebar component handles this correctly or provide a direct close function.
       const sheet = document.querySelector('[data-sidebar="sidebar"][data-mobile="true"]');
       if (sheet && sheet.getAttribute('data-state') === 'open') {
         mobileSidebarTrigger.click();
@@ -143,12 +272,12 @@ export default function HomeApp() {
             <Card className="shadow-xl">
               <CardHeader>
                 <CardTitle className="text-4xl font-headline text-primary">HematoGO</CardTitle>
-                <CardDescription className="text-lg">Guía interactiva para el estudio de la Hematología Clínica – UST 2025</CardDescription>
+                <CardDescription className="text-lg">Guía interactiva para el estudio de la Hematología Clínica</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <p className="text-lg leading-relaxed">
                   Esta aplicación está diseñada para ser tu compañera en el aprendizaje y la consulta rápida
-                  de los temas fundamentales de la hematología clínica, basada en la guía "Hematología Básica 2025"
+                  de los temas fundamentales de la hematología clínica, basada en la guía "Hematología Básica"
                   de la Universidad Santo Tomás.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -169,8 +298,8 @@ export default function HomeApp() {
                   <Button size="lg" variant="default" className="w-full justify-start text-left py-6" onClick={() => navigateTo("buscador")}>
                     <Search className="mr-3 h-6 w-6" />
                      <div>
-                      <p className="font-semibold">Buscador de Términos</p>
-                      <p className="text-sm font-normal text-primary-foreground/80">Encuentra información rápidamente.</p>
+                      <p className="font-semibold">Buscador IA de Términos</p>
+                      <p className="text-sm font-normal text-primary-foreground/80">Encuentra información con IA.</p>
                     </div>
                   </Button>
                   <Button size="lg" variant="default" className="w-full justify-start text-left py-6" onClick={() => navigateTo("simuladores")}>
@@ -248,43 +377,61 @@ export default function HomeApp() {
 
       case "buscador":
         return (
-          <PageContainer title="Buscador">
+          <PageContainer title="Buscador con IA HematoBot">
             <div className="flex space-x-2 mb-6">
               <Input 
                 type="search" 
-                placeholder="Buscar término o palabra clave..." 
+                placeholder="Pregunta a HematoBot sobre hematología..." 
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                 className="flex-grow"
-                aria-label="Campo de búsqueda"
+                aria-label="Campo de búsqueda IA"
               />
-              <Button onClick={handleSearch} aria-label="Buscar"><Search className="mr-2 h-4 w-4" /> Buscar</Button>
+              <Button onClick={handleSearch} disabled={isSearchingAI} aria-label="Buscar con IA">
+                {isSearchingAI ? <Sparkles className="mr-2 h-4 w-4 animate-spin" /> : <Search className="mr-2 h-4 w-4" />}
+                {isSearchingAI ? "Buscando..." : "Buscar"}
+              </Button>
             </div>
-            {searchResults.length > 0 ? (
-              <div className="space-y-4">
-                <h2 className="text-2xl font-semibold">Resultados ({searchResults.length}):</h2>
-                {searchResults.map((result, index) => (
-                  <Card key={index} className="shadow-sm">
-                    <CardHeader>
-                      <CardTitle 
-                        className="text-lg font-headline hover:text-primary cursor-pointer"
-                        onClick={() => {
-                          if (result.type === 'tema') navigateTo("detalle-tema", { id: result.item.id });
-                        }}
-                      >
-                        {result.item.title || result.item.term} ({result.type === 'tema' ? 'Tema' : 'Glosario'})
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground line-clamp-3">
-                        {result.type === 'tema' ? 'Sección temática.' : result.item.definition.replace(/<[^>]+>/g, '')}
-                      </p>
-                    </CardContent>
-                  </Card>
-                ))}
+
+            {isSearchingAI && (
+              <div className="space-y-3 text-center">
+                <Sparkles className="mx-auto h-12 w-12 text-primary animate-pulse" />
+                <p className="text-muted-foreground">HematoBot está pensando...</p>
               </div>
-            ) : (
-              searchTerm && <p>No se encontraron resultados para "{searchTerm}".</p>
+            )}
+
+            {aiSearchResult && !isSearchingAI && (
+              <Card className="shadow-lg">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-headline text-primary flex items-center gap-2">
+                    <Lightbulb /> Respuesta de HematoBot:
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {aiSearchResult.split('\n\n').map((paragraph, index) => (
+                    <p key={index} className="text-base leading-relaxed whitespace-pre-line">{paragraph}</p>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+             {!aiSearchResult && !isSearchingAI && searchTerm && (
+                <Alert>
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTitle>Sin Resultados</AlertTitle>
+                    <AlertDescription>
+                        HematoBot no encontró una respuesta para "{searchTerm}" o hubo un problema. Intenta con otra pregunta.
+                    </AlertDescription>
+                </Alert>
+            )}
+             {!aiSearchResult && !isSearchingAI && !searchTerm && (
+                <Alert variant="default" className="bg-primary/5 border-primary/20">
+                    <Info className="h-5 w-5 text-primary" />
+                    <AlertTitle className="text-primary font-headline">¿Qué quieres saber?</AlertTitle>
+                    <AlertDescription className="text-primary/80">
+                    Usa el buscador para preguntar a HematoBot sobre cualquier tema de hematología. Por ejemplo: "¿Qué es la anemia?" o "Explícame la hematopoyesis".
+                    </AlertDescription>
+                </Alert>
             )}
           </PageContainer>
         );
@@ -321,77 +468,73 @@ export default function HomeApp() {
                   <CardContent className="flex-grow">
                     <p className="text-sm text-muted-foreground">{sim.description}</p>
                   </CardContent>
-                  <CardFooter>
-                     <Button variant="outline" className="w-full">
+                   <CardFooter>
+                     <Button variant="outline" className="w-full" tabIndex={-1}>
                         Iniciar Simulación <MoveRight className="ml-2 h-4 w-4" />
                       </Button>
                   </CardFooter>
                 </Card>
               ))}
             </div>
-             <Alert className="mt-8 bg-primary/5 border-primary/20">
-                <BrainCircuit className="h-5 w-5 text-primary" />
-                <AlertTitle className="text-primary font-headline">Simuladores en Expansión</AlertTitle>
-                <AlertDescription className="text-primary/80">
-                  Estamos trabajando para agregar más simuladores interactivos. ¡Vuelve pronto para nuevas experiencias de aprendizaje!
-                </AlertDescription>
-              </Alert>
           </PageContainer>
         );
       
       case "simulador-toma-muestra":
          return (
-          <PageContainer title="Simulador: Toma de Muestra">
+          <PageContainer title="Simulador: Toma de Muestra Venosa">
             <Card className="shadow-lg">
               <CardHeader>
                 <div className="flex items-center space-x-3">
                   <Syringe className="h-10 w-10 text-primary" />
-                  <CardTitle className="text-3xl font-headline">Simulación de Toma de Muestra (Venosa)</CardTitle>
+                  <CardTitle className="text-3xl font-headline">Simulación Guiada de Toma de Muestra</CardTitle>
                 </div>
-                <CardDescription>Aprende y practica el procedimiento correcto para la toma de muestra sanguínea venosa.</CardDescription>
+                <CardDescription>Sigue los pasos para realizar una toma de muestra venosa correctamente. Completa cada paso para avanzar.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <Image src="https://placehold.co/700x350.png" alt="Simulación de Toma de Muestra" width={700} height={350} className="rounded-lg shadow-md mx-auto" data-ai-hint="phlebotomy simulation medical" />
+                <div className="my-4">
+                  <Progress value={phlebotomyProgress} className="w-full" />
+                  <p className="text-sm text-muted-foreground mt-1 text-center">{Math.round(phlebotomyProgress)}% completado</p>
+                </div>
+                <Image src="https://placehold.co/700x250.png" alt="Simulación de Toma de Muestra" width={700} height={250} className="rounded-lg shadow-md mx-auto" data-ai-hint="phlebotomy procedure steps" />
                 
-                <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem value="item-1">
-                    <AccordionTrigger className="text-lg font-semibold">Paso 1: Preparación</AccordionTrigger>
-                    <AccordionContent className="text-base space-y-2">
-                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Verificar la solicitud médica y los datos del paciente.</p>
-                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Preparar todos los materiales: guantes, torniquete, antiséptico, tubos de recolección adecuados, gasas, curitas.</p>
-                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Explicar el procedimiento al paciente y asegurar su comodidad.</p>
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-2">
-                    <AccordionTrigger className="text-lg font-semibold">Paso 2: Selección y Punción de la Vena</AccordionTrigger>
-                    <AccordionContent className="text-base space-y-2">
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Colocar el torniquete y seleccionar la vena (generalmente en la fosa antecubital).</p>
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Realizar la asepsia del sitio de punción.</p>
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Realizar la venopunción con el bisel de la aguja hacia arriba.</p>
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-3">
-                    <AccordionTrigger className="text-lg font-semibold">Paso 3: Recolección y Finalización</AccordionTrigger>
-                    <AccordionContent className="text-base space-y-2">
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Recolectar los tubos en el orden correcto, invirtiéndolos suavemente si contienen aditivos.</p>
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Retirar el torniquete ANTES de retirar la aguja.</p>
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Retirar la aguja y aplicar presión con una gasa. Descartar la aguja en contenedor para cortopunzantes.</p>
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Etiquetar correctamente los tubos.</p>
-                    </AccordionContent>
-                  </AccordionItem>
+                <Accordion type="single" collapsible className="w-full" value={`phleb-item-${currentPhlebotomyStep}`} onValueChange={(value) => setCurrentPhlebotomyStep(phlebotomySteps.findIndex(s => `phleb-item-${s.id}` === value) )}>
+                  {phlebotomySteps.map((step, index) => (
+                    <AccordionItem value={`phleb-item-${index}`} key={step.id} id={`phleb-item-${index}`}>
+                      <AccordionTrigger id={`phleb-item-${index}-trigger`} className={`text-lg font-semibold ${phlebotomyStepsCompleted[index] ? 'text-green-600' : ''}`}>
+                        Paso {index + 1}: {step.title} {phlebotomyStepsCompleted[index] && <CheckCircle className="inline h-5 w-5 ml-2 text-green-500" />}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-base space-y-2">
+                        <p>{step.description}</p>
+                        <ul className="list-disc pl-5 space-y-1 mt-2">
+                          {step.points.map(point => <li key={point}>{point}</li>)}
+                        </ul>
+                        <Button 
+                          onClick={() => handlePhlebotomyStepComplete(index)} 
+                          disabled={phlebotomyStepsCompleted[index]}
+                          className="mt-4 w-full"
+                        >
+                          {phlebotomyStepsCompleted[index] ? <>Paso Completado <CheckCircle className="ml-2"/></> : <>Marcar como Hecho y Siguiente <MoveRight className="ml-2 h-4 w-4" /></> }
+                        </Button>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
                 </Accordion>
-
-                <Alert variant="default" className="bg-accent/10 border-accent/30">
-                  <Info className="h-5 w-5 text-accent" />
-                  <AlertTitle className="text-accent font-semibold">Zona Interactiva (Próximamente)</AlertTitle>
-                  <AlertDescription className="text-accent/90">
-                    Aquí podrás interactuar con un escenario virtual para practicar los pasos de la toma de muestra.
-                  </AlertDescription>
-                </Alert>
+                {phlebotomyProgress === 100 && (
+                   <Alert variant="default" className="bg-green-500/10 border-green-500/30 text-green-700">
+                    <CheckCircle className="h-5 w-5 text-green-600" />
+                    <AlertTitle className="font-semibold text-green-700">¡Excelente!</AlertTitle>
+                    <AlertDescription>
+                      Has completado todos los pasos de la simulación de toma de muestra. ¡Buen trabajo!
+                    </AlertDescription>
+                  </Alert>
+                )}
               </CardContent>
-              <CardFooter>
-                <Button onClick={() => navigateTo("simuladores")} className="w-full md:w-auto">
+              <CardFooter className="flex-col sm:flex-row gap-2">
+                <Button onClick={() => navigateTo("simuladores")} variant="outline">
                   <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver a Simuladores
+                </Button>
+                <Button onClick={resetPhlebotomySimulator} variant="secondary">
+                  <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar Simulación
                 </Button>
               </CardFooter>
             </Card>
@@ -407,43 +550,59 @@ export default function HomeApp() {
                   <TestTube className="h-10 w-10 text-primary" />
                   <CardTitle className="text-3xl font-headline">Simulación de Lectura de Microhematocrito</CardTitle>
                 </div>
-                <CardDescription>Aprende a realizar y leer correctamente la prueba de microhematocrito.</CardDescription>
+                <CardDescription>Observa la imagen y anota tu lectura del microhematocrito (valor en %).</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <Image src="https://placehold.co/700x350.png" alt="Lectura de Microhematocrito" width={700} height={350} className="rounded-lg shadow-md mx-auto" data-ai-hint="microhematocrit tube reader" />
+                <Image src="https://placehold.co/400x400.png" alt="Lectura de Microhematocrito" width={400} height={400} className="rounded-lg shadow-md mx-auto border-2 border-primary/50" data-ai-hint="microhematocrit reader tube" />
                 
-                <p className="text-base leading-relaxed">El microhematocrito es una prueba rápida para determinar el porcentaje de glóbulos rojos en una muestra de sangre. Se realiza centrifugando sangre capilar o venosa anticoagulada en un tubo capilar.</p>
+                <p className="text-base leading-relaxed">Utiliza la imagen de referencia (representa un tubo capilar centrifugado con su lector). Alinea el fondo de los glóbulos rojos con el 0% y el tope del plasma con el 100%. Lee el valor donde termina la columna de glóbulos rojos.</p>
+                
+                <div className="flex flex-col sm:flex-row items-center gap-4 p-4 border rounded-md bg-card">
+                  <Label htmlFor="hematocritValue" className="text-lg font-medium whitespace-nowrap">Tu lectura (%):</Label>
+                  <Input 
+                    id="hematocritValue"
+                    type="number" 
+                    value={microhematocritReading}
+                    onChange={(e) => setMicrohematocritReading(e.target.value)}
+                    placeholder="Ej: 45"
+                    className="max-w-xs text-lg"
+                    aria-label="Valor del microhematocrito"
+                  />
+                  <Button onClick={checkMicrohematocritReading} className="w-full sm:w-auto">
+                    <CheckCircle className="mr-2 h-5 w-5"/> Verificar Lectura
+                  </Button>
+                </div>
 
-                <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem value="item-1">
-                    <AccordionTrigger className="text-lg font-semibold">Procedimiento Básico</AccordionTrigger>
-                    <AccordionContent className="text-base space-y-2">
-                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Llenar el tubo capilar con sangre (aprox. 2/3 a 3/4 de su capacidad).</p>
-                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Sellar un extremo del tubo con plastilina.</p>
-                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Centrifugar en una microcentrífuga específica durante el tiempo y velocidad indicados.</p>
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-2">
-                    <AccordionTrigger className="text-lg font-semibold">Lectura e Interpretación</AccordionTrigger>
-                    <AccordionContent className="text-base space-y-2">
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Después de la centrifugación, se observan tres capas: glóbulos rojos (fondo), capa leucoplaquetaria o "buffy coat" (delgada capa blanquecina), y plasma (arriba).</p>
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Utilizar una tarjeta lectora de microhematocrito. Alinear el fondo de la columna de glóbulos rojos con la línea 0 y el tope del plasma con la línea 100.</p>
-                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Leer el valor en la escala donde termina la columna de glóbulos rojos y comienza el buffy coat. Este valor es el hematocrito en porcentaje.</p>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
+                {microhematocritFeedback && (
+                  <Alert variant={microhematocritFeedback.includes("¡Correcto!") ? "default" : "destructive"} className={`${microhematocritFeedback.includes("¡Correcto!") ? 'bg-green-500/10 border-green-500/30 text-green-700' : ''}`}>
+                    <Info className="h-5 w-5" />
+                    <AlertTitle className="font-semibold">Retroalimentación</AlertTitle>
+                    <AlertDescription>{microhematocritFeedback}</AlertDescription>
+                  </Alert>
+                )}
 
-                 <Alert variant="default" className="bg-accent/10 border-accent/30">
-                  <Info className="h-5 w-5 text-accent" />
-                  <AlertTitle className="text-accent font-semibold">Zona Interactiva (Próximamente)</AlertTitle>
-                  <AlertDescription className="text-accent/90">
-                    Próximamente podrás arrastrar un tubo capilar virtual a una tarjeta lectora y practicar la lectura del microhematocrito.
-                  </AlertDescription>
-                </Alert>
+                {showMicrohematocritAnswer && (
+                  <Alert variant="default" className="bg-accent/10 border-accent/30">
+                    <Lightbulb className="h-5 w-5 text-accent" />
+                    <AlertTitle className="text-accent font-semibold">Respuesta Correcta</AlertTitle>
+                    <AlertDescription className="text-accent/90">
+                      El valor correcto del microhematocrito en este ejemplo es: <strong>{correctMicrohematocritValue}%</strong>. Compara con tu lectura.
+                    </AlertDescription>
+                  </Alert>
+                )}
+
               </CardContent>
-              <CardFooter>
-                <Button onClick={() => navigateTo("simuladores")} className="w-full md:w-auto">
-                 <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver a Simuladores
+              <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
+                 <div className="flex gap-2">
+                    <Button onClick={() => navigateTo("simuladores")} variant="outline">
+                        <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver
+                    </Button>
+                    <Button onClick={resetMicrohematocritSimulator} variant="secondary">
+                        <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
+                    </Button>
+                </div>
+                <Button onClick={() => setShowMicrohematocritAnswer(true)} variant="ghost" className="text-accent hover:text-accent/80">
+                    <Lightbulb className="mr-2 h-4 w-4"/> Mostrar Respuesta
                 </Button>
               </CardFooter>
             </Card>
@@ -459,38 +618,88 @@ export default function HomeApp() {
                   <BarChart3 className="h-10 w-10 text-primary" />
                   <CardTitle className="text-3xl font-headline">Simulación de Interpretación de Hemograma</CardTitle>
                 </div>
-                <CardDescription>Familiarízate con los parámetros básicos del hemograma y su interpretación inicial.</CardDescription>
+                <CardDescription>Analiza el siguiente caso clínico y los resultados del hemograma. Luego, selecciona la interpretación más probable.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <Image src="https://placehold.co/700x350.png" alt="Interpretación de Hemograma" width={700} height={350} className="rounded-lg shadow-md mx-auto" data-ai-hint="blood test results chart" />
+                <Card className="bg-card p-4 shadow-inner">
+                    <CardTitle className="text-xl mb-2 text-primary font-headline">Caso Clínico</CardTitle>
+                    <p className="mb-3 text-base">{sampleHemogramCase.patientInfo}</p>
+                    <h4 className="font-semibold text-lg mb-2">Resultados del Hemograma:</h4>
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-sm">
+                            <thead>
+                                <tr className="border-b">
+                                    <th className="text-left p-2 font-medium">Parámetro</th>
+                                    <th className="text-left p-2 font-medium">Valor</th>
+                                    <th className="text-left p-2 font-medium">Referencia</th>
+                                    <th className="text-left p-2 font-medium">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {sampleHemogramCase.results.map(res => (
+                                <tr key={res.parameter} className="border-b last:border-b-0 hover:bg-muted/50">
+                                    <td className="p-2">{res.parameter}</td>
+                                    <td className={`p-2 font-medium ${res.status !== 'Normal' ? 'text-destructive' : ''}`}>{res.value}</td>
+                                    <td className="p-2 text-muted-foreground">{res.ref}</td>
+                                    <td className={`p-2 ${res.status === 'Bajo' ? 'text-red-500' : res.status === 'Alto' ? 'text-yellow-600' : 'text-green-600'}`}>{res.status}</td>
+                                </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </Card>
                 
-                <p className="text-base leading-relaxed">Este simulador te presentará casos simplificados para practicar la identificación de alteraciones comunes en el hemograma. Recuerda que la interpretación completa requiere correlación clínica.</p>
-                
-                <div className="p-4 border rounded-md bg-secondary/30">
-                  <h4 className="text-xl font-semibold mb-3 text-secondary-foreground">Ejemplo de Caso Interactivo (Próximamente):</h4>
-                  <p className="mb-2"><strong>Paciente:</strong> Juan Pérez, 45 años.</p>
-                  <p className="mb-1"><strong>Resultados del Hemograma:</strong></p>
-                  <ul className="list-disc ml-6 mb-3">
-                    <li>Glóbulos Rojos: 3.5 x10<sup>12</sup>/L (Ref: 4.5-5.5) <span className="text-red-500 font-bold">(Bajo)</span></li>
-                    <li>Hemoglobina: 10 g/dL (Ref: 13.5-17.5) <span className="text-red-500 font-bold">(Bajo)</span></li>
-                    <li>VCM: 75 fL (Ref: 80-100) <span className="text-red-500 font-bold">(Bajo)</span></li>
-                    <li>Leucocitos: 6.0 x10<sup>9</sup>/L (Ref: 4.0-11.0)</li>
-                    <li>Plaquetas: 250 x10<sup>9</sup>/L (Ref: 150-450)</li>
-                  </ul>
-                  <p className="font-medium"><strong>Posible Interpretación:</strong> Anemia microcítica.</p>
+                <div className="p-4 border rounded-md bg-card">
+                  <h4 className="text-xl font-semibold mb-3 text-secondary-foreground">Selecciona la Interpretación Principal:</h4>
+                  <RadioGroup value={selectedInterpretation || ""} onValueChange={setSelectedInterpretation} className="space-y-2">
+                    {sampleHemogramCase.interpretations.map(interp => (
+                      <div key={interp.id} className="flex items-center space-x-2 p-2 rounded-md hover:bg-muted/50">
+                        <RadioGroupItem value={interp.id} id={interp.id} />
+                        <Label htmlFor={interp.id} className="text-base cursor-pointer flex-1">{interp.text}</Label>
+                      </div>
+                    ))}
+                  </RadioGroup>
+                  <Button onClick={checkHemogramInterpretation} className="mt-4 w-full sm:w-auto">
+                    <CheckCircle className="mr-2 h-5 w-5"/> Verificar Interpretación
+                  </Button>
                 </div>
 
-                <Alert variant="default" className="bg-accent/10 border-accent/30">
-                  <Info className="h-5 w-5 text-accent" />
-                  <AlertTitle className="text-accent font-semibold">Simulador Interactivo (Próximamente)</AlertTitle>
-                  <AlertDescription className="text-accent/90">
-                    Se presentarán diferentes perfiles de hemograma y deberás seleccionar la interpretación más probable de una lista de opciones.
-                  </AlertDescription>
-                </Alert>
+                {hemogramFeedback && (
+                  <Alert variant={hemogramFeedback.includes("¡Interpretación Correcta!") ? "default" : "destructive"}  className={`${hemogramFeedback.includes("¡Interpretación Correcta!") ? 'bg-green-500/10 border-green-500/30 text-green-700' : ''}`}>
+                    <Info className="h-5 w-5" />
+                    <AlertTitle className="font-semibold">Retroalimentación</AlertTitle>
+                    <AlertDescription className="whitespace-pre-line">{hemogramFeedback}</AlertDescription>
+                  </Alert>
+                )}
+
+                {showHemogramAnswer && !hemogramFeedback?.includes("¡Interpretación Correcta!") && (
+                  <Alert variant="default" className="bg-accent/10 border-accent/30">
+                    <Lightbulb className="h-5 w-5 text-accent" />
+                    <AlertTitle className="text-accent font-semibold">Explicación del Caso</AlertTitle>
+                    <AlertDescription className="text-accent/90 whitespace-pre-line">
+                      La interpretación correcta es: <strong>{sampleHemogramCase.interpretations.find(i => i.id === sampleHemogramCase.correctInterpretationId)?.text}</strong>
+                      <br /><br />
+                      {sampleHemogramCase.explanation}
+                    </AlertDescription>
+                  </Alert>
+                )}
               </CardContent>
-              <CardFooter>
-                 <Button onClick={() => navigateTo("simuladores")} className="w-full md:w-auto">
-                  <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver a Simuladores
+              <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
+                <div className="flex gap-2">
+                    <Button onClick={() => navigateTo("simuladores")} variant="outline">
+                     <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver
+                    </Button>
+                    <Button onClick={resetHemogramSimulator} variant="secondary">
+                      <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
+                    </Button>
+                </div>
+                 <Button 
+                    onClick={() => setShowHemogramAnswer(true)} 
+                    variant="ghost" 
+                    className="text-accent hover:text-accent/80"
+                    disabled={hemogramFeedback?.includes("¡Interpretación Correcta!")}
+                  >
+                    <Lightbulb className="mr-2 h-4 w-4"/> Mostrar Explicación
                 </Button>
               </CardFooter>
             </Card>
@@ -502,6 +711,14 @@ export default function HomeApp() {
         return <PageContainer title="Página no encontrada" />;
     }
   };
+
+  useEffect(() => {
+    // If navigating to a simulator, reset its state
+    if (currentPage === "simulador-toma-muestra") resetPhlebotomySimulator();
+    if (currentPage === "simulador-microhematocrito") resetMicrohematocritSimulator();
+    if (currentPage === "simulador-hemograma") resetHemogramSimulator();
+  }, [currentPage]);
+
 
   return (
     <SidebarProvider defaultOpen>
@@ -531,7 +748,7 @@ export default function HomeApp() {
             <SidebarMenu>
               <SidebarMenuItem>
                  <a 
-                    href="https://placehold.co/hematologia_basica_2025.pdf" // Placeholder PDF Link
+                    href="https://placehold.co/hematologia_basica.pdf" 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-none ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0"
@@ -543,7 +760,7 @@ export default function HomeApp() {
             </SidebarMenu>
             <div className="flex items-center justify-between px-2 py-1 mt-auto">
               <ThemeToggleButton />
-              <p className="text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">v1.0.0</p>
+              <p className="text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">v1.1.0</p>
             </div>
           </SidebarFooter>
         </Sidebar>
@@ -567,4 +784,3 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
-
