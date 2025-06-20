@@ -41,7 +41,7 @@ export function SplashScreen() {
           height={150} 
           priority // Prioritize loading the logo
           className="mx-auto mb-4"
-          data-ai-hint="hematology app logo" // For your reference
+          data-ai-hint="hematologia" // For your reference
         />
         {/* You can add the text "HematoGO" here if it's not part of your image, or style it separately */}
         {/* <h1 className="text-4xl font-bold font-headline text-primary">HematoGO</h1> */}
