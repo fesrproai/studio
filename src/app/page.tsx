@@ -28,6 +28,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { SplashScreen } from '@/components/hematogo/splash-screen';
 
 import { useAuth } from '@/contexts/auth-context';
 import { auth } from '@/lib/firebase';
@@ -208,6 +209,8 @@ export default function HomeApp() {
   const [isSearchingAI, setIsSearchingAI] = useState(false);
   const { toast } = useToast();
   const { user, loading: authLoading, isFirebaseInitialized } = useAuth();
+
+  const [showAppContent, setShowAppContent] = useState(false);
 
   // Glossary search state
   const [glossarySearchTerm, setGlossarySearchTerm] = useState("");
@@ -1047,6 +1050,16 @@ export default function HomeApp() {
   };
 
   useEffect(() => {
+    // Splash screen logic
+    const splashTimer = setTimeout(() => {
+      setShowAppContent(true);
+    }, 2500); // Show splash for 2.5 seconds
+
+    return () => clearTimeout(splashTimer);
+  }, []);
+
+
+  useEffect(() => {
     if (currentPage === "simulador-toma-muestra") resetPhlebotomySimulator();
     if (currentPage === "simulador-microhematocrito") resetMicrohematocritSimulator();
     if (currentPage === "simulador-hemograma") resetHemogramSimulator();
@@ -1057,6 +1070,9 @@ export default function HomeApp() {
     }
   }, [currentPage]);
 
+  if (!showAppContent) {
+    return <SplashScreen />;
+  }
 
   return (
     <SidebarProvider defaultOpen>
