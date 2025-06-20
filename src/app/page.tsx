@@ -35,7 +35,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -52,6 +52,7 @@ type PageName =
   | "simulador-toma-muestra"
   | "simulador-microhematocrito"
   | "simulador-hemograma"
+  | "simulador-frotis"
   | "ajustes";
 
 interface CurrentPageDetail {
@@ -147,6 +148,59 @@ const sampleHemogramCase = {
   explanation: "El caso presenta disminución de Glóbulos Rojos, Hemoglobina y Hematocrito, indicando anemia. El VCM y HCM bajos señalan que los glóbulos rojos son pequeños (microcíticos) y contienen menos hemoglobina de lo normal (hipocrómicos). El ADE (RDW) elevado indica anisocitosis (variación en el tamaño de los glóbulos rojos). Este perfil es característico de una anemia ferropénica (deficiencia de hierro)."
 };
 
+const frotisCellsData = [
+  {
+    id: 'neutrofilo',
+    name: 'Neutrófilo',
+    imageSrc: 'https://placehold.co/300x300.png',
+    aiHint: 'neutrophil cell',
+    question: '¿Qué tipo de leucocito es este, caracterizado por su núcleo multilobulado y citoplasma con gránulos finos de color neutro/rosa pálido?',
+    options: ['Neutrófilo', 'Linfocito', 'Monocito', 'Eosinófilo'],
+    correctAnswer: 'Neutrófilo',
+    explanation: 'Es un Neutrófilo, el leucocito más abundante. Su núcleo típicamente tiene de 3 a 5 lóbulos conectados por finos filamentos de cromatina. Los gránulos son pequeños y de color rosa pálido o lila. Son fagocitos clave en la respuesta a infecciones bacterianas.',
+  },
+  {
+    id: 'linfocito',
+    name: 'Linfocito',
+    imageSrc: 'https://placehold.co/300x300.png',
+    aiHint: 'lymphocyte cell',
+    question: 'Esta célula presenta un núcleo grande, redondo u ovalado, que ocupa la mayor parte de la célula, con citoplasma escaso y generalmente agranular de color azul claro. ¿Cuál es?',
+    options: ['Neutrófilo', 'Linfocito', 'Monocito', 'Basófilo'],
+    correctAnswer: 'Linfocito',
+    explanation: 'Es un Linfocito. Característico por su gran núcleo que puede ser redondo, ovalado o ligeramente indentado, y su citoplasma escaso, basófilo (azul claro). Son cruciales para la inmunidad específica (linfocitos T y B).',
+  },
+  {
+    id: 'monocito',
+    name: 'Monocito',
+    imageSrc: 'https://placehold.co/300x300.png',
+    aiHint: 'monocyte cell',
+    question: 'Este es el leucocito de mayor tamaño, con un núcleo frecuentemente arriñonado o en forma de herradura y citoplasma abundante de color gris azulado, a menudo con vacuolas finas. ¿Qué célula es?',
+    options: ['Linfocito', 'Neutrófilo Segmentado', 'Monocito', 'Eosinófilo'],
+    correctAnswer: 'Monocito',
+    explanation: 'Es un Monocito. Son los leucocitos más grandes, con un núcleo variable (a menudo arriñonado o indentado) y citoplasma abundante, grisáceo, que puede contener finas vacuolas. Son precursores de los macrófagos tisulares.',
+  },
+  {
+    id: 'eosinofilo',
+    name: 'Eosinófilo',
+    imageSrc: 'https://placehold.co/300x300.png',
+    aiHint: 'eosinophil cell',
+    question: 'Esta célula se distingue por sus grandes gránulos citoplasmáticos que se tiñen de color rojo-anaranjado brillante con la eosina y un núcleo típicamente bilobulado. ¿Cuál es?',
+    options: ['Basófilo', 'Neutrófilo en Banda', 'Linfocito Atípico', 'Eosinófilo'],
+    correctAnswer: 'Eosinófilo',
+    explanation: 'Es un Eosinófilo. Se caracteriza por sus gránulos grandes y eosinofílicos (rojo-naranja) en el citoplasma y un núcleo usualmente bilobulado. Participan en respuestas alérgicas y defensa contra parásitos.',
+  },
+  {
+    id: 'basofilo',
+    name: 'Basófilo',
+    imageSrc: 'https://placehold.co/300x300.png',
+    aiHint: 'basophil cell',
+    question: 'Este leucocito es el menos común y posee gránulos grandes, de color azul oscuro o púrpura intenso, que a menudo oscurecen el núcleo. ¿Cómo se llama?',
+    options: ['Monocito', 'Basófilo', 'Célula Plasmática', 'Neutrófilo'],
+    correctAnswer: 'Basófilo',
+    explanation: 'Es un Basófilo. Son los granulocitos menos frecuentes, reconocibles por sus gránulos grandes, intensamente basófilos (azul oscuro/púrpura) que suelen cubrir el núcleo. Contienen histamina y heparina, involucrados en reacciones de hipersensibilidad.',
+  }
+];
+
 
 export default function HomeApp() {
   const [currentPage, setCurrentPage] = useState<PageName>("inicio");
@@ -175,6 +229,13 @@ export default function HomeApp() {
   const [selectedInterpretation, setSelectedInterpretation] = useState<string | null>(null);
   const [hemogramFeedback, setHemogramFeedback] = useState<string | null>(null);
   const [showHemogramAnswer, setShowHemogramAnswer] = useState(false);
+
+  // Frotis simulator state
+  const [currentFrotisCellIndex, setCurrentFrotisCellIndex] = useState(0);
+  const [selectedFrotisOption, setSelectedFrotisOption] = useState<string | null>(null);
+  const [frotisSubmissionFeedback, setFrotisSubmissionFeedback] = useState<string | null>(null);
+  const [isFrotisCorrect, setIsFrotisCorrect] = useState<boolean | null>(null);
+  const [showFrotisCellExplanation, setShowFrotisCellExplanation] = useState(false);
 
 
   const handleSearch = async () => {
@@ -262,6 +323,51 @@ export default function HomeApp() {
       setHemogramFeedback("Interpretación incorrecta. Revisa los datos e intenta de nuevo, o muestra la explicación.");
     }
   };
+
+  const resetFrotisSimulator = () => {
+    setCurrentFrotisCellIndex(0);
+    setSelectedFrotisOption(null);
+    setFrotisSubmissionFeedback(null);
+    setIsFrotisCorrect(null);
+    setShowFrotisCellExplanation(false);
+  };
+
+  const handleFrotisOptionChange = (option: string) => {
+    setSelectedFrotisOption(option);
+    setFrotisSubmissionFeedback(null); // Clear previous feedback when a new option is selected
+    setIsFrotisCorrect(null);
+    setShowFrotisCellExplanation(false);
+  };
+
+  const handleCheckFrotisAnswer = () => {
+    if (!selectedFrotisOption) {
+      setFrotisSubmissionFeedback("Por favor, selecciona una opción.");
+      setIsFrotisCorrect(false);
+      setShowFrotisCellExplanation(false);
+      toast({ title: "Error", variant: "destructive", description: "Debes seleccionar una respuesta." });
+      return;
+    }
+    const currentCell = frotisCellsData[currentFrotisCellIndex];
+    if (selectedFrotisOption === currentCell.correctAnswer) {
+      setFrotisSubmissionFeedback("¡Correcto! " + currentCell.explanation);
+      setIsFrotisCorrect(true);
+      toast({ title: "¡Identificación Correcta!", variant: "default", description: `Has identificado correctamente el ${currentCell.name}.` });
+    } else {
+      setFrotisSubmissionFeedback(`Incorrecto. La respuesta correcta es ${currentCell.correctAnswer}. ${currentCell.explanation}`);
+      setIsFrotisCorrect(false);
+      toast({ title: "Identificación Incorrecta", variant: "destructive", description: "Intenta de nuevo o revisa la explicación." });
+    }
+    setShowFrotisCellExplanation(true);
+  };
+
+  const handleNextFrotisCell = () => {
+    setSelectedFrotisOption(null);
+    setFrotisSubmissionFeedback(null);
+    setIsFrotisCorrect(null);
+    setShowFrotisCellExplanation(false);
+    setCurrentFrotisCellIndex((prevIndex) => (prevIndex + 1) % frotisCellsData.length);
+  };
+
 
   const handleSignInWithGoogle = async () => {
     if (!isFirebaseInitialized) {
@@ -524,6 +630,7 @@ export default function HomeApp() {
           { id: "toma-muestra", title: "Toma de Muestra (Venosa/Capilar)", description: "Procedimiento paso a paso.", page: "simulador-toma-muestra" as PageName, icon: Syringe },
           { id: "microhematocrito", title: "Lectura de Microhematocrito", description: "Interpretación visual.", page: "simulador-microhematocrito" as PageName, icon: TestTube },
           { id: "hemograma", title: "Interpretación de Hemograma", description: "Análisis básico de parámetros.", page: "simulador-hemograma" as PageName, icon: BarChart3 },
+          { id: "frotis", title: "Identificación de Células en Frotis", description: "Observa y reconoce células sanguíneas.", page: "simulador-frotis" as PageName, icon: Microscope },
         ];
         return (
           <PageContainer title="Simuladores Interactivos">
@@ -788,6 +895,85 @@ export default function HomeApp() {
             </Card>
           </PageContainer>
         );
+      
+      case "simulador-frotis":
+        const currentCell = frotisCellsData[currentFrotisCellIndex];
+        return (
+          <PageContainer title="Simulador: Identificación de Células en Frotis Sanguíneo">
+            <Card className="shadow-lg">
+              <CardHeader>
+                <div className="flex items-center space-x-3">
+                  <Microscope className="h-10 w-10 text-primary" />
+                  <CardTitle className="text-3xl font-headline">Identificación de Células Sanguíneas</CardTitle>
+                </div>
+                <CardDescription>
+                  Observa la célula en la imagen (o la descripción) y selecciona el tipo correcto. 
+                  Puedes usar el <a href="https://histologyguide.com/slideview/MH-033-blood-smear/07-slide-1.html" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:text-primary/80">Atlas de Histología (MH 033 Blood Smear) <ExternalLink className="inline h-4 w-4 ml-1" /></a> como referencia.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                 <Card className="bg-card p-4 shadow-inner">
+                    <CardTitle className="text-xl mb-3 font-headline text-center">Célula {currentFrotisCellIndex + 1} de {frotisCellsData.length}: {currentCell.name}</CardTitle>
+                    <Image 
+                        src={currentCell.imageSrc} 
+                        alt={`Imagen de ${currentCell.name}`} 
+                        width={300} 
+                        height={300} 
+                        className="rounded-lg shadow-md mx-auto border-2 border-primary/30 object-cover" 
+                        data-ai-hint={currentCell.aiHint}
+                    />
+                    <p className="text-center mt-3 text-muted-foreground">{currentCell.question}</p>
+                 </Card>
+
+                <div className="p-4 border rounded-md bg-card">
+                  <h4 className="text-lg font-semibold mb-3">Selecciona el tipo de célula:</h4>
+                  <RadioGroup 
+                    value={selectedFrotisOption || ""} 
+                    onValueChange={handleFrotisOptionChange} 
+                    className="space-y-2"
+                    aria-label="Opciones de identificación de célula"
+                  >
+                    {currentCell.options.map(option => (
+                      <div key={option} className="flex items-center space-x-2 p-2 rounded-md hover:bg-muted/50">
+                        <RadioGroupItem value={option} id={`frotis-opt-${option}`} />
+                        <Label htmlFor={`frotis-opt-${option}`} className="text-base cursor-pointer flex-1">{option}</Label>
+                      </div>
+                    ))}
+                  </RadioGroup>
+                  <Button onClick={handleCheckFrotisAnswer} className="mt-4 w-full sm:w-auto" disabled={!selectedFrotisOption || showFrotisCellExplanation}>
+                    <CheckCircle className="mr-2 h-5 w-5"/> Verificar Respuesta
+                  </Button>
+                </div>
+
+                {showFrotisCellExplanation && frotisSubmissionFeedback && (
+                  <Alert variant={isFrotisCorrect ? "default" : "destructive"}  className={`${isFrotisCorrect ? 'bg-green-500/10 border-green-500/30 text-green-700' : ''}`}>
+                    <Info className="h-5 w-5" />
+                    <AlertTitle className="font-semibold">{isFrotisCorrect ? "¡Correcto!" : "Incorrecto"}</AlertTitle>
+                    <AlertDescription className="whitespace-pre-line">{frotisSubmissionFeedback}</AlertDescription>
+                  </Alert>
+                )}
+              </CardContent>
+              <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
+                <div className="flex gap-2">
+                    <Button onClick={() => navigateTo("simuladores")} variant="outline">
+                     <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver
+                    </Button>
+                    <Button onClick={resetFrotisSimulator} variant="secondary">
+                      <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
+                    </Button>
+                </div>
+                 <Button 
+                    onClick={handleNextFrotisCell} 
+                    variant="default"
+                    disabled={currentFrotisCellIndex === frotisCellsData.length -1 && !showFrotisCellExplanation}
+                  >
+                    {currentFrotisCellIndex === frotisCellsData.length - 1 ? "Ver Resultados (Finalizar)" : "Siguiente Célula"} <ChevronRight className="ml-2 h-4 w-4"/>
+                </Button>
+              </CardFooter>
+            </Card>
+          </PageContainer>
+        );
+
 
       case "ajustes":
         return (
@@ -866,6 +1052,7 @@ export default function HomeApp() {
     if (currentPage === "simulador-toma-muestra") resetPhlebotomySimulator();
     if (currentPage === "simulador-microhematocrito") resetMicrohematocritSimulator();
     if (currentPage === "simulador-hemograma") resetHemogramSimulator();
+    if (currentPage === "simulador-frotis") resetFrotisSimulator();
     if (currentPage !== "buscador") {
       setSearchTerm("");
       setAiSearchResult(null);
