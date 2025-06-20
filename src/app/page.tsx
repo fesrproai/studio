@@ -27,10 +27,15 @@ import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
+import { useAuth } from '@/contexts/auth-context';
+import { auth } from '@/lib/firebase';
+import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -46,7 +51,8 @@ type PageName =
   | "simuladores"
   | "simulador-toma-muestra"
   | "simulador-microhematocrito"
-  | "simulador-hemograma";
+  | "simulador-hemograma"
+  | "ajustes";
 
 interface CurrentPageDetail {
   id: string; // e.g., sectionId or termId
@@ -59,6 +65,7 @@ const navItems = [
   { id: "glosario", label: "Glosario", icon: BookMarked },
   { id: "buscador", label: "Buscador", icon: Search },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
+  { id: "ajustes", label: "Ajustes", icon: Settings },
 ];
 
 const thematicIcons: { [key: string]: React.ElementType } = {
@@ -70,8 +77,6 @@ const thematicIcons: { [key: string]: React.ElementType } = {
   anticoagulantes: TestTubeDiagonal,
   'frotis-morfologia': Microscope,
   'pruebas-coagulacion': Gauge,
-  
-  // New/updated icons based on added content
   'determinacion-hematocrito': Layers,
   'determinacion-hemoglobina': Beaker,
   'indices-eritrocitarios': Calculator,
@@ -79,15 +84,13 @@ const thematicIcons: { [key: string]: React.ElementType } = {
   'velocidad-sedimentacion': AlignVerticalSpaceAround,
   'conteo-leucocitario': UsersRound,
   'contadores-automaticos': CircuitBoard,
-
-  // Default / Placeholders from existing code - review if still needed or covered
-  'reactivos-peligrosos': Biohazard, // Keep if relevant section exists or is planned
-  'estabilidad-muestras': ThermometerSnowflake, // Keep if relevant
-  'parametros-hematologicos': ListChecks, // Potentially covered by new detailed sections or hemograma
-  'tecnologia-contadores': Cog, // Superseded by 'contadores-automaticos' with CircuitBoard icon
-  'valores-alerta': BellRing, // Keep if relevant
-  'interpretacion-hemograma': BarChart3, // Related to hemograma interpretation simulator
-  'simuladores-interactivos': BrainCircuit, // General category for simulators
+  'reactivos-peligrosos': Biohazard,
+  'estabilidad-muestras': ThermometerSnowflake,
+  'parametros-hematologicos': ListChecks,
+  'tecnologia-contadores': Cog, 
+  'valores-alerta': BellRing, 
+  'interpretacion-hemograma': BarChart3, 
+  'simuladores-interactivos': BrainCircuit, 
 };
 
 function AppLogo() {
@@ -152,6 +155,7 @@ export default function HomeApp() {
   const [aiSearchResult, setAiSearchResult] = useState<string | null>(null);
   const [isSearchingAI, setIsSearchingAI] = useState(false);
   const { toast } = useToast();
+  const { user, loading: authLoading, isFirebaseInitialized } = useAuth();
 
   // Glossary search state
   const [glossarySearchTerm, setGlossarySearchTerm] = useState("");
@@ -207,15 +211,10 @@ export default function HomeApp() {
     setPhlebotomyStepsCompleted(newCompleted);
     if (index < phlebotomySteps.length - 1) {
       setCurrentPhlebotomyStep(index + 1);
-      // Automatically open next accordion item
       setTimeout(() => {
         const nextTrigger = document.querySelector(`#phleb-item-${index + 1}-trigger`) as HTMLElement;
         if (nextTrigger && nextTrigger.getAttribute('data-state') === 'closed') {
           nextTrigger.click();
-        }
-        const currentTrigger = document.querySelector(`#phleb-item-${index}-trigger`) as HTMLElement;
-         if (currentTrigger && currentTrigger.getAttribute('data-state') === 'open') {
-          // currentTrigger.click(); // Optionally close current
         }
       }, 100);
     } else {
@@ -235,7 +234,6 @@ export default function HomeApp() {
       setMicrohematocritFeedback("Por favor, ingresa un valor numérico.");
       return;
     }
-    // Allow a small tolerance, e.g., +/- 2
     if (userValue >= correctMicrohematocritValue - 2 && userValue <= correctMicrohematocritValue + 2) {
       setMicrohematocritFeedback(`¡Correcto! El valor ${userValue}% está dentro del rango esperado. El valor de referencia es ${correctMicrohematocritValue}%.`);
        toast({ title: "¡Lectura Correcta!", variant: "default", description: "Tu valor está en el rango esperado." });
@@ -265,11 +263,48 @@ export default function HomeApp() {
     }
   };
 
+  const handleSignInWithGoogle = async () => {
+    if (!isFirebaseInitialized) {
+      toast({
+        variant: "destructive",
+        title: "Error de Configuración",
+        description: "Firebase no está configurado correctamente. Contacta al administrador.",
+      });
+      return;
+    }
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+      toast({ title: "Inicio de sesión exitoso", description: `Bienvenido de nuevo!` });
+    } catch (error: any) {
+      console.error("Error al iniciar sesión con Google:", error);
+      toast({
+        variant: "destructive",
+        title: "Error de inicio de sesión",
+        description: error.message || "No se pudo iniciar sesión con Google. Intenta de nuevo.",
+      });
+    }
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      toast({ title: "Cierre de sesión exitoso" });
+    } catch (error: any) {
+      console.error("Error al cerrar sesión:", error);
+      toast({
+        variant: "destructive",
+        title: "Error al cerrar sesión",
+        description: error.message || "No se pudo cerrar la sesión. Intenta de nuevo.",
+      });
+    }
+  };
+
 
   const navigateTo = (page: PageName, detail: CurrentPageDetail | null = null) => {
     setCurrentPage(page);
     setCurrentPageDetail(detail);
-    setGlossarySearchTerm(""); // Reset glossary search on any navigation
+    setGlossarySearchTerm(""); 
     const mobileSidebarTrigger = document.querySelector('[data-sidebar="trigger"]') as HTMLElement;
     if (mobileSidebarTrigger && window.innerWidth < 768) {
       const sheet = document.querySelector('[data-sidebar="sidebar"][data-mobile="true"]');
@@ -754,6 +789,73 @@ export default function HomeApp() {
           </PageContainer>
         );
 
+      case "ajustes":
+        return (
+          <PageContainer title="Ajustes">
+            <div className="space-y-8">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Apariencia</CardTitle>
+                  <CardDescription>Personaliza la apariencia de la aplicación.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex items-center justify-between p-4 border rounded-lg">
+                    <Label htmlFor="theme-toggle-settings" className="text-base">
+                      Modo Claro / Oscuro
+                    </Label>
+                    <ThemeToggleButton />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Cuenta</CardTitle>
+                  <CardDescription>Administra tu cuenta y sesión.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {!isFirebaseInitialized && (
+                     <Alert variant="destructive">
+                      <AlertTriangle className="h-4 w-4" />
+                      <AlertTitle>Error de Configuración de Firebase</AlertTitle>
+                      <AlertDescription>
+                        La autenticación no está disponible porque Firebase no se ha configurado correctamente.
+                        Por favor, revisa las credenciales en <code>src/lib/firebase.ts</code> o las variables de entorno.
+                      </AlertDescription>
+                    </Alert>
+                  )}
+                  {isFirebaseInitialized && authLoading && <p>Cargando estado de autenticación...</p>}
+                  {isFirebaseInitialized && !authLoading && user && (
+                    <div className="flex flex-col items-start space-y-4">
+                      <div className="flex items-center space-x-3">
+                        <Avatar>
+                          <AvatarImage src={user.photoURL || undefined} alt={user.displayName || user.email || "Usuario"} />
+                          <AvatarFallback>
+                            {user.displayName ? user.displayName.charAt(0).toUpperCase() : (user.email ? user.email.charAt(0).toUpperCase() : <User />)}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <p className="font-semibold">{user.displayName || "Usuario Anónimo"}</p>
+                          <p className="text-sm text-muted-foreground">{user.email}</p>
+                        </div>
+                      </div>
+                      <Button onClick={handleSignOut} variant="outline">
+                        <LogOut className="mr-2 h-4 w-4" /> Cerrar Sesión
+                      </Button>
+                    </div>
+                  )}
+                  {isFirebaseInitialized && !authLoading && !user && (
+                    <Button onClick={handleSignInWithGoogle} variant="default" className="w-full sm:w-auto">
+                      <svg className="mr-2 h-4 w-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512"><path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path></svg>
+                      Iniciar Sesión con Google
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          </PageContainer>
+        );
+
 
       default:
         return <PageContainer title="Página no encontrada" />;
@@ -761,11 +863,9 @@ export default function HomeApp() {
   };
 
   useEffect(() => {
-    // If navigating to a simulator, reset its state
     if (currentPage === "simulador-toma-muestra") resetPhlebotomySimulator();
     if (currentPage === "simulador-microhematocrito") resetMicrohematocritSimulator();
     if (currentPage === "simulador-hemograma") resetHemogramSimulator();
-     // Reset AI search when navigating away from search page or to a new search
     if (currentPage !== "buscador") {
       setSearchTerm("");
       setAiSearchResult(null);
@@ -810,10 +910,26 @@ export default function HomeApp() {
                   <span>Descargar Guía PDF</span>
                  </a>
               </SidebarMenuItem>
+                 {isFirebaseInitialized && !authLoading && !user && (
+                    <SidebarMenuItem>
+                        <SidebarMenuButton onClick={handleSignInWithGoogle} tooltip="Iniciar Sesión">
+                            <LogIn className="h-5 w-5" />
+                            <span>Iniciar Sesión</span>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                )}
+                {isFirebaseInitialized && !authLoading && user && (
+                     <SidebarMenuItem>
+                        <SidebarMenuButton onClick={handleSignOut} tooltip="Cerrar Sesión">
+                            <LogOut className="h-5 w-5" />
+                            <span>Cerrar Sesión</span>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                )}
             </SidebarMenu>
             <div className="flex items-center justify-between px-2 py-1 mt-auto">
               <ThemeToggleButton />
-              <p className="text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">v1.1.0</p>
+              <p className="text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">v1.2.0</p>
             </div>
           </SidebarFooter>
         </Sidebar>
@@ -837,3 +953,4 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
+
