@@ -62,9 +62,20 @@ type PageName =
   | "ajustes";
 
 interface CurrentPageDetail {
-  id: string; // e.g., sectionId or termId
+  id: string; 
   data?: any;
 }
+
+interface RecentVisit {
+  page: PageName;
+  title: string;
+  detailId?: string; 
+  timestamp: number;
+}
+
+
+const MAX_RECENT_VISITS = 5;
+const MAX_SEARCH_HISTORY = 5;
 
 const navItems = [
   { id: "inicio", label: "Inicio", icon: Home },
@@ -261,10 +272,49 @@ export default function HomeApp() {
   const [currentFlashcardIndex, setCurrentFlashcardIndex] = useState(0);
   const [isFlashcardFlipped, setIsFlashcardFlipped] = useState(false);
 
+  // Recent Visits State
+  const [recentVisits, setRecentVisits] = useState<RecentVisit[]>([]);
+  // Search History State
+  const [searchHistory, setSearchHistory] = useState<string[]>([]);
+
   useEffect(() => {
     // Initialize and shuffle flashcards on client mount
     setShuffledFlashcards(shuffleArray(glossaryTermsData));
+
+    // Load recent visits from localStorage
+    const storedVisits = localStorage.getItem('hematogo-recent-visits');
+    if (storedVisits) {
+      setRecentVisits(JSON.parse(storedVisits));
+    }
+    // Load search history from localStorage
+    const storedSearchHistory = localStorage.getItem('hematogo-search-history');
+    if (storedSearchHistory) {
+      setSearchHistory(JSON.parse(storedSearchHistory));
+    }
   }, []);
+
+  const addRecentVisit = (page: PageName, title: string, detailId?: string) => {
+    setRecentVisits(prev => {
+      const newVisit = { page, title, detailId, timestamp: Date.now() };
+      // Remove if already exists to move to top, or if same as current one (to avoid duplicates if navigating to same page)
+      let filtered = prev.filter(v => !(v.page === page && v.detailId === detailId));
+      const updatedVisits = [newVisit, ...filtered].slice(0, MAX_RECENT_VISITS);
+      localStorage.setItem('hematogo-recent-visits', JSON.stringify(updatedVisits));
+      return updatedVisits;
+    });
+  };
+  
+  const addSearchHistoryTerm = (term: string) => {
+    setSearchHistory(prev => {
+      const lowercasedTerm = term.toLowerCase();
+      // Remove if already exists to move to top
+      let filtered = prev.filter(t => t.toLowerCase() !== lowercasedTerm);
+      const updatedHistory = [term, ...filtered].slice(0, MAX_SEARCH_HISTORY);
+      localStorage.setItem('hematogo-search-history', JSON.stringify(updatedHistory));
+      return updatedHistory;
+    });
+  };
+
 
   const handleShuffleFlashcards = useCallback(() => {
     setShuffledFlashcards(shuffleArray(glossaryTermsData));
@@ -283,15 +333,17 @@ export default function HomeApp() {
   };
 
 
-  const handleSearch = async () => {
-    if (!searchTerm.trim()) {
+  const handleSearch = async (query?: string) => {
+    const currentSearchTerm = query || searchTerm;
+    if (!currentSearchTerm.trim()) {
       setAiSearchResult(null);
       return;
     }
     setIsSearchingAI(true);
     setAiSearchResult(null);
     try {
-      const result = await hematologySearch({ query: searchTerm });
+      addSearchHistoryTerm(currentSearchTerm); // Add to history
+      const result = await hematologySearch({ query: currentSearchTerm });
       setAiSearchResult(result.response);
     } catch (error) {
       console.error("AI search error:", error);
@@ -451,12 +503,30 @@ export default function HomeApp() {
     }
   };
 
+  const getPageTitle = (page: PageName, detail?: CurrentPageDetail | null): string => {
+    const navItem = navItems.find(item => item.id === page);
+    if (page === "detalle-tema" && detail?.id) {
+      const section = thematicSectionsData.find(s => s.id === detail.id);
+      return section ? `Contenido: ${section.title}` : "Detalle de Tema";
+    }
+    if (page === "simulador-toma-muestra") return "Simulador: Toma de Muestra";
+    if (page === "simulador-microhematocrito") return "Simulador: Microhematocrito";
+    if (page === "simulador-hemograma") return "Simulador: Hemograma";
+    if (page === "simulador-frotis") return "Simulador: Frotis Sanguíneo";
+    
+    return navItem?.label || "Página Desconocida";
+  };
+
 
   const navigateTo = (page: PageName, detail: CurrentPageDetail | null = null) => {
     setCurrentPage(page);
     setCurrentPageDetail(detail);
+
+    const title = getPageTitle(page, detail);
+    addRecentVisit(page, title, detail?.id);
+
     if (page === "flashcards") {
-       handleShuffleFlashcards(); // Shuffle when navigating to flashcards
+       handleShuffleFlashcards(); 
     }
     setGlossarySearchTerm(""); 
     const mobileSidebarTrigger = document.querySelector('[data-sidebar="trigger"]') as HTMLElement;
@@ -492,14 +562,6 @@ export default function HomeApp() {
                 <CardDescription className="text-lg">Guía interactiva para el estudio de la Hematología Clínica</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                 <Alert variant="default" className="bg-primary/5 border-primary/20">
-                    <HelpCircle className="h-5 w-5 text-primary" />
-                    <AlertTitle className="font-semibold text-primary">¡Novedad Próximamente!</AlertTitle>
-                    <AlertDescription className="text-primary/90">
-                      Estamos preparando un Tour de Bienvenida para ayudarte a explorar todas las funciones de HematoGO.
-                    </AlertDescription>
-                  </Alert>
-
                 <p className="text-lg leading-relaxed">
                   Esta aplicación está diseñada para ser tu compañera en el aprendizaje y la consulta rápida
                   de los temas fundamentales de la hematología clínica.
@@ -557,9 +619,25 @@ export default function HomeApp() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="pb-4">
-                        <p className="text-sm text-muted-foreground italic">
-                        Tus secciones visitadas recientemente aparecerán aquí. (Funcionalidad próximamente)
-                        </p>
+                        {recentVisits.length > 0 ? (
+                          <ul className="space-y-2">
+                            {recentVisits.map((visit) => (
+                              <li key={visit.timestamp}>
+                                <Button 
+                                  variant="link" 
+                                  className="p-0 h-auto text-base text-accent hover:text-accent/80"
+                                  onClick={() => navigateTo(visit.page, visit.detailId ? {id: visit.detailId} : null)}
+                                >
+                                  {visit.title}
+                                </Button>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="text-sm text-muted-foreground italic">
+                            Aún no has visitado ninguna sección. ¡Explora la app!
+                          </p>
+                        )}
                     </CardContent>
                 </Card>
               </CardContent>
@@ -611,8 +689,8 @@ export default function HomeApp() {
           return (
             <PageContainer title={section.title}>
               <div className="flex justify-end mb-2">
-                <Button variant="outline" size="sm" onClick={() => toast({title:"Próximamente", description:"La función de impresión estará disponible pronto."})} disabled>
-                  <Printer className="mr-2 h-4 w-4" /> Imprimir (Próximamente)
+                 <Button variant="outline" size="sm" onClick={() => typeof window !== "undefined" && window.print()}>
+                  <Printer className="mr-2 h-4 w-4" /> Imprimir
                 </Button>
               </div>
               {section.content()}
@@ -722,7 +800,7 @@ export default function HomeApp() {
                 className="flex-grow text-base"
                 aria-label="Campo de búsqueda IA"
               />
-              <Button onClick={handleSearch} disabled={isSearchingAI} aria-label="Buscar con IA">
+              <Button onClick={() => handleSearch()} disabled={isSearchingAI} aria-label="Buscar con IA">
                 {isSearchingAI ? <Sparkles className="mr-2 h-4 w-4 animate-spin" /> : <Search className="mr-2 h-4 w-4" />}
                 {isSearchingAI ? "Buscando..." : "Buscar"}
               </Button>
@@ -774,9 +852,28 @@ export default function HomeApp() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="pb-4">
-                <p className="text-sm text-muted-foreground italic">
-                  Tus búsquedas recientes aparecerán aquí. (Funcionalidad próximamente)
-                </p>
+                 {searchHistory.length > 0 ? (
+                    <ul className="space-y-1">
+                      {searchHistory.map((item, index) => (
+                        <li key={index}>
+                          <Button
+                            variant="link"
+                            className="p-0 h-auto text-sm text-accent hover:text-accent/80"
+                            onClick={() => {
+                              setSearchTerm(item);
+                              handleSearch(item);
+                            }}
+                          >
+                            {item}
+                          </Button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-muted-foreground italic">
+                      Tus búsquedas recientes aparecerán aquí.
+                    </p>
+                  )}
               </CardContent>
             </Card>
           </PageContainer>
@@ -1345,8 +1442,8 @@ export default function HomeApp() {
     if (currentPage === "simulador-frotis") resetFrotisSimulator();
     if (currentPage === "flashcards") handleShuffleFlashcards();
     if (currentPage !== "buscador") {
-      setSearchTerm("");
-      setAiSearchResult(null);
+      // setSearchTerm(""); // Keep search term if navigating away and back quickly
+      // setAiSearchResult(null); // Keep result if navigating away and back quickly
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage]); // Removed handleShuffleFlashcards from dependencies as it's stable
