@@ -639,7 +639,9 @@ export default function HomeApp() {
               Pon a prueba tus conocimientos con estos simuladores diseñados para reforzar tu aprendizaje en técnicas y conceptos clave de hematología.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {simulators.map(sim => (
+              {simulators.map(sim => {
+                const SimIcon = sim.icon;
+                return (
                  <Card 
                     key={sim.id} 
                     className="cursor-pointer transition-all duration-200 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:border-primary/30 flex flex-col"
@@ -650,7 +652,7 @@ export default function HomeApp() {
                   >
                   <CardHeader className="flex flex-row items-center space-x-4 pb-2">
                     <div className="p-3 rounded-full bg-accent/10 text-accent">
-                      <sim.icon className="h-8 w-8" />
+                      <SimIcon className="h-8 w-8" />
                     </div>
                     <div>
                       <CardTitle className="text-xl font-headline">{sim.title}</CardTitle>
@@ -665,7 +667,8 @@ export default function HomeApp() {
                       </Button>
                   </CardFooter>
                 </Card>
-              ))}
+                );
+              })}
             </div>
           </PageContainer>
         );
