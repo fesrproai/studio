@@ -20,11 +20,15 @@ const hematologyTips: string[] = [
 
 export function TipOfTheDay() {
   const [tip, setTip] = useState<string>('');
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     // This ensures Math.random runs only on the client after hydration
     const randomIndex = Math.floor(Math.random() * hematologyTips.length);
     setTip(hematologyTips[randomIndex]);
+    // Start animation after a short delay to ensure it's visible
+    const timer = setTimeout(() => setIsVisible(true), 100);
+    return () => clearTimeout(timer);
   }, []); // Empty dependency array ensures this runs once on mount (client-side)
 
   if (!tip) {
@@ -33,7 +37,9 @@ export function TipOfTheDay() {
   }
 
   return (
-    <Card className="mt-6 bg-accent/10 border-accent/30 shadow-md animate-fade-in">
+    <Card 
+      className={`mt-6 bg-accent/10 border-accent/30 shadow-md transition-opacity duration-700 ease-in-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+    >
       <CardHeader className="pb-3 pt-4">
         <CardTitle className="text-lg font-headline text-accent flex items-center">
           <Lightbulb className="mr-2 h-5 w-5" />
@@ -46,3 +52,4 @@ export function TipOfTheDay() {
     </Card>
   );
 }
+

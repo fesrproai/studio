@@ -50,7 +50,7 @@ type PageName =
   | "contenido-temas"
   | "detalle-tema"
   | "glosario"
-  | "flashcards" // Added
+  | "flashcards"
   | "buscador"
   | "simuladores"
   | "simulador-toma-muestra"
@@ -70,7 +70,7 @@ const navItems = [
   { id: "inicio", label: "Inicio", icon: Home },
   { id: "contenido-temas", label: "Contenido por Temas", icon: BookOpenText },
   { id: "glosario", label: "Glosario", icon: BookMarked },
-  { id: "flashcards", label: "Flashcards", icon: BookCopy }, // Added
+  { id: "flashcards", label: "Flashcards", icon: BookCopy },
   { id: "buscador", label: "Buscador IA", icon: Search },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
   { id: "calculos", label: "Cálculos", icon: Calculator },
@@ -693,7 +693,7 @@ export default function HomeApp() {
                 </CardContent>
                 <CardFooter className="flex flex-col sm:flex-row justify-between gap-2">
                   <Button onClick={handlePreviousFlashcard} variant="outline">
-                    <Undo2 className="mr-2 h-4 w-4 transform rotate-180" /> Anterior
+                    <Undo2 className="mr-2 h-4 w-4 transform rotate-180 scale-x-[-1]" /> Anterior
                   </Button>
                   <Button onClick={handleShuffleFlashcards} variant="secondary">
                     <Shuffle className="mr-2 h-4 w-4" /> Barajar
@@ -1083,15 +1083,17 @@ export default function HomeApp() {
               <CardContent className="space-y-6">
                  <Card className="bg-card p-4 shadow-inner">
                     <CardTitle className="text-xl mb-3 font-headline text-center">Célula {currentFrotisCellIndex + 1} de {frotisCellsData.length}: {currentCell.name}</CardTitle>
-                    <Image 
-                        src={currentCell.imageSrc} 
-                        alt={`Imagen de ${currentCell.name}`} 
-                        width={300} 
-                        height={300} 
-                        className="rounded-lg shadow-md mx-auto border-2 border-primary/30 object-cover" 
-                        data-ai-hint={currentCell.aiHint}
-                    />
-                    <p className="text-center mt-3 text-muted-foreground">{currentCell.question}</p>
+                    <div className="flex flex-col items-center">
+                        <Image 
+                            src={currentCell.imageSrc} 
+                            alt={`Imagen de ${currentCell.name}`} 
+                            width={300} 
+                            height={300} 
+                            className="rounded-lg shadow-md border-2 border-primary/30 object-cover" 
+                            data-ai-hint={currentCell.aiHint}
+                        />
+                        <p className="text-center mt-4 text-base leading-relaxed">{currentCell.question}</p>
+                    </div>
                  </Card>
 
                 <div className="p-4 border rounded-md bg-card">
@@ -1346,7 +1348,8 @@ export default function HomeApp() {
       setSearchTerm("");
       setAiSearchResult(null);
     }
-  }, [currentPage, handleShuffleFlashcards]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPage]); // Removed handleShuffleFlashcards from dependencies as it's stable
 
   if (!showAppContent) {
     return <SplashScreen />;
