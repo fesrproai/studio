@@ -132,6 +132,102 @@ export const thematicSectionsData: ThematicSection[] = [
               </ul>
             </li>
           </ul>
+          
+          <h3 className={subHeadingStyle}>Intervalos de Referencia de Parámetros Hematológicos</h3>
+          <p className={commonTextStyle}>
+            Los valores de referencia son cruciales para interpretar los resultados del hemograma. Pueden variar según la edad, el sexo y el laboratorio. A continuación, se presentan rangos generales:
+          </p>
+
+          <div className="overflow-x-auto rounded-md border mb-6">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="font-semibold" colSpan={4}>Serie Roja</TableHead>
+                </TableRow>
+                <TableRow>
+                  <TableHead className="font-medium">Grupo Etario</TableHead>
+                  <TableHead className="font-medium">Rec. Glóbulos Rojos (x 10⁶/µL)</TableHead>
+                  <TableHead className="font-medium">Hematocrito (%)</TableHead>
+                  <TableHead className="font-medium">Hemoglobina (g/dL)</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow><TableCell>Recién Nacido</TableCell><TableCell>4.3 – 6.3</TableCell><TableCell>45 – 67</TableCell><TableCell>15.2 – 23.6</TableCell></TableRow>
+                <TableRow><TableCell>1 mes a 12 meses</TableCell><TableCell>3.1 – 5.1</TableCell><TableCell>31 – 43</TableCell><TableCell>10.5 – 12.9</TableCell></TableRow>
+                <TableRow><TableCell>1 año a 4 años</TableCell><TableCell>3.6 – 5.2</TableCell><TableCell>35 – 43</TableCell><TableCell>10.8 – 12.8</TableCell></TableRow>
+                <TableRow><TableCell>5 años a 16 años</TableCell><TableCell>3.7 – 5.7</TableCell><TableCell>31 – 43</TableCell><TableCell>10.7 – 14.7</TableCell></TableRow>
+                <TableRow><TableCell>Adultos Hombres</TableCell><TableCell>4.5 – 5.9</TableCell><TableCell>40 – 50</TableCell><TableCell>13.0 – 17.5</TableCell></TableRow>
+                <TableRow><TableCell>Adultos Mujeres</TableCell><TableCell>4.1 – 5.1</TableCell><TableCell>36 – 46</TableCell><TableCell>12.0 – 15.0</TableCell></TableRow>
+              </TableBody>
+            </Table>
+          </div>
+
+          <div className="overflow-x-auto rounded-md border mb-6">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="font-semibold" colSpan={4}>Índices Eritrocitarios</TableHead>
+                </TableRow>
+                <TableRow>
+                  <TableHead className="font-medium">Grupo Etario</TableHead>
+                  <TableHead className="font-medium">VCM (fL)</TableHead>
+                  <TableHead className="font-medium">HCM (pg)</TableHead>
+                  <TableHead className="font-medium">CHCM (g/dL)</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow><TableCell>Recién nacido</TableCell><TableCell>95 – 121</TableCell><TableCell>33 – 41</TableCell><TableCell>32 – 36</TableCell></TableRow>
+                <TableRow><TableCell>1 mes a 12 meses</TableCell><TableCell>73 – 101</TableCell><TableCell>21 – 33</TableCell><TableCell>32 – 36</TableCell></TableRow>
+                <TableRow><TableCell>1 año a 4 años</TableCell><TableCell>75 – 87</TableCell><TableCell>22 – 33</TableCell><TableCell>32 – 36</TableCell></TableRow>
+                <TableRow><TableCell>5 años a 16 años</TableCell><TableCell>78 – 93</TableCell><TableCell>23 – 34</TableCell><TableCell>32 – 36</TableCell></TableRow>
+                <TableRow><TableCell>Adultos</TableCell><TableCell>82 – 96</TableCell><TableCell>28 – 33</TableCell><TableCell>32 – 36</TableCell></TableRow>
+                 <TableRow><TableCell colSpan={4}><strong>RDW (Amplitud de Distribución Eritrocitaria):</strong> 12 - 14 %; 39 - 46 fL (DE)</TableCell></TableRow>
+              </TableBody>
+            </Table>
+          </div>
+
+          <div className="overflow-x-auto rounded-md border mb-6">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="font-semibold" colSpan={5}>Reticulocitos</TableHead>
+                </TableRow>
+                <TableRow>
+                  <TableHead className="font-medium">Grupo Etario</TableHead>
+                  <TableHead className="font-medium">Relativo (%)</TableHead>
+                  <TableHead className="font-medium">Absoluto (/µL)</TableHead>
+                  <TableHead className="font-medium">Corregido (%)</TableHead>
+                  <TableHead className="font-medium">IPR</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow><TableCell>Recién Nacido</TableCell><TableCell>3 – 6</TableCell><TableCell>110.000 – 330.000</TableCell><TableCell>N/A</TableCell><TableCell>N/A</TableCell></TableRow>
+                <TableRow><TableCell>Adultos</TableCell><TableCell>0.5 – 2.0</TableCell><TableCell>50.000 – 100.000</TableCell><TableCell>0.5 – 1.5</TableCell><TableCell>2 – 3</TableCell></TableRow>
+              </TableBody>
+            </Table>
+          </div>
+          
+          <div className="overflow-x-auto rounded-md border mb-6">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="font-semibold" colSpan={2}>Recuento de Glóbulos Blancos</TableHead>
+                </TableRow>
+                <TableRow>
+                  <TableHead className="font-medium">Grupo Etario</TableHead>
+                  <TableHead className="font-medium">Glóbulos Blancos (x 10³/µL)</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow><TableCell>Recién Nacido</TableCell><TableCell>9 – 35</TableCell></TableRow>
+                <TableRow><TableCell>1 a 12 meses</TableCell><TableCell>6 – 17.5</TableCell></TableRow>
+                <TableRow><TableCell>1 a 4 años</TableCell><TableCell>5.5 – 15.5</TableCell></TableRow>
+                <TableRow><TableCell>5 a 16 años</TableCell><TableCell>4.5 – 13.5</TableCell></TableRow>
+                <TableRow><TableCell>Adultos</TableCell><TableCell>4.4 – 11.3</TableCell></TableRow>
+              </TableBody>
+            </Table>
+          </div>
+
           <h3 className={subHeadingStyle}>Intervalos de Referencia y Valores Críticos</h3>
           <p className={commonTextStyle}>
             Los intervalos de referencia pueden variar ligeramente entre laboratorios, edad y sexo. Los valores críticos son aquellos que representan un riesgo inmediato para la vida del paciente y requieren notificación urgente.
@@ -140,7 +236,7 @@ export const thematicSectionsData: ThematicSection[] = [
             <Info className="h-5 w-5 text-secondary-foreground" />
             <AlertTitle className="font-headline text-secondary-foreground">Importante</AlertTitle>
             <AlertDescription className="text-secondary-foreground/90">
-              La interpretación del hemograma siempre debe realizarse en el contexto clínico del paciente. Un valor aislado no define un diagnóstico.
+              La interpretación del hemograma siempre debe realizarse en el contexto clínico del paciente. Un valor aislado no define un diagnóstico. Consulte siempre los rangos de referencia específicos de su laboratorio.
             </AlertDescription>
           </Alert>
         </CardContent>
@@ -1109,3 +1205,4 @@ export const thematicSectionsData: ThematicSection[] = [
     ),
   }
 ];
+
