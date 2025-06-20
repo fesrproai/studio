@@ -171,7 +171,7 @@ const frotisCellsData = [
     id: 'neutrofilo',
     name: 'Neutrófilo',
     imageSrc: 'https://placehold.co/300x300.png',
-    aiHint: 'neutrophil cell',
+    dataAiHint: 'neutrophil cell',
     question: '¿Qué tipo de leucocito es este, caracterizado por su núcleo multilobulado y citoplasma con gránulos finos de color neutro/rosa pálido?',
     options: ['Neutrófilo', 'Linfocito', 'Monocito', 'Eosinófilo'],
     correctAnswer: 'Neutrófilo',
@@ -181,7 +181,7 @@ const frotisCellsData = [
     id: 'linfocito',
     name: 'Linfocito',
     imageSrc: 'https://placehold.co/300x300.png',
-    aiHint: 'lymphocyte cell',
+    dataAiHint: 'lymphocyte cell',
     question: 'Esta célula presenta un núcleo grande, redondo u ovalado, que ocupa la mayor parte de la célula, con citoplasma escaso y generalmente agranular de color azul claro. ¿Cuál es?',
     options: ['Neutrófilo', 'Linfocito', 'Monocito', 'Basófilo'],
     correctAnswer: 'Linfocito',
@@ -191,7 +191,7 @@ const frotisCellsData = [
     id: 'monocito',
     name: 'Monocito',
     imageSrc: 'https://placehold.co/300x300.png',
-    aiHint: 'monocyte cell',
+    dataAiHint: 'monocyte cell',
     question: 'Este es el leucocito de mayor tamaño, con un núcleo frecuentemente arriñonado o en forma de herradura y citoplasma abundante de color gris azulado, a menudo con vacuolas finas. ¿Qué célula es?',
     options: ['Linfocito', 'Neutrófilo Segmentado', 'Monocito', 'Eosinófilo'],
     correctAnswer: 'Monocito',
@@ -201,7 +201,7 @@ const frotisCellsData = [
     id: 'eosinofilo',
     name: 'Eosinófilo',
     imageSrc: 'https://placehold.co/300x300.png',
-    aiHint: 'eosinophil cell',
+    dataAiHint: 'eosinophil cell',
     question: 'Esta célula se distingue por sus grandes gránulos citoplasmáticos que se tiñen de color rojo-anaranjado brillante con la eosina y un núcleo típicamente bilobulado. ¿Cuál es?',
     options: ['Basófilo', 'Neutrófilo en Banda', 'Linfocito Atípico', 'Eosinófilo'],
     correctAnswer: 'Eosinófilo',
@@ -211,7 +211,7 @@ const frotisCellsData = [
     id: 'basofilo',
     name: 'Basófilo',
     imageSrc: 'https://placehold.co/300x300.png',
-    aiHint: 'basophil cell',
+    dataAiHint: 'basophil cell',
     question: 'Este leucocito es el menos común y posee gránulos grandes, de color azul oscuro o púrpura intenso, que a menudo oscurecen el núcleo. ¿Cómo se llama?',
     options: ['Monocito', 'Basófilo', 'Célula Plasmática', 'Neutrófilo'],
     correctAnswer: 'Basófilo',
@@ -828,10 +828,10 @@ export default function HomeApp() {
               </Card>
             )}
              {!aiSearchResult && !isSearchingAI && searchTerm && (
-                <Alert>
-                    <AlertTriangle className="h-4 w-4" />
-                    <AlertTitle>Sin Resultados</AlertTitle>
-                    <AlertDescription>
+                <Alert variant="destructive" className="bg-destructive/10 border-destructive/30">
+                    <AlertTriangle className="h-4 w-4 text-destructive" />
+                    <AlertTitle className="font-semibold text-destructive">Sin Resultados</AlertTitle>
+                    <AlertDescription className="text-destructive/90">
                         HematoBot no encontró una respuesta para "{searchTerm}" o hubo un problema. Intenta con otra pregunta.
                     </AlertDescription>
                 </Alert>
@@ -1021,9 +1021,12 @@ export default function HomeApp() {
                 </div>
 
                 {microhematocritFeedback && (
-                  <Alert variant={microhematocritFeedback.includes("¡Correcto!") ? "default" : "destructive"} className={`${microhematocritFeedback.includes("¡Correcto!") ? 'bg-green-500/10 border-green-500/30 text-green-700' : ''}`}>
-                    <Info className="h-5 w-5" />
-                    <AlertTitle className="font-semibold">Retroalimentación</AlertTitle>
+                  <Alert 
+                    variant={microhematocritFeedback.includes("¡Correcto!") ? "default" : "destructive"} 
+                    className={`${microhematocritFeedback.includes("¡Correcto!") ? 'bg-green-500/10 border-green-500/30 text-green-700' : 'bg-red-500/10 border-red-500/30 text-red-700'}`}
+                  >
+                    {microhematocritFeedback.includes("¡Correcto!") ? <CheckCircle className="h-5 w-5 text-green-600" /> : <AlertTriangle className="h-5 w-5 text-red-600" />}
+                    <AlertTitle className="font-semibold">{microhematocritFeedback.includes("¡Correcto!") ? "¡Correcto!" : "Revisar"}</AlertTitle>
                     <AlertDescription>{microhematocritFeedback}</AlertDescription>
                   </Alert>
                 )}
@@ -1112,9 +1115,12 @@ export default function HomeApp() {
                 </div>
 
                 {hemogramFeedback && (
-                  <Alert variant={hemogramFeedback.includes("¡Interpretación Correcta!") ? "default" : "destructive"}  className={`${hemogramFeedback.includes("¡Interpretación Correcta!") ? 'bg-green-500/10 border-green-500/30 text-green-700' : ''}`}>
-                    <Info className="h-5 w-5" />
-                    <AlertTitle className="font-semibold">Retroalimentación</AlertTitle>
+                  <Alert 
+                    variant={hemogramFeedback.includes("¡Interpretación Correcta!") ? "default" : "destructive"}  
+                    className={`${hemogramFeedback.includes("¡Interpretación Correcta!") ? 'bg-green-500/10 border-green-500/30 text-green-700' : 'bg-red-500/10 border-red-500/30 text-red-700'}`}
+                  >
+                    {hemogramFeedback.includes("¡Interpretación Correcta!") ? <CheckCircle className="h-5 w-5 text-green-600" /> : <AlertTriangle className="h-5 w-5 text-red-600" />}
+                    <AlertTitle className="font-semibold">{hemogramFeedback.includes("¡Interpretación Correcta!") ? "¡Correcto!" : "Revisar"}</AlertTitle>
                     <AlertDescription className="whitespace-pre-line">{hemogramFeedback}</AlertDescription>
                   </Alert>
                 )}
@@ -1187,7 +1193,7 @@ export default function HomeApp() {
                             width={300} 
                             height={300} 
                             className="rounded-lg shadow-md border-2 border-primary/30 object-cover" 
-                            data-ai-hint={currentCell.aiHint}
+                            data-ai-hint={currentCell.dataAiHint}
                         />
                         <p className="text-center mt-4 text-base leading-relaxed">{currentCell.question}</p>
                     </div>
@@ -1214,8 +1220,11 @@ export default function HomeApp() {
                 </div>
 
                 {showFrotisCellExplanation && frotisSubmissionFeedback && (
-                  <Alert variant={isFrotisCorrect ? "default" : "destructive"}  className={`${isFrotisCorrect ? 'bg-green-500/10 border-green-500/30 text-green-700' : ''}`}>
-                    <Info className="h-5 w-5" />
+                  <Alert 
+                    variant={isFrotisCorrect ? "default" : "destructive"}  
+                    className={`${isFrotisCorrect ? 'bg-green-500/10 border-green-500/30 text-green-700' : 'bg-red-500/10 border-red-500/30 text-red-700'}`}
+                  >
+                    {isFrotisCorrect ? <CheckCircle className="h-5 w-5 text-green-600" /> : <AlertTriangle className="h-5 w-5 text-red-600" />}
                     <AlertTitle className="font-semibold">{isFrotisCorrect ? "¡Correcto!" : "Incorrecto"}</AlertTitle>
                     <AlertDescription className="whitespace-pre-line">{frotisSubmissionFeedback}</AlertDescription>
                   </Alert>
