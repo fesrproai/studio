@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertTriangle, Info, Syringe, TestTubeDiagonal, Dna, Microscope, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, CircuitBoard, Gauge } from 'lucide-react';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { AlertTriangle, Info, Syringe, TestTubeDiagonal, Dna, Microscope, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, CircuitBoard, Gauge, ShieldCheck, Droplet, ThermometerSnowflake, ListChecks, Cog, BellRing, BarChart3, BrainCircuit } from 'lucide-react';
 
 export interface ThematicSection {
   id: string;
@@ -550,7 +551,7 @@ export const thematicSectionsData: ThematicSection[] = [
             Los eritrocitos son más densos que el plasma y tienden a sedimentar. En condiciones normales, los eritrocitos tienen una carga superficial negativa que causa repulsión mutua, enlenteciendo la sedimentación. En procesos inflamatorios, infecciosos o neoplásicos, aumentan las proteínas plasmáticas asimétricas (especialmente fibrinógeno e inmunoglobulinas). Estas proteínas disminuyen la carga negativa de los eritrocitos, promoviendo su agregación en forma de "pilas de monedas" (rouleaux). Estas agrupaciones son más grandes y pesadas, por lo que sedimentan más rápidamente.
           </p>
 
-          <h3 className={subHeadingStyle}>Método de Westergren (Modificado)</h3>
+          <h3 className={subHeadingStyle}>Método Westergren (Modificado)</h3>
           <ul className="space-y-2">
             <li className={listItemStyle}>Se utiliza sangre anticoagulada con citrato de sodio (proporción sangre:anticoagulante 4:1) o EDTA (diluida con solución salina o citrato).</li>
             <li className={listItemStyle}>La sangre se introduce en un tubo de Westergren, que es una pipeta de vidrio o plástico de 300 mm de longitud, con un diámetro interno de 2.5 mm y graduada de 0 a 200 mm.</li>
@@ -600,7 +601,7 @@ export const thematicSectionsData: ThematicSection[] = [
       <Card className="w-full shadow-lg">
         <CardHeader>
           <CardTitle className="text-3xl font-bold text-primary flex items-center">
-            <Microscope className="text-4xl mr-3" /> Frotis Sanguíneo y Coloración
+            <Microscope className="text-4xl mr-3" /> Frotis Sanguíneo y Coloración de Wright
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -829,43 +830,282 @@ export const thematicSectionsData: ThematicSection[] = [
         </CardContent>
       </Card>
     ),
+  },
+  {
+    id: "estabilidad-muestras",
+    title: "Estabilidad de las Muestras",
+    emoji: "❄️",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <ThermometerSnowflake className="text-4xl mr-3" /> Estabilidad de las Muestras y Tiempos de Conservación
+          </CardTitle>
+          <CardDescription>
+            Tabla 1. Tiempo de conservación máximo de la muestra de acuerdo a la temperatura, anticoagulante y tipo de prueba.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto rounded-md border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="font-semibold">Prueba</TableHead>
+                  <TableHead className="font-semibold">Tiempo de Estabilidad</TableHead>
+                  <TableHead className="font-semibold">Temperatura</TableHead>
+                  <TableHead className="font-semibold">Anticoagulante</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de Eritrocitos</TableCell>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Hemoglobina</TableCell>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Hematocrito</TableCell>
+                  <TableCell>48 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Índices eritrocitarios</TableCell>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>8 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de leucocitos</TableCell>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>8 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Fórmula leucocitaria</TableCell>
+                  <TableCell>12 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>4 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de Eosinófilos</TableCell>
+                  <TableCell>4 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>2 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de plaquetas</TableCell>
+                  <TableCell>5 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>8 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de Reticulocitos</TableCell>
+                  <TableCell>48 hrs</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>24 hrs</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>VHS</TableCell>
+                  <TableCell>4-5 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                  <TableCell>Citrato</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>Resistencia osmótica</TableCell>
+                  <TableCell>2 hora</TableCell>
+                  <TableCell>25°C</TableCell>
+                  <TableCell>Heparina</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
+          <Alert variant="default" className="mt-6 bg-accent/10 border-accent/30">
+            <Info className="h-5 w-5 text-accent" />
+            <AlertTitle className="font-headline text-accent">Nota Importante</AlertTitle>
+            <AlertDescription className="text-accent/90">
+              Estos son tiempos máximos de conservación. Siempre es preferible procesar las muestras lo antes posible para asegurar la integridad y la precisión de los resultados. Consulte las guías específicas de su laboratorio y los insertos de los reactivos.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  {
+    id: "parametros-hematologicos",
+    title: "Parámetros Hematológicos de Referencia",
+    emoji: "📊",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <ListChecks className="text-4xl mr-3" /> Parámetros Hematológicos de Referencia
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            Esta sección presentará tablas con los valores de referencia comunes para los principales parámetros hematológicos en adultos y, si es posible, variaciones por edad y sexo.
+          </p>
+          <Image src="https://placehold.co/600x300.png" alt="Tabla de referencia" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="medical chart values" />
+          <Alert variant="default">
+            <Info className="h-5 w-5" />
+            <AlertTitle>En Construcción</AlertTitle>
+            <AlertDescription>
+              Estamos recopilando y formateando los datos de referencia. ¡Vuelve pronto! Es crucial recordar que los valores de referencia pueden variar ligeramente entre diferentes laboratorios.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  {
+    id: "tecnologia-contadores",
+    title: "Tecnología de Contadores Hematológicos",
+    emoji: "⚙️",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <Cog className="text-4xl mr-3" /> Tecnología de Contadores Hematológicos
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            Exploración de los principios tecnológicos detrás de los contadores hematológicos automáticos, como la impedancia, citometría de flujo, y dispersión de luz.
+          </p>
+          <Image src="https://placehold.co/600x300.png" alt="Interior de contador hematológico" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="hematology analyzer technology" />
+           <Alert variant="default">
+            <Info className="h-5 w-5" />
+            <AlertTitle>En Construcción</AlertTitle>
+            <AlertDescription>
+              Detalles sobre cómo funcionan estas tecnologías para analizar células sanguíneas.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  {
+    id: "valores-alerta",
+    title: "Valores de Alerta en Hematología",
+    emoji: "🔔",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <BellRing className="text-4xl mr-3" /> Valores de Alerta Críticos
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            Identificación de valores hematológicos críticos que requieren notificación inmediata al personal médico debido a su potencial riesgo para el paciente.
+          </p>
+          <Image src="https://placehold.co/600x300.png" alt="Alerta médica" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="medical alert symbol" />
+           <Alert variant="destructive">
+            <AlertTriangle className="h-5 w-5" />
+            <AlertTitle>Importancia Clínica</AlertTitle>
+            <AlertDescription>
+              El reconocimiento y comunicación oportuna de valores críticos es vital. Contenido en desarrollo.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  {
+    id: "interpretacion-hemograma",
+    title: "Interpretación Avanzada de Hemograma",
+    emoji: "📈",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <BarChart3 className="text-4xl mr-3" /> Interpretación Avanzada del Hemograma
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            Guías y ejemplos para la interpretación de resultados complejos del hemograma, correlacionando diferentes parámetros y considerando el contexto clínico.
+          </p>
+          <Image src="https://placehold.co/600x300.png" alt="Análisis de datos de hemograma" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="data analysis charts" />
+           <Alert variant="default">
+            <Info className="h-5 w-5" />
+            <AlertTitle>En Desarrollo</AlertTitle>
+            <AlertDescription>
+              Casos clínicos y patrones de resultados para una comprensión más profunda.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  {
+    id: "simuladores-interactivos",
+    title: "Simuladores Interactivos Adicionales",
+    emoji: "🧠",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <BrainCircuit className="text-4xl mr-3" /> Más Simuladores Interactivos
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            Esta sección podría albergar futuros simuladores para otros procedimientos o interpretaciones hematológicas, como identificación de células en frotis, casos de coagulación, etc.
+          </p>
+          <Image src="https://placehold.co/600x300.png" alt="Ideas de simulación" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="virtual reality lab" />
+           <Alert variant="default">
+            <Info className="h-5 w-5" />
+            <AlertTitle>Próximas Adiciones</AlertTitle>
+            <AlertDescription>
+              Planeamos expandir nuestra gama de herramientas interactivas.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
   }
 ];
-
-// Ensure thematicSectionsData has at least 15 items, adding more placeholders if needed for future expansion.
-// This part is illustrative; actual data should drive the content.
-const existingSectionsCount = thematicSectionsData.length;
-const requiredPlaceholders = Math.max(0, 15 - existingSectionsCount);
-
-if (requiredPlaceholders > 0) {
-  for (let i = 0; i < requiredPlaceholders; i++) {
-    const sectionId = `placeholder-section-${i + 1}`;
-    thematicSectionsData.push({
-      id: sectionId,
-      title: `Tema Adicional ${i + 1}`,
-      emoji: "🚧",
-      content: () => (
-        <Card className="w-full shadow-lg">
-          <CardHeader>
-            <CardTitle className="text-3xl font-bold text-primary flex items-center">
-              <span className="text-4xl mr-3">🚧</span> Tema Adicional {i + 1}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <p className={commonTextStyle}>
-              Contenido para esta sección está en desarrollo. ¡Vuelve pronto!
-            </p>
-            <Image src="https://placehold.co/600x300.png" alt="Contenido en desarrollo" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="under construction placeholder" />
-            <Alert variant="default">
-              <Info className="h-5 w-5" />
-              <AlertTitle>En Construcción</AlertTitle>
-              <AlertDescription>
-                Estamos trabajando para traerte más contenido de calidad.
-              </AlertDescription>
-            </Alert>
-          </CardContent>
-        </Card>
-      ),
-    });
-  }
-}
