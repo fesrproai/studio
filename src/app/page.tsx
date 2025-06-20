@@ -493,7 +493,7 @@ export default function HomeApp() {
                 return (
                   <Card 
                     key={section.id} 
-                    className="hover:shadow-xl transition-shadow cursor-pointer"
+                    className="cursor-pointer transition-all duration-200 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:border-primary/30"
                     onClick={() => navigateTo("detalle-tema", { id: section.id })}
                     role="button"
                     tabIndex={0}
@@ -642,7 +642,7 @@ export default function HomeApp() {
               {simulators.map(sim => (
                  <Card 
                     key={sim.id} 
-                    className="hover:shadow-xl transition-shadow cursor-pointer flex flex-col"
+                    className="cursor-pointer transition-all duration-200 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:border-primary/30 flex flex-col"
                     onClick={() => navigateTo(sim.page)}
                     role="button"
                     tabIndex={0}
@@ -660,7 +660,7 @@ export default function HomeApp() {
                     <p className="text-sm text-muted-foreground">{sim.description}</p>
                   </CardContent>
                    <CardFooter>
-                     <Button variant="outline" className="w-full" tabIndex={-1}>
+                     <Button variant="default" className="w-full" tabIndex={-1}>
                         Iniciar Simulación <MoveRight className="ml-2 h-4 w-4" />
                       </Button>
                   </CardFooter>
