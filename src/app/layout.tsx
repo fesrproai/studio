@@ -3,6 +3,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/contexts/auth-context';
+import { FontSizeProvider } from '@/contexts/font-size-context'; // Added
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
@@ -27,8 +28,10 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <AuthProvider>
           <ThemeProvider>
-            {children}
-            <Toaster />
+            <FontSizeProvider> {/* Added */}
+              {children}
+              <Toaster />
+            </FontSizeProvider> {/* Added */}
           </ThemeProvider>
         </AuthProvider>
       </body>

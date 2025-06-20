@@ -86,6 +86,19 @@ body {
 }
 
 @layer base {
+  html {
+    font-size: 16px; /* Default base for rem calculations, Tailwind scales based on this */
+  }
+  html.font-size-sm {
+    font-size: 14px;
+  }
+  html.font-size-base { /* Explicitly defining for clarity, matches default */
+    font-size: 16px;
+  }
+  html.font-size-lg {
+    font-size: 18px;
+  }
+
   * {
     @apply border-border;
   }

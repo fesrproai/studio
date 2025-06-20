@@ -29,6 +29,8 @@ import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { SplashScreen } from '@/components/hematogo/splash-screen';
+import { TipOfTheDay } from '@/components/hematogo/tip-of-the-day'; // Added
+import { useFontSize } from '@/contexts/font-size-context'; // Added
 
 import { useAuth } from '@/contexts/auth-context';
 import { auth } from '@/lib/firebase';
@@ -36,7 +38,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo, Target
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo, Target, Link as LinkIcon // Added LinkIcon
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -54,6 +56,7 @@ type PageName =
   | "simulador-microhematocrito"
   | "simulador-hemograma"
   | "simulador-frotis"
+  | "recursos" // Added
   | "ajustes";
 
 interface CurrentPageDetail {
@@ -67,6 +70,7 @@ const navItems = [
   { id: "glosario", label: "Glosario", icon: BookMarked },
   { id: "buscador", label: "Buscador", icon: Search },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
+  { id: "recursos", label: "Recursos", icon: LinkIcon }, // Added
   { id: "ajustes", label: "Ajustes", icon: Settings },
 ];
 
@@ -209,6 +213,7 @@ export default function HomeApp() {
   const [isSearchingAI, setIsSearchingAI] = useState(false);
   const { toast } = useToast();
   const { user, loading: authLoading, isFirebaseInitialized } = useAuth();
+  const { fontSize, setFontSize } = useFontSize(); // Added
 
   const [showAppContent, setShowAppContent] = useState(false);
 
@@ -450,28 +455,28 @@ export default function HomeApp() {
                   de los temas fundamentales de la hematología clínica, basada en la guía "Hematología Básica".
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6" onClick={() => navigateTo("contenido-temas")}>
+                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("contenido-temas")}>
                     <BookOpenText className="mr-3 h-6 w-6" />
                     <div>
                       <p className="font-semibold">Contenido por Temas</p>
                       <p className="text-sm font-normal text-primary-foreground/80">Explora los capítulos de la guía.</p>
                     </div>
                   </Button>
-                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6" onClick={() => navigateTo("glosario")}>
+                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("glosario")}>
                     <BookMarked className="mr-3 h-6 w-6" />
                      <div>
                       <p className="font-semibold">Glosario</p>
                       <p className="text-sm font-normal text-primary-foreground/80">Consulta definiciones clave.</p>
                     </div>
                   </Button>
-                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6" onClick={() => navigateTo("buscador")}>
+                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("buscador")}>
                     <Search className="mr-3 h-6 w-6" />
                      <div>
                       <p className="font-semibold">Buscador IA de Términos</p>
                       <p className="text-sm font-normal text-primary-foreground/80">Encuentra información con IA.</p>
                     </div>
                   </Button>
-                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6" onClick={() => navigateTo("simuladores")}>
+                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("simuladores")}>
                     <FlaskConical className="mr-3 h-6 w-6" />
                      <div>
                       <p className="font-semibold">Simuladores Interactivos</p>
@@ -480,6 +485,7 @@ export default function HomeApp() {
                   </Button>
                 </div>
                  <Image src="https://placehold.co/800x300.png" alt="Logo de HematoGO" width={800} height={300} className="rounded-lg shadow-md mt-8 mx-auto" data-ai-hint="hematology laboratory" />
+                 <TipOfTheDay /> {/* Added Tip of the Day */}
               </CardContent>
             </Card>
           </PageContainer>
@@ -521,7 +527,7 @@ export default function HomeApp() {
       case "detalle-tema":
         const section = thematicSectionsData.find(s => s.id === currentPageDetail?.id);
         if (section) {
-          return <PageContainer>{section.content()}</PageContainer>;
+          return <PageContainer title={section.title}>{section.content()}</PageContainer>;
         }
         return <PageContainer title="Error"><p>Sección no encontrada.</p></PageContainer>;
       
@@ -534,7 +540,7 @@ export default function HomeApp() {
                 placeholder="Buscar término en el glosario..." 
                 value={glossarySearchTerm}
                 onChange={(e) => setGlossarySearchTerm(e.target.value)}
-                className="pl-10"
+                className="pl-10 text-base"
                 aria-label="Buscar en Glosario"
               />
               <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -575,7 +581,7 @@ export default function HomeApp() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                className="flex-grow"
+                className="flex-grow text-base"
                 aria-label="Campo de búsqueda IA"
               />
               <Button onClick={handleSearch} disabled={isSearchingAI} aria-label="Buscar con IA">
@@ -623,6 +629,16 @@ export default function HomeApp() {
                     </AlertDescription>
                 </Alert>
             )}
+            <Card className="mt-8">
+              <CardHeader className="pb-3 pt-4">
+                <CardTitle className="text-xl font-headline text-primary/80">Historial de Búsqueda</CardTitle>
+              </CardHeader>
+              <CardContent className="pb-4">
+                <p className="text-sm text-muted-foreground italic">
+                  Tus búsquedas recientes aparecerán aquí. (Funcionalidad próximamente)
+                </p>
+              </CardContent>
+            </Card>
           </PageContainer>
         );
 
@@ -662,7 +678,7 @@ export default function HomeApp() {
                     <p className="text-sm text-muted-foreground">{sim.description}</p>
                   </CardContent>
                    <CardFooter>
-                     <Button variant="default" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground" tabIndex={-1}>
+                     <Button variant="default" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground transition-transform hover:scale-105" tabIndex={-1}>
                         Iniciar Simulación <MoveRight className="ml-2 h-4 w-4" />
                       </Button>
                   </CardFooter>
@@ -986,7 +1002,58 @@ export default function HomeApp() {
             </Card>
           </PageContainer>
         );
-
+      
+      case "recursos": // New case for Resources
+        return (
+          <PageContainer title="Recursos Externos Curados">
+            <Card className="shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-3xl font-bold text-primary flex items-center">
+                   <LinkIcon className="text-4xl mr-3" /> Sitios Web y Atlas Recomendados
+                </CardTitle>
+                <CardDescription>
+                  Una colección de enlaces útiles para expandir tu conocimiento en hematología.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="p-4 border rounded-lg hover:shadow-md transition-shadow">
+                  <h4 className="font-semibold text-lg text-primary mb-1">Atlas de Histología (University of Michigan)</h4>
+                  <p className="text-sm text-muted-foreground mb-2">Excelente recurso visual para morfología celular, incluyendo frotis sanguíneos.</p>
+                  <Button asChild variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
+                    <a href="https://histologyguide.com/" target="_blank" rel="noopener noreferrer">
+                      Visitar Atlas de Histología <ExternalLink className="inline h-4 w-4 ml-1" />
+                    </a>
+                  </Button>
+                </div>
+                <div className="p-4 border rounded-lg hover:shadow-md transition-shadow">
+                  <h4 className="font-semibold text-lg text-primary mb-1">BloodLine Image Atlas (ASH)</h4>
+                  <p className="text-sm text-muted-foreground mb-2">Completo atlas de imágenes de la Sociedad Americana de Hematología (ASH).</p>
+                   <Button asChild variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
+                    <a href="https://imagebank.hematology.org/" target="_blank" rel="noopener noreferrer">
+                      Visitar BloodLine (ASH) <ExternalLink className="inline h-4 w-4 ml-1" />
+                    </a>
+                  </Button>
+                </div>
+                 <div className="p-4 border rounded-lg hover:shadow-md transition-shadow">
+                  <h4 className="font-semibold text-lg text-primary mb-1">Hematology.org (ASH)</h4>
+                  <p className="text-sm text-muted-foreground mb-2">Sitio principal de la Sociedad Americana de Hematología, con guías, noticias y recursos educativos.</p>
+                   <Button asChild variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
+                    <a href="https://www.hematology.org/" target="_blank" rel="noopener noreferrer">
+                      Visitar ASH <ExternalLink className="inline h-4 w-4 ml-1" />
+                    </a>
+                  </Button>
+                </div>
+                 <Alert>
+                   <Info className="h-4 w-4" />
+                   <AlertTitle className="font-headline">En Expansión</AlertTitle>
+                   <AlertDescription>
+                     Esta lista se expandirá con más recursos valiosos. ¡Si tienes sugerencias, háznoslo saber! (Funcionalidad de sugerencia próximamente).
+                   </AlertDescription>
+                 </Alert>
+              </CardContent>
+            </Card>
+          </PageContainer>
+        );
 
       case "ajustes":
         return (
@@ -1003,6 +1070,16 @@ export default function HomeApp() {
                       Modo Claro / Oscuro
                     </Label>
                     <ThemeToggleButton />
+                  </div>
+                  <div className="flex items-center justify-between p-4 border rounded-lg">
+                    <Label htmlFor="font-size-settings" className="text-base">
+                      Tamaño de Fuente
+                    </Label>
+                    <div className="flex gap-2">
+                      <Button variant={fontSize === 'sm' ? 'default' : 'outline'} size="sm" onClick={() => setFontSize('sm')}>Pequeña</Button>
+                      <Button variant={fontSize === 'base' ? 'default' : 'outline'} size="sm" onClick={() => setFontSize('base')}>Mediana</Button>
+                      <Button variant={fontSize === 'lg' ? 'default' : 'outline'} size="sm" onClick={() => setFontSize('lg')}>Grande</Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -1153,4 +1230,3 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
-
