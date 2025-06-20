@@ -30,7 +30,7 @@ import { useToast } from "@/hooks/use-toast"
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -64,19 +64,30 @@ const navItems = [
 const thematicIcons: { [key: string]: React.ElementType } = {
   bioseguridad: ShieldCheck,
   'conducta-accidentes': AlertTriangle,
-  'reactivos-peligrosos': Biohazard,
   hemograma: Droplet,
   hematopoyesis: Dna,
   'toma-muestras': Syringe,
   anticoagulantes: TestTubeDiagonal,
-  'estabilidad-muestras': ThermometerSnowflake,
-  'parametros-hematologicos': ListChecks,
-  'tecnologia-contadores': Cog,
   'frotis-morfologia': Microscope,
   'pruebas-coagulacion': Gauge,
-  'valores-alerta': BellRing,
-  'interpretacion-hemograma': BarChart3,
-  'simuladores-interactivos': BrainCircuit,
+  
+  // New/updated icons based on added content
+  'determinacion-hematocrito': Layers,
+  'determinacion-hemoglobina': Beaker,
+  'indices-eritrocitarios': Calculator,
+  'recuento-reticulocitos': ScanSearch,
+  'velocidad-sedimentacion': AlignVerticalSpaceAround,
+  'conteo-leucocitario': UsersRound,
+  'contadores-automaticos': CircuitBoard,
+
+  // Default / Placeholders from existing code - review if still needed or covered
+  'reactivos-peligrosos': Biohazard, // Keep if relevant section exists or is planned
+  'estabilidad-muestras': ThermometerSnowflake, // Keep if relevant
+  'parametros-hematologicos': ListChecks, // Potentially covered by new detailed sections or hemograma
+  'tecnologia-contadores': Cog, // Superseded by 'contadores-automaticos' with CircuitBoard icon
+  'valores-alerta': BellRing, // Keep if relevant
+  'interpretacion-hemograma': BarChart3, // Related to hemograma interpretation simulator
+  'simuladores-interactivos': BrainCircuit, // General category for simulators
 };
 
 function AppLogo() {
@@ -534,7 +545,7 @@ export default function HomeApp() {
                 </div>
                 <Image src="https://placehold.co/700x250.png" alt="Simulación de Toma de Muestra" width={700} height={250} className="rounded-lg shadow-md mx-auto" data-ai-hint="phlebotomy procedure steps" />
                 
-                <Accordion type="single" collapsible className="w-full" value={`phleb-item-${currentPhlebotomyStep}`} onValueChange={(value) => setCurrentPhlebotomyStep(phlebotomySteps.findIndex(s => `phleb-item-${s.id}` === value) )}>
+                <Accordion type="single" collapsible className="w-full" value={`phleb-item-${currentPhlebotomyStep}`} onValueChange={(value) => setCurrentPhlebotomyStep(phlebotomySteps.findIndex(s => `phleb-item-${phlebotomySteps.findIndex(step => step.id === s.id)}` === value) )}>
                   {phlebotomySteps.map((step, index) => (
                     <AccordionItem value={`phleb-item-${index}`} key={step.id} id={`phleb-item-${index}`}>
                       <AccordionTrigger id={`phleb-item-${index}-trigger`} className={`text-lg font-semibold ${phlebotomyStepsCompleted[index] ? 'text-green-600' : ''}`}>
@@ -754,6 +765,11 @@ export default function HomeApp() {
     if (currentPage === "simulador-toma-muestra") resetPhlebotomySimulator();
     if (currentPage === "simulador-microhematocrito") resetMicrohematocritSimulator();
     if (currentPage === "simulador-hemograma") resetHemogramSimulator();
+     // Reset AI search when navigating away from search page or to a new search
+    if (currentPage !== "buscador") {
+      setSearchTerm("");
+      setAiSearchResult(null);
+    }
   }, [currentPage]);
 
 
