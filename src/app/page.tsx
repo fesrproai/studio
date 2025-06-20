@@ -35,7 +35,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, Gauge, CircuitBoard
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -85,24 +85,22 @@ const thematicIcons: { [key: string]: React.ElementType } = {
   'velocidad-sedimentacion': AlignVerticalSpaceAround,
   'conteo-leucocitario': UsersRound,
   'contadores-automaticos': CircuitBoard,
-  'reactivos-peligrosos': Biohazard,
+  'reactivos-peligrosos': Biohazard, // Placeholder, no specific icon in request, using Biohazard
   'estabilidad-muestras': ThermometerSnowflake,
-  'parametros-hematologicos': ListChecks,
+  'parametros-hematologicos': ListChecks, // Placeholder
   'tecnologia-contadores': Cog, 
   'valores-alerta': BellRing, 
   'interpretacion-hemograma': BarChart3, 
-  'simuladores-interactivos': BrainCircuit, 
+  'simuladores-interactivos': BrainCircuit, // Placeholder
 };
 
 function AppLogo() {
   return (
     <div className="flex items-center gap-2 px-2 py-3">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="h-10 w-10 text-primary">
-        <path fill="currentColor" d="M50,5 A20,20 0 0,0 30,25 L30,45 A5,5 0 0,0 35,50 L45,50 A5,5 0 0,0 50,45 L50,25 A20,20 0 0,0 50,5 M50,55 A20,20 0 0,0 70,75 L70,95 A5,5 0 0,0 65,100 L55,100 A5,5 0 0,0 50,95 L50,75 A20,20 0 0,0 50,55 M20,35 Q15,50 20,65 L30,65 Q35,50 30,35 Z M80,35 Q85,50 80,65 L70,65 Q65,50 70,35 Z"/>
-        <circle cx="30" cy="20" r="4" fill="hsl(var(--accent))" />
-        <circle cx="70" cy="20" r="4" fill="hsl(var(--accent))" />
-        <circle cx="30" cy="80" r="4" fill="hsl(var(--accent))" />
-        <circle cx="70" cy="80" r="4" fill="hsl(var(--accent))" />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-10 w-10">
+        <path fill="#B00020" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
+        <circle cx="32" cy="33" r="12" fill="#FFFFFF"/>
+        <circle cx="32" cy="33" r="7" fill="#4A4A4A" fill-opacity="0.3"/>
       </svg>
       <div className="flex flex-col">
         <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
@@ -1124,12 +1122,10 @@ export default function HomeApp() {
           <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 md:hidden">
             <SidebarTrigger className="sm:hidden" />
             <div className="flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="h-6 w-6 text-primary">
-                 <path fill="currentColor" d="M50,5 A20,20 0 0,0 30,25 L30,45 A5,5 0 0,0 35,50 L45,50 A5,5 0 0,0 50,45 L50,25 A20,20 0 0,0 50,5 M50,55 A20,20 0 0,0 70,75 L70,95 A5,5 0 0,0 65,100 L55,100 A5,5 0 0,0 50,95 L50,75 A20,20 0 0,0 50,55 M20,35 Q15,50 20,65 L30,65 Q35,50 30,35 Z M80,35 Q85,50 80,65 L70,65 Q65,50 70,35 Z"/>
-                <circle cx="30" cy="20" r="4" fill="hsl(var(--accent))" />
-                <circle cx="70" cy="20" r="4" fill="hsl(var(--accent))" />
-                <circle cx="30" cy="80" r="4" fill="hsl(var(--accent))" />
-                <circle cx="70" cy="80" r="4" fill="hsl(var(--accent))" />
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-6 w-6">
+                <path fill="#B00020" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
+                <circle cx="32" cy="33" r="12" fill="#FFFFFF"/>
+                <circle cx="32" cy="33" r="7" fill="#4A4A4A" fill-opacity="0.3"/>
               </svg>
               <h1 className="text-lg font-bold font-headline text-primary">HematoGO</h1>
             </div>
