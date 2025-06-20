@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   Sidebar,
   SidebarProvider,
@@ -30,7 +30,7 @@ import { useToast } from "@/hooks/use-toast"
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -141,6 +141,9 @@ export default function HomeApp() {
   const [aiSearchResult, setAiSearchResult] = useState<string | null>(null);
   const [isSearchingAI, setIsSearchingAI] = useState(false);
   const { toast } = useToast();
+
+  // Glossary search state
+  const [glossarySearchTerm, setGlossarySearchTerm] = useState("");
 
   // Phlebotomy simulator state
   const [currentPhlebotomyStep, setCurrentPhlebotomyStep] = useState(0);
@@ -255,6 +258,7 @@ export default function HomeApp() {
   const navigateTo = (page: PageName, detail: CurrentPageDetail | null = null) => {
     setCurrentPage(page);
     setCurrentPageDetail(detail);
+    setGlossarySearchTerm(""); // Reset glossary search on any navigation
     const mobileSidebarTrigger = document.querySelector('[data-sidebar="trigger"]') as HTMLElement;
     if (mobileSidebarTrigger && window.innerWidth < 768) {
       const sheet = document.querySelector('[data-sidebar="sidebar"][data-mobile="true"]');
@@ -263,6 +267,19 @@ export default function HomeApp() {
       }
     }
   };
+
+  const filteredGlossaryTerms = useMemo(() => {
+    if (!glossarySearchTerm.trim()) {
+      return [...glossaryTermsData].sort((a,b) => a.term.localeCompare(b.term));
+    }
+    const lowercasedFilter = glossarySearchTerm.toLowerCase();
+    return glossaryTermsData
+      .filter(term => 
+        term.term.toLowerCase().includes(lowercasedFilter) || 
+        term.definition.toLowerCase().includes(lowercasedFilter)
+      )
+      .sort((a,b) => a.term.localeCompare(b.term));
+  }, [glossarySearchTerm]);
   
   const renderContent = () => {
     switch (currentPage) {
@@ -277,8 +294,7 @@ export default function HomeApp() {
               <CardContent className="space-y-6">
                 <p className="text-lg leading-relaxed">
                   Esta aplicación está diseñada para ser tu compañera en el aprendizaje y la consulta rápida
-                  de los temas fundamentales de la hematología clínica, basada en la guía "Hematología Básica"
-                  de la Universidad Santo Tomás.
+                  de los temas fundamentales de la hematología clínica, basada en la guía "Hematología Básica".
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Button size="lg" variant="default" className="w-full justify-start text-left py-6" onClick={() => navigateTo("contenido-temas")}>
@@ -357,21 +373,42 @@ export default function HomeApp() {
         return <PageContainer title="Error"><p>Sección no encontrada.</p></PageContainer>;
       
       case "glosario":
-        const sortedGlossary = [...glossaryTermsData].sort((a,b) => a.term.localeCompare(b.term));
         return (
           <PageContainer title="Glosario de Términos">
-            <div className="space-y-4">
-              {sortedGlossary.map(term => (
-                <Card key={term.id} className="shadow-md">
-                  <CardHeader>
-                    <CardTitle className="text-xl font-headline text-primary">{term.term}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p dangerouslySetInnerHTML={{ __html: term.definition }} className="text-base leading-relaxed" />
-                  </CardContent>
-                </Card>
-              ))}
+            <div className="mb-6 relative">
+              <Input 
+                type="search" 
+                placeholder="Buscar término en el glosario..." 
+                value={glossarySearchTerm}
+                onChange={(e) => setGlossarySearchTerm(e.target.value)}
+                className="pl-10"
+                aria-label="Buscar en Glosario"
+              />
+              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             </div>
+            
+            {filteredGlossaryTerms.length > 0 ? (
+              <div className="space-y-4">
+                {filteredGlossaryTerms.map(term => (
+                  <Card key={term.id} className="shadow-md">
+                    <CardHeader>
+                      <CardTitle className="text-xl font-headline text-primary">{term.term}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p dangerouslySetInnerHTML={{ __html: term.definition }} className="text-base leading-relaxed" />
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            ) : (
+              <Alert>
+                <Info className="h-4 w-4" />
+                <AlertTitle>No se encontraron términos</AlertTitle>
+                <AlertDescription>
+                  No hay términos que coincidan con "{glossarySearchTerm}". Intenta con otra palabra.
+                </AlertDescription>
+              </Alert>
+            )}
           </PageContainer>
         );
 
