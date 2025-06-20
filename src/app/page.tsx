@@ -479,7 +479,7 @@ export default function HomeApp() {
                     </div>
                   </Button>
                 </div>
-                 <Image src="https://placehold.co/800x300.png" alt="Logo de HematoGO" width={800} height={300} className="rounded-lg shadow-md mt-8 mx-auto" data-ai-hint="hematology logo" />
+                 <Image src="https://placehold.co/800x300.png" alt="Logo de HematoGO" width={800} height={300} className="rounded-lg shadow-md mt-8 mx-auto" data-ai-hint="hematology laboratory" />
               </CardContent>
             </Card>
           </PageContainer>
@@ -910,9 +910,18 @@ export default function HomeApp() {
                   <Microscope className="h-10 w-10 text-primary" />
                   <CardTitle className="text-3xl font-headline">Identificación de Células Sanguíneas</CardTitle>
                 </div>
-                <CardDescription>
-                  Observa la célula en la imagen (o la descripción) y selecciona el tipo correcto. 
-                  Puedes usar el <a href="https://histologyguide.com/slideview/MH-033-blood-smear/07-slide-1.html" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:text-primary/80">Atlas de Histología (MH 033 Blood Smear) <ExternalLink className="inline h-4 w-4 ml-1" /></a> como referencia.
+                 <CardDescription>
+                  Observa la célula en la imagen (o la descripción) y selecciona el tipo correcto. Puedes usar el {' '}
+                  <Button 
+                    variant="link" 
+                    asChild 
+                    className="p-0 h-auto text-base text-primary hover:text-primary/80"
+                  >
+                    <a href="https://histologyguide.com/slideview/MH-033-blood-smear/07-slide-1.html" target="_blank" rel="noopener noreferrer">
+                      Atlas de Histología (MH 033 Blood Smear) <ExternalLink className="inline h-4 w-4 ml-1" />
+                    </a>
+                  </Button>
+                  {' '}como referencia.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">

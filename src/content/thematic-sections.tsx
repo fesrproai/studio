@@ -20,6 +20,7 @@ const subHeadingStyle = "text-xl font-semibold mt-6 mb-3 font-headline text-prim
 const subSubHeadingStyle = "text-lg font-semibold mt-4 mb-2 font-headline text-primary/90";
 
 export const thematicSectionsData: ThematicSection[] = [
+  // 1. Fundamentos y Seguridad
   {
     id: "bioseguridad",
     title: "Bioseguridad en el laboratorio",
@@ -94,6 +95,285 @@ export const thematicSectionsData: ThematicSection[] = [
       </Card>
     ),
   },
+  // 2. La Sangre y su Origen
+  {
+    id: "hematopoyesis",
+    title: "Hematopoyesis",
+    emoji: "🧬",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <Dna className="text-4xl mr-3" /> Hematopoyesis
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            La hematopoyesis es el proceso continuo de formación, desarrollo y maduración de todas las células sanguíneas a partir de una célula madre hematopoyética pluripotencial.
+          </p>
+          <Image src="https://placehold.co/600x400.png" alt="Proceso de Hematopoyesis" width={600} height={400} className="rounded-md shadow-md mx-auto" data-ai-hint="hematopoiesis cell diagram" />
+          <h3 className={subHeadingStyle}>Sitios de Hematopoyesis</h3>
+          <ul className="space-y-2">
+            <li className={listItemStyle}><strong>Vida Fetal:</strong> Saco vitelino, hígado, bazo, médula ósea.</li>
+            <li className={listItemStyle}><strong>Postnatal:</strong> Principalmente en la médula ósea de huesos planos (cráneo, vértebras, esternón, costillas, pelvis) y epífisis de huesos largos.</li>
+          </ul>
+          <h3 className={subHeadingStyle}>Líneas Celulares Principales</h3>
+          <ul className="space-y-2">
+            <li className={listItemStyle}><strong>Línea Mieloide:</strong> Origina eritrocitos, plaquetas, granulocitos (neutrófilos, eosinófilos, basófilos) y monocitos.</li>
+            <li className={listItemStyle}><strong>Línea Linfoide:</strong> Origina linfocitos B, linfocitos T y células Natural Killer (NK).</li>
+          </ul>
+           <Alert variant="default" className="bg-accent/20 border-accent">
+            <Info className="h-5 w-5 text-accent-foreground" />
+            <AlertTitle className="font-headline text-accent-foreground">Regulación</AlertTitle>
+            <AlertDescription className="text-accent-foreground/90">
+              La hematopoyesis está finamente regulada por factores de crecimiento hematopoyéticos (citoquinas) como la eritropoyetina (EPO), trombopoyetina (TPO) y factores estimulantes de colonias (CSF).
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  // 3. Obtención y Manejo de Muestras
+  {
+    id: "toma-muestras",
+    title: "Toma de Muestras Sanguíneas",
+    emoji: "💉",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <Syringe className="text-4xl mr-3" /> Toma de Muestras Sanguíneas
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            La obtención de una muestra de sangre de calidad es el primer paso crítico para la precisión de los análisis hematológicos. Existen diferentes técnicas y consideraciones según el tipo de muestra requerida.
+          </p>
+          <Image src="https://placehold.co/600x350.png" alt="Toma de Muestra Sanguínea" width={600} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="blood collection phlebotomy" />
+          <h3 className={subHeadingStyle}>Tipos de Muestras</h3>
+          <ul className="space-y-2">
+            <li className={listItemStyle}><strong>Sangre Venosa:</strong> Obtenida por venopunción, es la más común para la mayoría de los análisis hematológicos.</li>
+            <li className={listItemStyle}><strong>Sangre Capilar:</strong> Obtenida por punción cutánea (dedo, talón en neonatos), útil para pruebas rápidas o cuando la venopunción es difícil.</li>
+            <li className={listItemStyle}><strong>Sangre Arterial:</strong> Menos común en hematología rutinaria, principalmente para gases sanguíneos.</li>
+          </ul>
+          <h3 className={subHeadingStyle}>Consideraciones Importantes</h3>
+          <ul className="space-y-2">
+            <li className={listItemStyle}>Correcta identificación del paciente.</li>
+            <li className={listItemStyle}>Selección adecuada del sitio de punción.</li>
+            <li className={listItemStyle}>Uso del anticoagulante correcto según la prueba.</li>
+            <li className={listItemStyle}>Orden de llenado de los tubos para evitar contaminación cruzada de aditivos.</li>
+            <li className={listItemStyle}>Mezcla suave pero adecuada de los tubos con anticoagulante.</li>
+            <li className={listItemStyle}>Evitar hemólisis de la muestra.</li>
+          </ul>
+          <Alert variant="destructive">
+            <AlertTriangle className="h-5 w-5" />
+            <AlertTitle className="font-headline">Errores Preanalíticos</AlertTitle>
+            <AlertDescription>
+              La mayoría de los errores en el laboratorio ocurren en la fase preanalítica (toma y manejo de muestra). Una técnica incorrecta puede invalidar los resultados.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  {
+    id: "anticoagulantes",
+    title: "Anticoagulantes en Hematología",
+    emoji: "🧪",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <TestTubeDiagonal className="text-4xl mr-3" /> Anticoagulantes en Hematología
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            Los anticoagulantes son sustancias que impiden la coagulación de la sangre, permitiendo que se mantenga en estado líquido para su análisis. La elección del anticoagulante es crucial y depende de las pruebas a realizar.
+          </p>
+          <Image src="https://placehold.co/600x300.png" alt="Tubos con Anticoagulantes" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="blood collection tubes colors" />
+          <h3 className={subHeadingStyle}>Principales Anticoagulantes</h3>
+          <ul className="space-y-3">
+            <li className={listItemStyle}>
+              <strong>EDTA (Ácido Etilendiaminotetraacético):</strong>
+              <ul className="list-disc ml-6 mt-1 text-sm">
+                <li>Mecanismo: Quelante de calcio (Ca<sup>2+</sup>).</li>
+                <li>Uso principal: Hemograma, frotis sanguíneo, estudios de morfología celular. Preserva bien la morfología celular.</li>
+                <li>Tubo: Tapa lila/morada.</li>
+              </ul>
+            </li>
+            <li className={listItemStyle}>
+              <strong>Citrato de Sodio:</strong>
+              <ul className="list-disc ml-6 mt-1 text-sm">
+                <li>Mecanismo: Quelante de calcio (Ca<sup>2+</sup>), de forma reversible.</li>
+                <li>Uso principal: Pruebas de coagulación (TP, TTPa, fibrinógeno), velocidad de eritrosedimentación (VHS).</li>
+                <li>Proporción crítica sangre/anticoagulante (generalmente 9:1).</li>
+                <li>Tubo: Tapa celeste.</li>
+              </ul>
+            </li>
+            <li className={listItemStyle}>
+              <strong>Heparina (de Litio, Sodio o Amonio):</strong>
+              <ul className="list-disc ml-6 mt-1 text-sm">
+                <li>Mecanismo: Potencia la acción de la antitrombina III, inhibiendo la trombina y el factor Xa.</li>
+                <li>Uso principal: Química sanguínea, algunas pruebas especiales. No es ideal para frotis (causa fondo azulado y agregación plaquetaria).</li>
+                <li>Tubo: Tapa verde.</li>
+              </ul>
+            </li>
+          </ul>
+           <Alert variant="default" className="bg-accent/20 border-accent">
+            <Info className="h-5 w-5 text-accent-foreground" />
+            <AlertTitle className="font-headline text-accent-foreground">Proporción Correcta</AlertTitle>
+            <AlertDescription className="text-accent-foreground/90">
+             Es fundamental respetar la proporción de sangre y anticoagulante indicada para cada tubo, ya que un exceso o defecto de anticoagulante puede alterar significativamente los resultados.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  {
+    id: "estabilidad-muestras",
+    title: "Estabilidad de las Muestras",
+    emoji: "❄️",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <ThermometerSnowflake className="text-4xl mr-3" /> Estabilidad de las Muestras y Tiempos de Conservación
+          </CardTitle>
+          <CardDescription>
+            Tabla 1. Tiempo de conservación máximo de la muestra de acuerdo a la temperatura, anticoagulante y tipo de prueba.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto rounded-md border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="font-semibold">Prueba</TableHead>
+                  <TableHead className="font-semibold">Tiempo de Estabilidad</TableHead>
+                  <TableHead className="font-semibold">Temperatura</TableHead>
+                  <TableHead className="font-semibold">Anticoagulante</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de Eritrocitos</TableCell>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Hemoglobina</TableCell>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Hematocrito</TableCell>
+                  <TableCell>48 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Índices eritrocitarios</TableCell>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>8 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de leucocitos</TableCell>
+                  <TableCell>24 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>8 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Fórmula leucocitaria</TableCell>
+                  <TableCell>12 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>4 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de Eosinófilos</TableCell>
+                  <TableCell>4 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>2 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de plaquetas</TableCell>
+                  <TableCell>5 horas</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>8 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell rowSpan={2} className="align-middle">Recuento de Reticulocitos</TableCell>
+                  <TableCell>48 hrs</TableCell>
+                  <TableCell>4°C</TableCell>
+                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>24 hrs</TableCell>
+                  <TableCell>25°C</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>VHS</TableCell>
+                  <TableCell>4-5 horas</TableCell>
+                  <TableCell>25°C</TableCell>
+                  <TableCell>Citrato</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>Resistencia osmótica</TableCell>
+                  <TableCell>2 hora</TableCell>
+                  <TableCell>25°C</TableCell>
+                  <TableCell>Heparina</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
+          <Alert variant="default" className="mt-6 bg-accent/10 border-accent/30">
+            <Info className="h-5 w-5 text-accent" />
+            <AlertTitle className="font-headline text-accent">Nota Importante</AlertTitle>
+            <AlertDescription className="text-accent/90">
+              Estos son tiempos máximos de conservación. Siempre es preferible procesar las muestras lo antes posible para asegurar la integridad y la precisión de los resultados. Consulte las guías específicas de su laboratorio y los insertos de los reactivos.
+            </AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  // 4. Componentes y Pruebas del Hemograma
   {
     id: "hemograma",
     title: "Hemograma",
@@ -241,140 +521,6 @@ export const thematicSectionsData: ThematicSection[] = [
             <AlertTitle className="font-headline text-secondary-foreground">Importante</AlertTitle>
             <AlertDescription className="text-secondary-foreground/90">
               La interpretación del hemograma siempre debe realizarse en el contexto clínico del paciente. Un valor aislado no define un diagnóstico. Consulte siempre los rangos de referencia específicos de su laboratorio.
-            </AlertDescription>
-          </Alert>
-        </CardContent>
-      </Card>
-    ),
-  },
-  {
-    id: "hematopoyesis",
-    title: "Hematopoyesis",
-    emoji: "🧬",
-    content: () => (
-      <Card className="w-full shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-3xl font-bold text-primary flex items-center">
-            <Dna className="text-4xl mr-3" /> Hematopoyesis
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <p className={commonTextStyle}>
-            La hematopoyesis es el proceso continuo de formación, desarrollo y maduración de todas las células sanguíneas a partir de una célula madre hematopoyética pluripotencial.
-          </p>
-          <Image src="https://placehold.co/600x400.png" alt="Proceso de Hematopoyesis" width={600} height={400} className="rounded-md shadow-md mx-auto" data-ai-hint="hematopoiesis cell diagram" />
-          <h3 className={subHeadingStyle}>Sitios de Hematopoyesis</h3>
-          <ul className="space-y-2">
-            <li className={listItemStyle}><strong>Vida Fetal:</strong> Saco vitelino, hígado, bazo, médula ósea.</li>
-            <li className={listItemStyle}><strong>Postnatal:</strong> Principalmente en la médula ósea de huesos planos (cráneo, vértebras, esternón, costillas, pelvis) y epífisis de huesos largos.</li>
-          </ul>
-          <h3 className={subHeadingStyle}>Líneas Celulares Principales</h3>
-          <ul className="space-y-2">
-            <li className={listItemStyle}><strong>Línea Mieloide:</strong> Origina eritrocitos, plaquetas, granulocitos (neutrófilos, eosinófilos, basófilos) y monocitos.</li>
-            <li className={listItemStyle}><strong>Línea Linfoide:</strong> Origina linfocitos B, linfocitos T y células Natural Killer (NK).</li>
-          </ul>
-           <Alert variant="default" className="bg-accent/20 border-accent">
-            <Info className="h-5 w-5 text-accent-foreground" />
-            <AlertTitle className="font-headline text-accent-foreground">Regulación</AlertTitle>
-            <AlertDescription className="text-accent-foreground/90">
-              La hematopoyesis está finamente regulada por factores de crecimiento hematopoyéticos (citoquinas) como la eritropoyetina (EPO), trombopoyetina (TPO) y factores estimulantes de colonias (CSF).
-            </AlertDescription>
-          </Alert>
-        </CardContent>
-      </Card>
-    ),
-  },
-  {
-    id: "toma-muestras",
-    title: "Toma de Muestras Sanguíneas",
-    emoji: "💉",
-    content: () => (
-      <Card className="w-full shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-3xl font-bold text-primary flex items-center">
-            <Syringe className="text-4xl mr-3" /> Toma de Muestras Sanguíneas
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <p className={commonTextStyle}>
-            La obtención de una muestra de sangre de calidad es el primer paso crítico para la precisión de los análisis hematológicos. Existen diferentes técnicas y consideraciones según el tipo de muestra requerida.
-          </p>
-          <Image src="https://placehold.co/600x350.png" alt="Toma de Muestra Sanguínea" width={600} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="blood collection phlebotomy" />
-          <h3 className={subHeadingStyle}>Tipos de Muestras</h3>
-          <ul className="space-y-2">
-            <li className={listItemStyle}><strong>Sangre Venosa:</strong> Obtenida por venopunción, es la más común para la mayoría de los análisis hematológicos.</li>
-            <li className={listItemStyle}><strong>Sangre Capilar:</strong> Obtenida por punción cutánea (dedo, talón en neonatos), útil para pruebas rápidas o cuando la venopunción es difícil.</li>
-            <li className={listItemStyle}><strong>Sangre Arterial:</strong> Menos común en hematología rutinaria, principalmente para gases sanguíneos.</li>
-          </ul>
-          <h3 className={subHeadingStyle}>Consideraciones Importantes</h3>
-          <ul className="space-y-2">
-            <li className={listItemStyle}>Correcta identificación del paciente.</li>
-            <li className={listItemStyle}>Selección adecuada del sitio de punción.</li>
-            <li className={listItemStyle}>Uso del anticoagulante correcto según la prueba.</li>
-            <li className={listItemStyle}>Orden de llenado de los tubos para evitar contaminación cruzada de aditivos.</li>
-            <li className={listItemStyle}>Mezcla suave pero adecuada de los tubos con anticoagulante.</li>
-            <li className={listItemStyle}>Evitar hemólisis de la muestra.</li>
-          </ul>
-          <Alert variant="destructive">
-            <AlertTriangle className="h-5 w-5" />
-            <AlertTitle className="font-headline">Errores Preanalíticos</AlertTitle>
-            <AlertDescription>
-              La mayoría de los errores en el laboratorio ocurren en la fase preanalítica (toma y manejo de muestra). Una técnica incorrecta puede invalidar los resultados.
-            </AlertDescription>
-          </Alert>
-        </CardContent>
-      </Card>
-    ),
-  },
-  {
-    id: "anticoagulantes",
-    title: "Anticoagulantes en Hematología",
-    emoji: "🧪",
-    content: () => (
-      <Card className="w-full shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-3xl font-bold text-primary flex items-center">
-            <TestTubeDiagonal className="text-4xl mr-3" /> Anticoagulantes en Hematología
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <p className={commonTextStyle}>
-            Los anticoagulantes son sustancias que impiden la coagulación de la sangre, permitiendo que se mantenga en estado líquido para su análisis. La elección del anticoagulante es crucial y depende de las pruebas a realizar.
-          </p>
-          <Image src="https://placehold.co/600x300.png" alt="Tubos con Anticoagulantes" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="blood collection tubes colors" />
-          <h3 className={subHeadingStyle}>Principales Anticoagulantes</h3>
-          <ul className="space-y-3">
-            <li className={listItemStyle}>
-              <strong>EDTA (Ácido Etilendiaminotetraacético):</strong>
-              <ul className="list-disc ml-6 mt-1 text-sm">
-                <li>Mecanismo: Quelante de calcio (Ca<sup>2+</sup>).</li>
-                <li>Uso principal: Hemograma, frotis sanguíneo, estudios de morfología celular. Preserva bien la morfología celular.</li>
-                <li>Tubo: Tapa lila/morada.</li>
-              </ul>
-            </li>
-            <li className={listItemStyle}>
-              <strong>Citrato de Sodio:</strong>
-              <ul className="list-disc ml-6 mt-1 text-sm">
-                <li>Mecanismo: Quelante de calcio (Ca<sup>2+</sup>), de forma reversible.</li>
-                <li>Uso principal: Pruebas de coagulación (TP, TTPa, fibrinógeno), velocidad de eritrosedimentación (VHS).</li>
-                <li>Proporción crítica sangre/anticoagulante (generalmente 9:1).</li>
-                <li>Tubo: Tapa celeste.</li>
-              </ul>
-            </li>
-            <li className={listItemStyle}>
-              <strong>Heparina (de Litio, Sodio o Amonio):</strong>
-              <ul className="list-disc ml-6 mt-1 text-sm">
-                <li>Mecanismo: Potencia la acción de la antitrombina III, inhibiendo la trombina y el factor Xa.</li>
-                <li>Uso principal: Química sanguínea, algunas pruebas especiales. No es ideal para frotis (causa fondo azulado y agregación plaquetaria).</li>
-                <li>Tubo: Tapa verde.</li>
-              </ul>
-            </li>
-          </ul>
-           <Alert variant="default" className="bg-accent/20 border-accent">
-            <Info className="h-5 w-5 text-accent-foreground" />
-            <AlertTitle className="font-headline text-accent-foreground">Proporción Correcta</AlertTitle>
-            <AlertDescription className="text-accent-foreground/90">
-             Es fundamental respetar la proporción de sangre y anticoagulante indicada para cada tubo, ya que un exceso o defecto de anticoagulante puede alterar significativamente los resultados.
             </AlertDescription>
           </Alert>
         </CardContent>
@@ -630,70 +776,6 @@ export const thematicSectionsData: ThematicSection[] = [
     ),
   },
   {
-    id: "velocidad-sedimentacion",
-    title: "Velocidad de Sedimentación Globular",
-    emoji: "📏",
-    content: () => (
-      <Card className="w-full shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-3xl font-bold text-primary flex items-center">
-            <AlignVerticalSpaceAround className="text-4xl mr-3" /> Velocidad de Sedimentación Globular (VSG o VHS)
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <p className={commonTextStyle}>
-            La Velocidad de Sedimentación Globular (VSG), también conocida como Velocidad de Hemossedimentación (VHS) o Eritrosedimentación, es una prueba inespecífica que mide la velocidad a la que los eritrocitos sedimentan en un tubo de ensayo vertical estandarizado durante un período de una hora.
-          </p>
-          <Image src="https://placehold.co/500x400.png" alt="Tubos de VSG" width={500} height={400} className="rounded-md shadow-md mx-auto" data-ai-hint="ESR tubes rack" />
-
-          <h3 className={subHeadingStyle}>Fundamento</h3>
-          <p className={commonTextStyle}>
-            Los eritrocitos son más densos que el plasma y tienden a sedimentar. En condiciones normales, los eritrocitos tienen una carga superficial negativa que causa repulsión mutua, enlenteciendo la sedimentación. En procesos inflamatorios, infecciosos o neoplásicos, aumentan las proteínas plasmáticas asimétricas (especialmente fibrinógeno e inmunoglobulinas). Estas proteínas disminuyen la carga negativa de los eritrocitos, promoviendo su agregación en forma de "pilas de monedas" (rouleaux). Estas agrupaciones son más grandes y pesadas, por lo que sedimentan más rápidamente.
-          </p>
-
-          <h3 className={subHeadingStyle}>Método Westergren (Modificado)</h3>
-          <ul className="space-y-2">
-            <li className={listItemStyle}>Se utiliza sangre anticoagulada con citrato de sodio (proporción sangre:anticoagulante 4:1) o EDTA (diluida con solución salina o citrato).</li>
-            <li className={listItemStyle}>La sangre se introduce en un tubo de Westergren, que es una pipeta de vidrio o plástico de 300 mm de longitud, con un diámetro interno de 2.5 mm y graduada de 0 a 200 mm.</li>
-            <li className={listItemStyle}>El tubo se coloca en posición estrictamente vertical en un soporte especial, a temperatura ambiente (18-25°C) y libre de vibraciones.</li>
-            <li className={listItemStyle}>Después de exactamente 60 minutos (1 hora), se mide la distancia en milímetros desde el menisco superior del plasma hasta el tope de la columna de eritrocitos sedimentados.</li>
-          </ul>
-          <p className={commonTextStyle}>Existen métodos automatizados que pueden ofrecer resultados más rápidos.</p>
-
-          <h3 className={subHeadingStyle}>Interpretación</h3>
-          <p className={commonTextStyle}>El resultado se expresa en milímetros por hora (mm/h). Los valores de referencia varían con la edad y el sexo.</p>
-          <ul className="list-disc ml-6 mt-2">
-            <li><strong>VSG Aumentada:</strong> Sugiere la presencia de procesos inflamatorios agudos o crónicos, infecciones, enfermedades autoinmunes, neoplasias, necrosis tisular, embarazo, hiperproteinemias. Es un marcador inespecífico.</li>
-            <li><strong>VSG Muy Elevada (&gt;100 mm/h):</strong> Frecuentemente asociada a infecciones severas, enfermedades del tejido conectivo, mieloma múltiple, polimialgia reumática.</li>
-            <li><strong>VSG Disminuida o Normal:</strong> No descarta enfermedad. Algunas condiciones pueden cursar con VSG baja (policitemia, esferocitosis, hipofibrinogenemia).</li>
-          </ul>
-
-          <h3 className={subHeadingStyle}>Factores que Influyen y Errores Comunes</h3>
-          <ul className="space-y-2">
-            <li className={listItemStyle}><strong>Factores Técnicos:</strong>
-              <ul className="list-disc ml-6 mt-1">
-                <li>Inclinación del tubo (aumenta VSG).</li>
-                <li>Vibraciones (aumenta VSG).</li>
-                <li>Temperatura ambiente elevada (aumenta VSG).</li>
-                <li>Retraso en la realización de la prueba (&gt;2h) (disminuye VSG).</li>
-                <li>Proporción incorrecta sangre/anticoagulante.</li>
-                <li>Burbujas de aire en el tubo.</li>
-              </ul>
-            </li>
-            <li className={listItemStyle}><strong>Factores Fisiológicos/Patológicos:</strong>
-               <ul className="list-disc ml-6 mt-1">
-                <li><strong>Anemia:</strong> Tiende a aumentar la VSG (menos eritrocitos, menor impedimento a la sedimentación). Se debe interpretar con cautela en pacientes anémicos.</li>
-                <li><strong>Policitemia:</strong> Disminuye la VSG.</li>
-                <li><strong>Morfología eritrocitaria:</strong> Células como esferocitos o drepanocitos dificultan la formación de rouleaux y disminuyen la VSG.</li>
-                <li><strong>Nivel de proteínas plasmáticas:</strong> Fibrinógeno, inmunoglobulinas aumentan VSG. Albúmina la disminuye.</li>
-              </ul>
-            </li>
-          </ul>
-        </CardContent>
-      </Card>
-    ),
-  },
-  {
     id: "frotis-morfologia",
     title: "Frotis Sanguíneo y Coloración",
     emoji: "🔬",
@@ -791,6 +873,71 @@ export const thematicSectionsData: ThematicSection[] = [
              Alteraciones en el conteo total o en la fórmula diferencial pueden indicar infecciones, inflamación, alergias, leucemias, u otras condiciones hematológicas y no hematológicas.
             </AlertDescription>
           </Alert>
+        </CardContent>
+      </Card>
+    ),
+  },
+  // 5. Otras Pruebas y Tecnologías
+  {
+    id: "velocidad-sedimentacion",
+    title: "Velocidad de Sedimentación Globular",
+    emoji: "📏",
+    content: () => (
+      <Card className="w-full shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-primary flex items-center">
+            <AlignVerticalSpaceAround className="text-4xl mr-3" /> Velocidad de Sedimentación Globular (VSG o VHS)
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            La Velocidad de Sedimentación Globular (VSG), también conocida como Velocidad de Hemossedimentación (VHS) o Eritrosedimentación, es una prueba inespecífica que mide la velocidad a la que los eritrocitos sedimentan en un tubo de ensayo vertical estandarizado durante un período de una hora.
+          </p>
+          <Image src="https://placehold.co/500x400.png" alt="Tubos de VSG" width={500} height={400} className="rounded-md shadow-md mx-auto" data-ai-hint="ESR tubes rack" />
+
+          <h3 className={subHeadingStyle}>Fundamento</h3>
+          <p className={commonTextStyle}>
+            Los eritrocitos son más densos que el plasma y tienden a sedimentar. En condiciones normales, los eritrocitos tienen una carga superficial negativa que causa repulsión mutua, enlenteciendo la sedimentación. En procesos inflamatorios, infecciosos o neoplásicos, aumentan las proteínas plasmáticas asimétricas (especialmente fibrinógeno e inmunoglobulinas). Estas proteínas disminuyen la carga negativa de los eritrocitos, promoviendo su agregación en forma de "pilas de monedas" (rouleaux). Estas agrupaciones son más grandes y pesadas, por lo que sedimentan más rápidamente.
+          </p>
+
+          <h3 className={subHeadingStyle}>Método Westergren (Modificado)</h3>
+          <ul className="space-y-2">
+            <li className={listItemStyle}>Se utiliza sangre anticoagulada con citrato de sodio (proporción sangre:anticoagulante 4:1) o EDTA (diluida con solución salina o citrato).</li>
+            <li className={listItemStyle}>La sangre se introduce en un tubo de Westergren, que es una pipeta de vidrio o plástico de 300 mm de longitud, con un diámetro interno de 2.5 mm y graduada de 0 a 200 mm.</li>
+            <li className={listItemStyle}>El tubo se coloca en posición estrictamente vertical en un soporte especial, a temperatura ambiente (18-25°C) y libre de vibraciones.</li>
+            <li className={listItemStyle}>Después de exactamente 60 minutos (1 hora), se mide la distancia en milímetros desde el menisco superior del plasma hasta el tope de la columna de eritrocitos sedimentados.</li>
+          </ul>
+          <p className={commonTextStyle}>Existen métodos automatizados que pueden ofrecer resultados más rápidos.</p>
+
+          <h3 className={subHeadingStyle}>Interpretación</h3>
+          <p className={commonTextStyle}>El resultado se expresa en milímetros por hora (mm/h). Los valores de referencia varían con la edad y el sexo.</p>
+          <ul className="list-disc ml-6 mt-2">
+            <li><strong>VSG Aumentada:</strong> Sugiere la presencia de procesos inflamatorios agudos o crónicos, infecciones, enfermedades autoinmunes, neoplasias, necrosis tisular, embarazo, hiperproteinemias. Es un marcador inespecífico.</li>
+            <li><strong>VSG Muy Elevada (&gt;100 mm/h):</strong> Frecuentemente asociada a infecciones severas, enfermedades del tejido conectivo, mieloma múltiple, polimialgia reumática.</li>
+            <li><strong>VSG Disminuida o Normal:</strong> No descarta enfermedad. Algunas condiciones pueden cursar con VSG baja (policitemia, esferocitosis, hipofibrinogenemia).</li>
+          </ul>
+
+          <h3 className={subHeadingStyle}>Factores que Influyen y Errores Comunes</h3>
+          <ul className="space-y-2">
+            <li className={listItemStyle}><strong>Factores Técnicos:</strong>
+              <ul className="list-disc ml-6 mt-1">
+                <li>Inclinación del tubo (aumenta VSG).</li>
+                <li>Vibraciones (aumenta VSG).</li>
+                <li>Temperatura ambiente elevada (aumenta VSG).</li>
+                <li>Retraso en la realización de la prueba (&gt;2h) (disminuye VSG).</li>
+                <li>Proporción incorrecta sangre/anticoagulante.</li>
+                <li>Burbujas de aire en el tubo.</li>
+              </ul>
+            </li>
+            <li className={listItemStyle}><strong>Factores Fisiológicos/Patológicos:</strong>
+               <ul className="list-disc ml-6 mt-1">
+                <li><strong>Anemia:</strong> Tiende a aumentar la VSG (menos eritrocitos, menor impedimento a la sedimentación). Se debe interpretar con cautela en pacientes anémicos.</li>
+                <li><strong>Policitemia:</strong> Disminuye la VSG.</li>
+                <li><strong>Morfología eritrocitaria:</strong> Células como esferocitos o drepanocitos dificultan la formación de rouleaux y disminuyen la VSG.</li>
+                <li><strong>Nivel de proteínas plasmáticas:</strong> Fibrinógeno, inmunoglobulinas aumentan VSG. Albúmina la disminuye.</li>
+              </ul>
+            </li>
+          </ul>
         </CardContent>
       </Card>
     ),
@@ -932,147 +1079,33 @@ export const thematicSectionsData: ThematicSection[] = [
     ),
   },
   {
-    id: "estabilidad-muestras",
-    title: "Estabilidad de las Muestras",
-    emoji: "❄️",
+    id: "tecnologia-contadores",
+    title: "Tecnología de Contadores Hematológicos",
+    emoji: "⚙️",
     content: () => (
       <Card className="w-full shadow-lg">
         <CardHeader>
           <CardTitle className="text-3xl font-bold text-primary flex items-center">
-            <ThermometerSnowflake className="text-4xl mr-3" /> Estabilidad de las Muestras y Tiempos de Conservación
+            <Cog className="text-4xl mr-3" /> Tecnología de Contadores Hematológicos
           </CardTitle>
-          <CardDescription>
-            Tabla 1. Tiempo de conservación máximo de la muestra de acuerdo a la temperatura, anticoagulante y tipo de prueba.
-          </CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto rounded-md border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="font-semibold">Prueba</TableHead>
-                  <TableHead className="font-semibold">Tiempo de Estabilidad</TableHead>
-                  <TableHead className="font-semibold">Temperatura</TableHead>
-                  <TableHead className="font-semibold">Anticoagulante</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell rowSpan={2} className="align-middle">Recuento de Eritrocitos</TableCell>
-                  <TableCell>24 horas</TableCell>
-                  <TableCell>4°C</TableCell>
-                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>24 horas</TableCell>
-                  <TableCell>25°C</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell rowSpan={2} className="align-middle">Hemoglobina</TableCell>
-                  <TableCell>24 horas</TableCell>
-                  <TableCell>4°C</TableCell>
-                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>24 horas</TableCell>
-                  <TableCell>25°C</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell rowSpan={2} className="align-middle">Hematocrito</TableCell>
-                  <TableCell>48 horas</TableCell>
-                  <TableCell>4°C</TableCell>
-                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>24 horas</TableCell>
-                  <TableCell>25°C</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell rowSpan={2} className="align-middle">Índices eritrocitarios</TableCell>
-                  <TableCell>24 horas</TableCell>
-                  <TableCell>4°C</TableCell>
-                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>8 horas</TableCell>
-                  <TableCell>25°C</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell rowSpan={2} className="align-middle">Recuento de leucocitos</TableCell>
-                  <TableCell>24 horas</TableCell>
-                  <TableCell>4°C</TableCell>
-                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>8 horas</TableCell>
-                  <TableCell>25°C</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell rowSpan={2} className="align-middle">Fórmula leucocitaria</TableCell>
-                  <TableCell>12 horas</TableCell>
-                  <TableCell>4°C</TableCell>
-                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>4 horas</TableCell>
-                  <TableCell>25°C</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell rowSpan={2} className="align-middle">Recuento de Eosinófilos</TableCell>
-                  <TableCell>4 horas</TableCell>
-                  <TableCell>4°C</TableCell>
-                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>2 horas</TableCell>
-                  <TableCell>25°C</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell rowSpan={2} className="align-middle">Recuento de plaquetas</TableCell>
-                  <TableCell>5 horas</TableCell>
-                  <TableCell>4°C</TableCell>
-                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>8 horas</TableCell>
-                  <TableCell>25°C</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell rowSpan={2} className="align-middle">Recuento de Reticulocitos</TableCell>
-                  <TableCell>48 hrs</TableCell>
-                  <TableCell>4°C</TableCell>
-                  <TableCell rowSpan={2} className="align-middle">EDTA</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>24 hrs</TableCell>
-                  <TableCell>25°C</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>VHS</TableCell>
-                  <TableCell>4-5 horas</TableCell>
-                  <TableCell>25°C</TableCell>
-                  <TableCell>Citrato</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>Resistencia osmótica</TableCell>
-                  <TableCell>2 hora</TableCell>
-                  <TableCell>25°C</TableCell>
-                  <TableCell>Heparina</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </div>
-          <Alert variant="default" className="mt-6 bg-accent/10 border-accent/30">
-            <Info className="h-5 w-5 text-accent" />
-            <AlertTitle className="font-headline text-accent">Nota Importante</AlertTitle>
-            <AlertDescription className="text-accent/90">
-              Estos son tiempos máximos de conservación. Siempre es preferible procesar las muestras lo antes posible para asegurar la integridad y la precisión de los resultados. Consulte las guías específicas de su laboratorio y los insertos de los reactivos.
+        <CardContent className="space-y-6">
+          <p className={commonTextStyle}>
+            Exploración detallada de los principios tecnológicos detrás de los contadores hematológicos automáticos, como la impedancia eléctrica (Coulter), citometría de flujo (dispersión de luz láser y fluorescencia), y métodos citoquímicos. Se discutirán sus aplicaciones, ventajas, limitaciones e interferencias comunes.
+          </p>
+          <Image src="https://placehold.co/600x300.png" alt="Interior de contador hematológico" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="hematology analyzer technology" />
+           <Alert variant="default">
+            <Info className="h-5 w-5" />
+            <AlertTitle>En Construcción</AlertTitle>
+            <AlertDescription>
+              Esta sección profundizará en los mecanismos internos de los analizadores hematológicos y cómo estos afectan la interpretación de resultados.
             </AlertDescription>
           </Alert>
         </CardContent>
       </Card>
     ),
   },
+  // 6. Interpretación y Referencias
   {
     id: "parametros-hematologicos",
     title: "Parámetros Hematológicos de Referencia",
@@ -1101,33 +1134,6 @@ export const thematicSectionsData: ThematicSection[] = [
     ),
   },
   {
-    id: "tecnologia-contadores",
-    title: "Tecnología de Contadores Hematológicos",
-    emoji: "⚙️",
-    content: () => (
-      <Card className="w-full shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-3xl font-bold text-primary flex items-center">
-            <Cog className="text-4xl mr-3" /> Tecnología de Contadores Hematológicos
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <p className={commonTextStyle}>
-            Exploración de los principios tecnológicos detrás de los contadores hematológicos automáticos, como la impedancia, citometría de flujo, y dispersión de luz.
-          </p>
-          <Image src="https://placehold.co/600x300.png" alt="Interior de contador hematológico" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="hematology analyzer technology" />
-           <Alert variant="default">
-            <Info className="h-5 w-5" />
-            <AlertTitle>En Construcción</AlertTitle>
-            <AlertDescription>
-              Detalles sobre cómo funcionan estas tecnologías para analizar células sanguíneas.
-            </AlertDescription>
-          </Alert>
-        </CardContent>
-      </Card>
-    ),
-  },
-  {
     id: "valores-alerta",
     title: "Valores de Alerta en Hematología",
     emoji: "🔔",
@@ -1140,14 +1146,14 @@ export const thematicSectionsData: ThematicSection[] = [
         </CardHeader>
         <CardContent className="space-y-6">
           <p className={commonTextStyle}>
-            Identificación de valores hematológicos críticos que requieren notificación inmediata al personal médico debido a su potencial riesgo para el paciente.
+            Identificación de valores hematológicos críticos que requieren notificación inmediata al personal médico debido a su potencial riesgo para el paciente. Estos pueden incluir, por ejemplo: Hemoglobina extremadamente baja o alta, Recuento de plaquetas peligrosamente bajo, Recuento de leucocitos extremadamente bajo o alto con presencia de blastos, etc. 
           </p>
           <Image src="https://placehold.co/600x300.png" alt="Alerta médica" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="medical alert symbol" />
            <Alert variant="destructive">
             <AlertTriangle className="h-5 w-5" />
             <AlertTitle>Importancia Clínica</AlertTitle>
             <AlertDescription>
-              El reconocimiento y comunicación oportuna de valores críticos es vital. Contenido en desarrollo.
+             El reconocimiento y comunicación oportuna de valores críticos es vital. Se detallarán los rangos específicos y el protocolo de comunicación. Contenido en desarrollo.
             </AlertDescription>
           </Alert>
         </CardContent>
@@ -1167,20 +1173,21 @@ export const thematicSectionsData: ThematicSection[] = [
         </CardHeader>
         <CardContent className="space-y-6">
           <p className={commonTextStyle}>
-            Guías y ejemplos para la interpretación de resultados complejos del hemograma, correlacionando diferentes parámetros y considerando el contexto clínico.
+            Guías y ejemplos para la interpretación de resultados complejos del hemograma, correlacionando diferentes parámetros y considerando el contexto clínico. Se abordarán escenarios como anemias de difícil clasificación, patrones leucocitarios en diversas patologías (infecciones, neoplasias), y la integración de índices eritrocitarios y plaquetarios avanzados.
           </p>
           <Image src="https://placehold.co/600x300.png" alt="Análisis de datos de hemograma" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="data analysis charts" />
            <Alert variant="default">
             <Info className="h-5 w-5" />
             <AlertTitle>En Desarrollo</AlertTitle>
             <AlertDescription>
-              Casos clínicos y patrones de resultados para una comprensión más profunda.
+              Se incluirán casos clínicos interactivos y patrones de resultados para una comprensión más profunda de cómo diversas condiciones afectan el hemograma.
             </AlertDescription>
           </Alert>
         </CardContent>
       </Card>
     ),
   },
+  // 7. Recursos Adicionales
   {
     id: "simuladores-interactivos",
     title: "Simuladores Interactivos Adicionales",
@@ -1201,12 +1208,11 @@ export const thematicSectionsData: ThematicSection[] = [
             <Info className="h-5 w-5" />
             <AlertTitle>Próximas Adiciones</AlertTitle>
             <AlertDescription>
-              Planeamos expandir nuestra gama de herramientas interactivas.
+              Planeamos expandir nuestra gama de herramientas interactivas para cubrir más aspectos de la hematología clínica.
             </AlertDescription>
           </Alert>
         </CardContent>
       </Card>
-    ),
+    )
   }
 ];
-
