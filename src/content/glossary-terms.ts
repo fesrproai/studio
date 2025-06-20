@@ -9,62 +9,62 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "acantocito",
     term: "Acantocito",
-    definition: "<strong>eritrocitos</strong> con <u>proyecciones irregulares</u> en su superficie.",
+    definition: "<strong>Eritrocitos</strong> con <u>proyecciones irregulares</u> en su superficie.",
   },
   {
     id: "anemia",
     term: "Anemia",
-    definition: "disminución por bajos los valores aceptados como normales de la concentración de <strong>Hemoglobina</strong> y el porcentaje de <strong>hematocrito</strong>.",
+    definition: "Disminución por bajos los valores aceptados como normales de la concentración de <strong>Hemoglobina</strong> y el porcentaje de <strong>hematocrito</strong>.",
   },
   {
     id: "anemia-arregenerativa",
     term: "Anemia Arregenerativa",
-    definition: "aquella caracterizada por <strong>reticulocitos</strong> normales o disminuidos y ausencia de <strong>policromasia</strong> o <strong>policromatofilia</strong>.",
+    definition: "Aquella caracterizada por <strong>reticulocitos</strong> normales o disminuidos y ausencia de <strong>policromasia</strong> o <strong>policromatofilia</strong>.",
   },
   {
     id: "anemia-hipocroma",
     term: "Anemia Hipocroma",
-    definition: "es la anemia caracterizada por la presencia de <strong>eritrocitos hipocromos</strong>.",
+    definition: "Es la anemia caracterizada por la presencia de <strong>eritrocitos hipocromos</strong>.",
   },
   {
     id: "anemia-macrocitica",
     term: "Anemia Macrocítica",
-    definition: "anemia caracterizada por la presencia de <strong>eritrocitos macrocíticos</strong> en cantidad leve o marcada.",
+    definition: "Anemia caracterizada por la presencia de <strong>eritrocitos macrocíticos</strong> en cantidad leve o marcada.",
   },
   {
     id: "anemia-microcitica",
     term: "Anemia Microcítica",
-    definition: "es aquella donde predominan <strong>eritrocitos microcíticos</strong>.",
+    definition: "Es aquella donde predominan <strong>eritrocitos microcíticos</strong>.",
   },
   {
     id: "anemia-normocroma",
     term: "Anemia Normocroma",
-    definition: "es aquella en donde los <strong>eritrocitos</strong> son de <u>cromía normal</u>.",
+    definition: "Es aquella en donde los <strong>eritrocitos</strong> son de <u>cromía normal</u>.",
   },
   {
     id: "anemia-regenerativa",
     term: "Anemia Regenerativa",
-    definition: "aquella caracterizada por aumento de <strong>reticulocitos</strong> y <strong>policromasia</strong> o <strong>policromatofilia</strong>.",
+    definition: "Aquella caracterizada por aumento de <strong>reticulocitos</strong> y <strong>policromasia</strong> o <strong>policromatofilia</strong>.",
   },
   {
     id: "aneosinofilia",
     term: "Aneosinofilia",
-    definition: "ausencia de <strong>eosinófilos</strong> en el <strong>frotis de sangre</strong>.",
+    definition: "Ausencia de <strong>eosinófilos</strong> en el <strong>frotis de sangre</strong>.",
   },
   {
     id: "anillos-de-cabot",
     term: "Anillos de Cabot",
-    definition: "filamento de <strong>membrana nuclear</strong>, circulares o en ocho de color <u>púrpura</u>.",
+    definition: "Filamento de <strong>membrana nuclear</strong>, circulares o en ocho de color <u>púrpura</u>.",
   },
   {
     id: "anisocitosis",
     term: "Anisocitosis",
-    definition: "en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos</strong> de <u>diferente tamaño</u> que puede ser leve, moderada o intensa y de predominio <strong>microcítico</strong> o <strong>macrocítico</strong>.",
+    definition: "En el <strong>frotis sanguíneo</strong> de <strong>eritrocitos</strong> de <u>diferente tamaño</u> que puede ser leve, moderada o intensa y de predominio <strong>microcítico</strong> o <strong>macrocítico</strong>.",
   },
   {
     id: "anisocromia",
     term: "Anisocromia",
-    definition: "presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos</strong> de <u>diferente cromía</u>, es decir, de cromía normal y cromía disminuida.",
+    definition: "Presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos</strong> de <u>diferente cromía</u>, es decir, de cromía normal y cromía disminuida.",
   },
   {
     id: "anticoagulante",
@@ -74,7 +74,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "basofilia",
     term: "Basofilia",
-    definition: "aumento del <strong>basófilos</strong> sobre 5% en el <u>recuento diferencial</u>.",
+    definition: "Aumento del <strong>basófilos</strong> sobre 5% en el <u>recuento diferencial</u>.",
   },
   {
     id: "basofilo",
@@ -84,7 +84,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "basopenia",
     term: "Basopenia",
-    definition: "disminución de <strong>basófilos</strong> bajo 0,02x10⁹ /L.",
+    definition: "Disminución de <strong>basófilos</strong> bajo 0,02x10⁹ /L.",
   },
   {
     id: "capilar",
@@ -99,12 +99,12 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "celulas-falciformes-drepanocitos-sickle-cell",
     term: "Células falciformes, drepanocitos, sickle cell",
-    definition: "<strong>eritrocitos</strong> en forma de <u>hoz o en semiluna</u>.",
+    definition: "<strong>Eritrocitos</strong> en forma de <u>hoz o en semiluna</u>.",
   },
   {
     id: "chcm-detalle",
     term: "Concentración de Hemoglobina Corpuscular Media (CHCM)",
-    definition: "indica la <strong>concentración media de hemoglobina</strong> por litro de una masa de <strong>hematíes</strong>, se expresa en <u>g/dL</u>.",
+    definition: "Indica la <strong>concentración media de hemoglobina</strong> por litro de una masa de <strong>hematíes</strong>, se expresa en <u>g/dL</u>.",
   },
   {
     id: "citometria",
@@ -119,7 +119,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "codocito-target-cell-dianocito",
     term: "Codocito, target cell, dianocito",
-    definition: "<strong>eritrocitos</strong> con reborde periférico nítido que rodea una zona angular de <strong>hemoglobina</strong> más clara y por su parte central más clara.",
+    definition: "<strong>Eritrocitos</strong> con reborde periférico nítido que rodea una zona angular de <strong>hemoglobina</strong> más clara y por su parte central más clara.",
   },
   {
     id: "contador-hematologico",
@@ -129,37 +129,37 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "crenocito-equinocito",
     term: "Crenocito, equinocito",
-    definition: "<strong>eritrocito espiculado</strong> con <u>proyecciones cortas</u> que cubren su superficie.",
+    definition: "<strong>Eritrocito espiculado</strong> con <u>proyecciones cortas</u> que cubren su superficie.",
   },
   {
     id: "cuerpos-de-dohle",
     term: "Cuerpos de Döhle",
-    definition: "<u>áreas basófilas</u> circunscritas en el <strong>citoplasma</strong> de los <strong>neutrófilos</strong>. Aparecen especialmente en <strong>infecciones graves</strong>.",
+    definition: "<u>Áreas basófilas</u> circunscritas en el <strong>citoplasma</strong> de los <strong>neutrófilos</strong>. Aparecen especialmente en <strong>infecciones graves</strong>.",
   },
   {
     id: "cuerpos-de-howell-jolly",
     term: "Cuerpos de Howell Jolly",
-    definition: "gránulo grueso, esférico, generalmente excéntrico, se tiñe de color <u>azulado (basófilo)</u> ubicado en el interior de un <strong>eritrocito</strong>, corresponde a restos de <strong>núcleo</strong>.",
+    definition: "Gránulo grueso, esférico, generalmente excéntrico, se tiñe de color <u>azulado (basófilo)</u> ubicado en el interior de un <strong>eritrocito</strong>, corresponde a restos de <strong>núcleo</strong>.",
   },
   {
     id: "dacriocito",
     term: "Dacriocito",
-    definition: "<strong>eritrocito</strong> con extremo elongado en forma de <u>gota o lágrima</u>.",
+    definition: "<strong>Eritrocito</strong> con extremo elongado en forma de <u>gota o lágrima</u>.",
   },
   {
     id: "desviacion-a-la-derecha",
     term: "Desviación a la derecha",
-    definition: "aparición de <strong>neutrófilos</strong> con un número de <u>segmentos</u> más de lo normal.",
+    definition: "Aparición de <strong>neutrófilos</strong> con un número de <u>segmentos</u> más de lo normal.",
   },
   {
     id: "desviacion-a-la-izquierda",
     term: "Desviación a la izquierda",
-    definition: "aumento en el <strong>recuento diferencial</strong> de <strong>baciliformes</strong> (>6%) y a veces también presencia de <strong>juveniles</strong> y <strong>mielocitos</strong>.",
+    definition: "Aumento en el <strong>recuento diferencial</strong> de <strong>baciliformes</strong> (>6%) y a veces también presencia de <strong>juveniles</strong> y <strong>mielocitos</strong>.",
   },
   {
     id: "rdw-distribucion-anchura-eritrocitos",
     term: "Distribución por anchura de eritrocitos (RDW)",
-    definition: "medición de <strong>anisocitosis</strong>, se expresa en <u>porcentaje</u>.",
+    definition: "Medición de <strong>anisocitosis</strong>, se expresa en <u>porcentaje</u>.",
   },
   {
     id: "edta",
@@ -169,27 +169,27 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "eliptocito-ovalocito",
     term: "Eliptocito u ovalocito",
-    definition: "<strong>eritrocito</strong> en forma <u>ovalada y elongada</u>.",
+    definition: "<strong>Eritrocito</strong> en forma <u>ovalada y elongada</u>.",
   },
   {
     id: "eosinofilia",
     term: "Eosinofilia",
-    definition: "aumento de los <strong>eosinófilos</strong> sobre 0,45x10⁹/L.",
+    definition: "Aumento de los <strong>eosinófilos</strong> sobre 0,45x10⁹/L.",
   },
   {
     id: "eosinofilo",
     term: "Eosinófilo",
-    definition: "<strong>granulocito</strong> cuyos gránulos se tiñen de color <u>café oro</u> con colorantes ácidos.",
+    definition: "<strong>Granulocito</strong> cuyos gránulos se tiñen de color <u>café oro</u> con colorantes ácidos.",
   },
   {
     id: "eosinopenia",
     term: "Eosinopenia",
-    definition: "disminución de los <strong>eosinófilos</strong> bajo 0,05x10⁹/L.",
+    definition: "Disminución de los <strong>eosinófilos</strong> bajo 0,05x10⁹/L.",
   },
   {
     id: "eritroblasto",
     term: "Eritroblasto",
-    definition: "célula de la <strong>serie roja inmadura</strong>, presenta <strong>núcleo</strong>. Su recuento se informa en el <strong>hemograma</strong> independiente de su estado de diferenciación/maduración.",
+    definition: "Célula de la <strong>serie roja inmadura</strong>, presenta <strong>núcleo</strong>. Su recuento se informa en el <strong>hemograma</strong> independiente de su estado de diferenciación/maduración.",
   },
   {
     id: "eritrocito",
@@ -199,17 +199,17 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "esferocito",
     term: "Esferocito",
-    definition: "<strong>eritrocitos esféricos</strong> que han perdido su forma bicóncava, <u>sin centro claro</u>.",
+    definition: "<strong>Eritrocitos esféricos</strong> que han perdido su forma bicóncava, <u>sin centro claro</u>.",
   },
   {
     id: "esquistocito-esquizocito",
     term: "Esquistocito, esquizocito",
-    definition: "<strong>eritrocito fragmentado</strong> con aspecto cuneiforme, irregular espiculado, con <u>proyecciones cortas</u> que cubren la superficie.",
+    definition: "<strong>Eritrocito fragmentado</strong> con aspecto cuneiforme, irregular espiculado, con <u>proyecciones cortas</u> que cubren la superficie.",
   },
   {
     id: "estomatocito",
     term: "Estomatocito",
-    definition: "<strong>eritrocito</strong> con depresión central en forma de <u>boca</u>.",
+    definition: "<strong>Eritrocito</strong> con depresión central en forma de <u>boca</u>.",
   },
   {
     id: "frotis-sanguineo",
@@ -219,7 +219,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "granulacion-toxica-degenerativa",
     term: "Granulación Tóxica Degenerativa de los leucocitos, RTD, GPN o Granulación patológica",
-    definition: "presencia de <strong>neutrófilos</strong> con <strong>gránulos hiperteñidos</strong> y <strong>vacuolas</strong> en el citoplasma.",
+    definition: "Presencia de <strong>neutrófilos</strong> con <strong>gránulos hiperteñidos</strong> y <strong>vacuolas</strong> en el citoplasma.",
   },
   {
     id: "granulocito",
@@ -229,7 +229,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "hcm",
     term: "Hemoglobina Corpuscular Media (HCM)",
-    definition: "indica la <strong>hemoglobina</strong> contenida en el <strong>glóbulo rojo</strong> y se expresa en <u>picogramos (pg/Célula)</u>.",
+    definition: "Indica la <strong>hemoglobina</strong> contenida en el <strong>glóbulo rojo</strong> y se expresa en <u>picogramos (pg/Célula)</u>.",
   },
   {
     id: "hematies",
@@ -239,7 +239,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "hematocrito",
     term: "Hematocrito (Hct)",
-    definition: "relación entre el <u>volumen de eritrocitos</u> y <u>volumen sanguíneo</u> de una columna de <strong>sangre centrifugada</strong> (microhematocrito).",
+    definition: "Relación entre el <u>volumen de eritrocitos</u> y <u>volumen sanguíneo</u> de una columna de <strong>sangre centrifugada</strong> (microhematocrito).",
   },
   {
     id: "hemoglobina",
@@ -259,12 +259,12 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "hipocromia",
     term: "Hipocromía",
-    definition: "disminución de la <strong>cromía</strong> del <strong>eritrocito</strong>, por disminución del contenido de <strong>hemoglobina</strong>.",
+    definition: "Disminución de la <strong>cromía</strong> del <strong>eritrocito</strong>, por disminución del contenido de <strong>hemoglobina</strong>.",
   },
   {
     id: "indice-icterico",
     term: "Índice ictérico",
-    definition: "mide la intensidad de <u>color amarillo</u> del <strong>plasma</strong>.",
+    definition: "Mide la intensidad de <u>color amarillo</u> del <strong>plasma</strong>.",
   },
   {
     id: "indices-eritrocitarios",
@@ -274,7 +274,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "inmunoblasto",
     term: "Inmunoblasto",
-    definition: "célula de gran tamaño 20 – 30 µL con un amplio <strong>núcleo central</strong>, <strong>cromatina laxa</strong> con numerosos <strong>nucléolos</strong>. Su citoplasma moderadamente extenso presenta intensa <strong>basofilia</strong> y <strong>pironinofilia</strong>.",
+    definition: "Célula de gran tamaño 20 – 30 µL con un amplio <strong>núcleo central</strong>, <strong>cromatina laxa</strong> con numerosos <strong>nucléolos</strong>. Su citoplasma moderadamente extenso presenta intensa <strong>basofilia</strong> y <strong>pironinofilia</strong>.",
   },
   {
     id: "inr",
@@ -294,12 +294,12 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "leucocitosis",
     term: "Leucocitosis",
-    definition: "<u>Aumento</u> del <strong>número total de leucocitos</strong> (glóbulos blancos) en sangre por encima de los valores de referencia. Puede indicar infección, inflamación, estrés o leucemia.",
+    definition: "<u>Aumento</u> del <strong>número total de leucocitos</strong> (glóbulos blancos) en sangre por encima de los valores de referencia (mayor de 11x10⁹/L). Puede indicar infección, inflamación, estrés o leucemia.",
   },
   {
     id: "leucopenia",
     term: "Leucopenia",
-    definition: "disminución del número de <strong>leucocitos</strong> bajo valores normales (menos de 4x10⁹/L).",
+    definition: "Disminución del número de <strong>leucocitos</strong> bajo valores normales (menos de 4x10⁹/L).",
   },
   {
     id: "linfocito",
@@ -309,27 +309,27 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "linfocito-reactivo",
     term: "Linfocito Reactivo",
-    definition: "<strong>linfocito</strong> con <u>alteraciones morfológicas</u> caracterizadas por la abundancia de <strong>citoplasma</strong>, borde irregular, <strong>basofilia citoplasmática</strong>, núcleo maduro o joven de forma irregular y cromatina más fina.",
+    definition: "<strong>Linfocito</strong> con <u>alteraciones morfológicas</u> caracterizadas por la abundancia de <strong>citoplasma</strong>, borde irregular, <strong>basofilia citoplasmática</strong>, núcleo maduro o joven de forma irregular y cromatina más fina.",
   },
   {
     id: "linfocitosis-absoluta",
     term: "Linfocitosis absoluta",
-    definition: "aumento absoluto de los <strong>linfocitos circulantes</strong> sobre 4x10⁹/L en adultos. 9x10⁹/L en niños menores y 7x10⁹/L en niños mayores.",
+    definition: "Aumento absoluto de los <strong>linfocitos circulantes</strong> sobre 4x10⁹/L en adultos. 9x10⁹/L en niños menores y 7x10⁹/L en niños mayores.",
   },
   {
     id: "linfocitosis-relativa",
     term: "Linfocitosis relativa",
-    definition: "aumento porcentual de los <strong>linfocitos</strong> en el <strong>recuento diferencial</strong> sin que este aumentado en forma absoluta.",
+    definition: "Aumento porcentual de los <strong>linfocitos</strong> en el <strong>recuento diferencial</strong> sin que este aumentado en forma absoluta.",
   },
   {
     id: "linfopenia",
     term: "Linfopenia",
-    definition: "disminución de las cifras absolutas de <strong>linfocitos</strong> menor a 1,4x10⁹/L en niños y 1x10⁹/L en adultos.",
+    definition: "Disminución de las cifras absolutas de <strong>linfocitos</strong> menor a 1,4x10⁹/L en niños y 1x10⁹/L en adultos.",
   },
   {
     id: "macroplaqueta",
     term: "Macroplaqueta",
-    definition: "<strong>plaqueta</strong> de <u>gran tamaño</u>.",
+    definition: "<strong>Plaqueta</strong> de <u>gran tamaño</u>.",
   },
   {
     id: "macrocito",
@@ -339,17 +339,17 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "macrocitosis",
     term: "Macrocitosis",
-    definition: "presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos grandes</strong> en cantidad leve o marcada.",
+    definition: "Presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos grandes</strong> en cantidad leve o marcada.",
   },
   {
     id: "megaloblastos",
     term: "Megaloblastos",
-    definition: "<strong>eritroblastos</strong> con <u>alteraciones madurativas</u>. Se encuentran en <strong>médula ósea</strong>.",
+    definition: "<strong>Eritroblastos</strong> con <u>alteraciones madurativas</u>. Se encuentran en <strong>médula ósea</strong>.",
   },
   {
     id: "megalocito",
     term: "Megalocito",
-    definition: "<strong>eritrocitos grandes ovalados</strong> y con escaso o nulo <u>centro claro</u>.",
+    definition: "<strong>Eritrocitos grandes ovalados</strong> y con escaso o nulo <u>centro claro</u>.",
   },
   {
     id: "microcito",
@@ -359,7 +359,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "microcitosis",
     term: "Microcitosis",
-    definition: "presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos pequeños</strong> en cantidad leve o marcada.",
+    definition: "Presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos pequeños</strong> en cantidad leve o marcada.",
   },
   {
     id: "monocito",
@@ -369,17 +369,17 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "monocitopenia",
     term: "Monocitopenia",
-    definition: "recuento absoluto de <strong>monocitos</strong> inferior a 0,2x10⁹/L.",
+    definition: "Recuento absoluto de <strong>monocitos</strong> inferior a 0,2x10⁹/L.",
   },
   {
     id: "monocitosis",
     term: "Monocitosis",
-    definition: "aumento del número de <strong>monocitos</strong> sobre 0,8x10⁹/L.",
+    definition: "Aumento del número de <strong>monocitos</strong> sobre 0,8x10⁹/L.",
   },
   {
     id: "neutrofilia",
     term: "Neutrofilia",
-    definition: "aumento de los <strong>granulocitos neutrófilos</strong> sobre 7,5x10⁹/L.",
+    definition: "Aumento de los <strong>granulocitos neutrófilos</strong> sobre 7,5x10⁹/L.",
   },
   {
     id: "neutrofilo",
@@ -394,27 +394,27 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "neutropenia",
     term: "Neutropenia",
-    definition: "disminución de los <strong>granulocitos neutrófilos</strong> bajo 1,5x10⁹/L.",
+    definition: "Disminución de los <strong>granulocitos neutrófilos</strong> bajo 1,5x10⁹/L.",
   },
   {
     id: "normocitosis",
     term: "Normocitosis",
-    definition: "<strong>eritrocitos</strong> de <u>tamaño normal</u>.",
+    definition: "<strong>Eritrocitos</strong> de <u>tamaño normal</u>.",
   },
   {
     id: "normocromia",
     term: "Normocromia",
-    definition: "<strong>eritrocitos</strong> de <u>color rosado</u> con coloración normal.",
+    definition: "<strong>Eritrocitos</strong> de <u>color rosado</u> con coloración normal.",
   },
   {
     id: "pancitopenia",
     term: "Pancitopenia",
-    definition: "trastorno de la formación de las tres series que se caracteriza por <strong>anemia</strong>, <strong>leucopenia</strong> y <strong>trombocitopenia</strong>.",
+    definition: "Trastorno de la formación de las tres series que se caracteriza por <strong>anemia</strong>, <strong>leucopenia</strong> y <strong>trombocitopenia</strong>.",
   },
   {
     id: "pelger-huet",
     term: "Pelger Hüet",
-    definition: "anomalía constitucional de los <strong>granulocitos</strong> en donde los <strong>neutrófilos</strong> solo maduran hasta la forma de <strong>baciliforme</strong> y presentan <strong>núcleo bilobulado</strong> “lentes de sol”.",
+    definition: "Anomalía constitucional de los <strong>granulocitos</strong> en donde los <strong>neutrófilos</strong> solo maduran hasta la forma de <strong>baciliforme</strong> y presentan <strong>núcleo bilobulado</strong> “lentes de sol”.",
   },
   {
     id: "plaqueta",
@@ -424,22 +424,22 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "plasmocitosis",
     term: "Plasmocitosis",
-    definition: "aumento de los <strong>plasmocitos</strong> sobre 0,01x10⁹/L.",
+    definition: "Aumento de los <strong>plasmocitos</strong> sobre 0,01x10⁹/L.",
   },
   {
     id: "poiquilocitosis",
     term: "Poiquilocitosis",
-    definition: "presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos</strong> de <u>diferentes formas</u> que puede ser leve moderada o marcada.",
+    definition: "Presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos</strong> de <u>diferentes formas</u> que puede ser leve moderada o marcada.",
   },
   {
     id: "policitemia-poliglobulia",
     term: "Policitemia o poliglobulia",
-    definition: "aumento del número de <strong>hematíes</strong> por unidad de <u>volumen sanguíneo</u>.",
+    definition: "Aumento del número de <strong>hematíes</strong> por unidad de <u>volumen sanguíneo</u>.",
   },
   {
     id: "policromatofilia-policromasia",
     term: "Policromatofilia o policromasia",
-    definition: "presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos</strong> de mayor tamaño de color <u>azul grisáceo</u> (basofilia) que indica <strong>eritrocitos inmaduros</strong> con restos de <strong>ácido ribonucleico</strong>. Son equivalentes a <strong>reticulocitos</strong> observados con tinciones especiales.",
+    definition: "Presencia en el <strong>frotis sanguíneo</strong> de <strong>eritrocitos</strong> de mayor tamaño de color <u>azul grisáceo</u> (basofilia) que indica <strong>eritrocitos inmaduros</strong> con restos de <strong>ácido ribonucleico</strong>. Son equivalentes a <strong>reticulocitos</strong> observados con tinciones especiales.",
   },
   {
     id: "puncion-venosa",
@@ -449,7 +449,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "punteado-basofilo",
     term: "Punteado basófilo",
-    definition: "presencia de <strong>eritrocitos</strong> con <strong>punteado múltiple</strong> en su interior que se tiñe con colorantes básicos, son <strong>eritrocitos jóvenes</strong> con restos de <strong>ribosomas</strong>.",
+    definition: "Presencia de <strong>eritrocitos</strong> con <strong>punteado múltiple</strong> en su interior que se tiñe con colorantes básicos, son <strong>eritrocitos jóvenes</strong> con restos de <strong>ribosomas</strong>.",
   },
   {
     id: "rar-recuento-absoluto-reticulocitos",
@@ -459,12 +459,12 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "reaccion-leucemoide",
     term: "Reacción leucemoide",
-    definition: "cambios hematológicos que asemejan una <strong>leucemia</strong>. El patrón puede ser <strong>mieloide</strong> o <strong>linfoide</strong> y raramente <strong>monocitoide</strong>.",
+    definition: "Cambios hematológicos que asemejan una <strong>leucemia</strong>. El patrón puede ser <strong>mieloide</strong> o <strong>linfoide</strong> y raramente <strong>monocitoide</strong>.",
   },
   {
     id: "restos-de-gumprecht",
     term: "Restos de Gümprecht",
-    definition: "restos nucleares de <strong>linfocitos frágiles</strong>.",
+    definition: "Restos nucleares de <strong>linfocitos frágiles</strong>.",
   },
   {
     id: "reticulocito",
@@ -474,7 +474,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "rouleaux",
     term: "Rouleaux",
-    definition: "<strong>eritrocitos</strong> observados en el <strong>frotis sanguíneo</strong> en donde se disponen en formación de <u>pilas de monedas</u>.",
+    definition: "<strong>Eritrocitos</strong> observados en el <strong>frotis sanguíneo</strong> en donde se disponen en formación de <u>pilas de monedas</u>.",
   },
   {
     id: "rrc-recuento-corregido-reticulocitos",
@@ -489,7 +489,7 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "sindrome-leucoeritroblastico",
     term: "Síndrome leucoeritroblástico",
-    definition: "presencia en el <strong>frotis</strong> de <strong>eritroblastos</strong> y <strong>reacción leucemoide</strong> de los <strong>granulocitos</strong>.",
+    definition: "Presencia en el <strong>frotis</strong> de <strong>eritroblastos</strong> y <strong>reacción leucemoide</strong> de los <strong>granulocitos</strong>.",
   },
   {
     id: "tincion-wright",
@@ -504,12 +504,12 @@ export const glossaryTermsData: GlossaryTerm[] = [
   {
     id: "trombocitopenia",
     term: "Trombopenia (Trombocitopenia, Plaquetopenia)",
-    definition: "disminución del número de <strong>plaquetas</strong> bajo el rango normal.",
+    definition: "Disminución del número de <strong>plaquetas</strong> bajo el rango normal.",
   },
   {
     id: "trombocitosis",
     term: "Trombocitosis",
-    definition: "aumento del número de <strong>plaquetas</strong> sobre 400.000/µL.",
+    definition: "Aumento del número de <strong>plaquetas</strong> sobre 400.000/µL.",
   },
   {
     id: "ttpa",
@@ -527,4 +527,3 @@ export const glossaryTermsData: GlossaryTerm[] = [
     definition: "También conocida como Velocidad de Sedimentación Globular (VSG). <u>Prueba inespecífica</u> que mide la velocidad a la que los <strong>glóbulos rojos</strong> sedimentan en un tubo de ensayo vertical en una hora. Aumenta en procesos inflamatorios, infecciosos o neoplásicos debido al aumento de proteínas plasmáticas como el fibrinógeno.",
   }
 ];
-
