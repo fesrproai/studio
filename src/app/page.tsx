@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   Sidebar,
   SidebarProvider,
@@ -38,7 +38,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo, Target, Link as LinkIcon
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, Printer
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -50,13 +50,14 @@ type PageName =
   | "contenido-temas"
   | "detalle-tema"
   | "glosario"
+  | "flashcards" // Added
   | "buscador"
   | "simuladores"
   | "simulador-toma-muestra"
   | "simulador-microhematocrito"
   | "simulador-hemograma"
   | "simulador-frotis"
-  | "calculos" // Added
+  | "calculos"
   | "recursos"
   | "ajustes";
 
@@ -69,9 +70,10 @@ const navItems = [
   { id: "inicio", label: "Inicio", icon: Home },
   { id: "contenido-temas", label: "Contenido por Temas", icon: BookOpenText },
   { id: "glosario", label: "Glosario", icon: BookMarked },
-  { id: "buscador", label: "Buscador", icon: Search },
+  { id: "flashcards", label: "Flashcards", icon: BookCopy }, // Added
+  { id: "buscador", label: "Buscador IA", icon: Search },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
-  { id: "calculos", label: "Cálculos", icon: Calculator }, // Added
+  { id: "calculos", label: "Cálculos", icon: Calculator },
   { id: "recursos", label: "Recursos", icon: LinkIcon },
   { id: "ajustes", label: "Ajustes", icon: Settings },
 ];
@@ -206,6 +208,15 @@ const frotisCellsData = [
   }
 ];
 
+// Helper function to shuffle an array
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+};
 
 export default function HomeApp() {
   const [currentPage, setCurrentPage] = useState<PageName>("inicio");
@@ -244,6 +255,32 @@ export default function HomeApp() {
   const [frotisSubmissionFeedback, setFrotisSubmissionFeedback] = useState<string | null>(null);
   const [isFrotisCorrect, setIsFrotisCorrect] = useState<boolean | null>(null);
   const [showFrotisCellExplanation, setShowFrotisCellExplanation] = useState(false);
+
+  // Flashcards state
+  const [shuffledFlashcards, setShuffledFlashcards] = useState<GlossaryTerm[]>([]);
+  const [currentFlashcardIndex, setCurrentFlashcardIndex] = useState(0);
+  const [isFlashcardFlipped, setIsFlashcardFlipped] = useState(false);
+
+  useEffect(() => {
+    // Initialize and shuffle flashcards on client mount
+    setShuffledFlashcards(shuffleArray(glossaryTermsData));
+  }, []);
+
+  const handleShuffleFlashcards = useCallback(() => {
+    setShuffledFlashcards(shuffleArray(glossaryTermsData));
+    setCurrentFlashcardIndex(0);
+    setIsFlashcardFlipped(false);
+  }, []);
+
+  const handleNextFlashcard = () => {
+    setCurrentFlashcardIndex((prev) => (prev + 1) % shuffledFlashcards.length);
+    setIsFlashcardFlipped(false);
+  };
+
+  const handlePreviousFlashcard = () => {
+    setCurrentFlashcardIndex((prev) => (prev - 1 + shuffledFlashcards.length) % shuffledFlashcards.length);
+    setIsFlashcardFlipped(false);
+  };
 
 
   const handleSearch = async () => {
@@ -418,6 +455,9 @@ export default function HomeApp() {
   const navigateTo = (page: PageName, detail: CurrentPageDetail | null = null) => {
     setCurrentPage(page);
     setCurrentPageDetail(detail);
+    if (page === "flashcards") {
+       handleShuffleFlashcards(); // Shuffle when navigating to flashcards
+    }
     setGlossarySearchTerm(""); 
     const mobileSidebarTrigger = document.querySelector('[data-sidebar="trigger"]') as HTMLElement;
     if (mobileSidebarTrigger && window.innerWidth < 768) {
@@ -452,6 +492,14 @@ export default function HomeApp() {
                 <CardDescription className="text-lg">Guía interactiva para el estudio de la Hematología Clínica</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
+                 <Alert variant="default" className="bg-primary/5 border-primary/20">
+                    <HelpCircle className="h-5 w-5 text-primary" />
+                    <AlertTitle className="font-semibold text-primary">¡Novedad Próximamente!</AlertTitle>
+                    <AlertDescription className="text-primary/90">
+                      Estamos preparando un Tour de Bienvenida para ayudarte a explorar todas las funciones de HematoGO.
+                    </AlertDescription>
+                  </Alert>
+
                 <p className="text-lg leading-relaxed">
                   Esta aplicación está diseñada para ser tu compañera en el aprendizaje y la consulta rápida
                   de los temas fundamentales de la hematología clínica, basada en la guía "Hematología Básica".
@@ -471,10 +519,17 @@ export default function HomeApp() {
                       <p className="text-sm font-normal text-primary-foreground/80">Consulta definiciones clave.</p>
                     </div>
                   </Button>
+                   <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("flashcards")}>
+                    <BookCopy className="mr-3 h-6 w-6" />
+                     <div>
+                      <p className="font-semibold">Flashcards</p>
+                      <p className="text-sm font-normal text-primary-foreground/80">Estudia términos con tarjetas.</p>
+                    </div>
+                  </Button>
                   <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("buscador")}>
                     <Search className="mr-3 h-6 w-6" />
                      <div>
-                      <p className="font-semibold">Buscador IA de Términos</p>
+                      <p className="font-semibold">Buscador IA</p>
                       <p className="text-sm font-normal text-primary-foreground/80">Encuentra información con IA.</p>
                     </div>
                   </Button>
@@ -485,9 +540,28 @@ export default function HomeApp() {
                       <p className="text-sm font-normal text-primary-foreground/80">Practica tus conocimientos.</p>
                     </div>
                   </Button>
+                   <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("calculos")}>
+                    <Calculator className="mr-3 h-6 w-6" />
+                     <div>
+                      <p className="font-semibold">Cálculos Hematológicos</p>
+                      <p className="text-sm font-normal text-primary-foreground/80">Accede a herramientas de cálculo.</p>
+                    </div>
+                  </Button>
                 </div>
                  <Image src="https://placehold.co/800x300.png" alt="Laboratorio de Hematología" width={800} height={300} className="rounded-lg shadow-md mt-8 mx-auto" data-ai-hint="hematology laboratory" />
                  <TipOfTheDay />
+                 <Card className="mt-6">
+                    <CardHeader className="pb-3 pt-4">
+                        <CardTitle className="text-xl font-headline text-primary/80 flex items-center">
+                        <History className="mr-2 h-5 w-5" /> Visitados Recientemente
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pb-4">
+                        <p className="text-sm text-muted-foreground italic">
+                        Tus secciones visitadas recientemente aparecerán aquí. (Funcionalidad próximamente)
+                        </p>
+                    </CardContent>
+                </Card>
               </CardContent>
             </Card>
           </PageContainer>
@@ -520,6 +594,11 @@ export default function HomeApp() {
                         Explora los detalles sobre {section.title.toLowerCase()}.
                       </p>
                     </CardContent>
+                     <CardFooter className="pt-2 pb-4">
+                        <Button variant="link" className="p-0 h-auto text-sm text-accent hover:text-accent/80" tabIndex={-1}>
+                            Ver más <ChevronRight className="ml-1 h-4 w-4" />
+                        </Button>
+                    </CardFooter>
                   </Card>
                 );
               })}
@@ -529,7 +608,16 @@ export default function HomeApp() {
       case "detalle-tema":
         const section = thematicSectionsData.find(s => s.id === currentPageDetail?.id);
         if (section) {
-          return <PageContainer title={section.title}>{section.content()}</PageContainer>;
+          return (
+            <PageContainer title={section.title}>
+              <div className="flex justify-end mb-2">
+                <Button variant="outline" size="sm" onClick={() => toast({title:"Próximamente", description:"La función de impresión estará disponible pronto."})} disabled>
+                  <Printer className="mr-2 h-4 w-4" /> Imprimir (Próximamente)
+                </Button>
+              </div>
+              {section.content()}
+            </PageContainer>
+          );
         }
         return <PageContainer title="Error"><p>Sección no encontrada.</p></PageContainer>;
       
@@ -562,13 +650,61 @@ export default function HomeApp() {
                 ))}
               </div>
             ) : (
-              <Alert>
-                <Info className="h-4 w-4" />
-                <AlertTitle>No se encontraron términos</AlertTitle>
-                <AlertDescription>
-                  No hay términos que coincidan con "{glossarySearchTerm}". Intenta con otra palabra.
+              <Alert variant="default" className="bg-destructive/10 border-destructive/30">
+                <FileQuestion className="h-5 w-5 text-destructive" />
+                <AlertTitle className="font-headline text-destructive">No se encontraron términos</AlertTitle>
+                <AlertDescription className="text-destructive/90">
+                  No hay términos que coincidan con "{glossarySearchTerm}". Intenta con otra palabra o revisa el listado completo.
                 </AlertDescription>
               </Alert>
+            )}
+          </PageContainer>
+        );
+      
+      case "flashcards":
+        const currentFlashcard = shuffledFlashcards[currentFlashcardIndex];
+        return (
+          <PageContainer title="Flashcards del Glosario">
+            {shuffledFlashcards.length > 0 && currentFlashcard ? (
+              <Card className="max-w-xl mx-auto shadow-xl">
+                <CardHeader>
+                  <CardTitle className="text-center text-2xl font-headline text-primary">
+                    Flashcard ({currentFlashcardIndex + 1} / {shuffledFlashcards.length})
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div 
+                    className="min-h-[200px] flex items-center justify-center p-6 border rounded-md cursor-pointer bg-card hover:bg-muted/50 transition-colors"
+                    onClick={() => setIsFlashcardFlipped(!isFlashcardFlipped)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => e.key === 'Enter' && setIsFlashcardFlipped(!isFlashcardFlipped)}
+                    aria-live="polite"
+                  >
+                    {isFlashcardFlipped ? (
+                      <p className="text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: currentFlashcard.definition }} />
+                    ) : (
+                      <h2 className="text-3xl font-bold text-center">{currentFlashcard.term}</h2>
+                    )}
+                  </div>
+                  <p className="text-center text-sm text-muted-foreground mt-2">
+                    {isFlashcardFlipped ? "Mostrando Definición" : "Mostrando Término"} (Haz clic para voltear)
+                  </p>
+                </CardContent>
+                <CardFooter className="flex flex-col sm:flex-row justify-between gap-2">
+                  <Button onClick={handlePreviousFlashcard} variant="outline">
+                    <Undo2 className="mr-2 h-4 w-4 transform rotate-180" /> Anterior
+                  </Button>
+                  <Button onClick={handleShuffleFlashcards} variant="secondary">
+                    <Shuffle className="mr-2 h-4 w-4" /> Barajar
+                  </Button>
+                  <Button onClick={handleNextFlashcard} variant="outline">
+                    Siguiente <MoveRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </CardFooter>
+              </Card>
+            ) : (
+              <p>Cargando flashcards...</p>
             )}
           </PageContainer>
         );
@@ -633,7 +769,9 @@ export default function HomeApp() {
             )}
             <Card className="mt-8">
               <CardHeader className="pb-3 pt-4">
-                <CardTitle className="text-xl font-headline text-primary/80">Historial de Búsqueda</CardTitle>
+                <CardTitle className="text-xl font-headline text-primary/80 flex items-center">
+                  <History className="mr-2 h-5 w-5" /> Historial de Búsqueda
+                </CardTitle>
               </CardHeader>
               <CardContent className="pb-4">
                 <p className="text-sm text-muted-foreground italic">
@@ -681,7 +819,7 @@ export default function HomeApp() {
                   </CardContent>
                    <CardFooter>
                      <Button variant="default" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground transition-transform hover:scale-105" tabIndex={-1}>
-                        Iniciar Simulación <MoveRight className="ml-2 h-4 w-4" />
+                        <PlaySquare className="mr-2 h-5 w-5" /> Iniciar Simulación 
                       </Button>
                   </CardFooter>
                 </Card>
@@ -743,7 +881,7 @@ export default function HomeApp() {
               </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2">
                 <Button onClick={() => navigateTo("simuladores")} variant="outline">
-                  <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver a Simuladores
+                  <Undo2 className="mr-2 h-4 w-4" /> Volver a Simuladores
                 </Button>
                 <Button onClick={resetPhlebotomySimulator} variant="secondary">
                   <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar Simulación
@@ -807,7 +945,7 @@ export default function HomeApp() {
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                  <div className="flex gap-2">
                     <Button onClick={() => navigateTo("simuladores")} variant="outline">
-                        <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver
+                       <Undo2 className="mr-2 h-4 w-4" /> Volver
                     </Button>
                     <Button onClick={resetMicrohematocritSimulator} variant="secondary">
                         <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
@@ -899,7 +1037,7 @@ export default function HomeApp() {
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                 <div className="flex gap-2">
                     <Button onClick={() => navigateTo("simuladores")} variant="outline">
-                     <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver
+                     <Undo2 className="mr-2 h-4 w-4" /> Volver
                     </Button>
                     <Button onClick={resetHemogramSimulator} variant="secondary">
                       <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
@@ -933,10 +1071,10 @@ export default function HomeApp() {
                   <Button 
                     variant="link" 
                     asChild 
-                    className="p-0 h-auto text-base text-primary hover:text-primary/80"
+                    className="p-0 h-auto text-base text-primary hover:text-primary/80 inline-flex items-center"
                   >
                     <a href="https://histologyguide.com/slideview/MH-033-blood-smear/07-slide-1.html" target="_blank" rel="noopener noreferrer">
-                      Atlas de Histología (MH 033 Blood Smear) <ExternalLink className="inline h-4 w-4 ml-1" />
+                      Atlas de Histología (MH 033 Blood Smear) <ExternalLink className="h-4 w-4 ml-1" />
                     </a>
                   </Button>
                   {' '}como referencia.
@@ -987,7 +1125,7 @@ export default function HomeApp() {
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                 <div className="flex gap-2">
                     <Button onClick={() => navigateTo("simuladores")} variant="outline">
-                     <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver
+                     <Undo2 className="mr-2 h-4 w-4" /> Volver
                     </Button>
                     <Button onClick={resetFrotisSimulator} variant="secondary">
                       <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
@@ -1005,7 +1143,7 @@ export default function HomeApp() {
           </PageContainer>
         );
       
-      case "calculos": // New case for Calculations
+      case "calculos":
         return (
           <PageContainer title="Herramientas de Cálculo Hematológico">
             <Card className="shadow-lg">
@@ -1203,11 +1341,12 @@ export default function HomeApp() {
     if (currentPage === "simulador-microhematocrito") resetMicrohematocritSimulator();
     if (currentPage === "simulador-hemograma") resetHemogramSimulator();
     if (currentPage === "simulador-frotis") resetFrotisSimulator();
+    if (currentPage === "flashcards") handleShuffleFlashcards();
     if (currentPage !== "buscador") {
       setSearchTerm("");
       setAiSearchResult(null);
     }
-  }, [currentPage]);
+  }, [currentPage, handleShuffleFlashcards]);
 
   if (!showAppContent) {
     return <SplashScreen />;
