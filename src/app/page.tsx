@@ -29,8 +29,8 @@ import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { SplashScreen } from '@/components/hematogo/splash-screen';
-import { TipOfTheDay } from '@/components/hematogo/tip-of-the-day'; // Added
-import { useFontSize } from '@/contexts/font-size-context'; // Added
+import { TipOfTheDay } from '@/components/hematogo/tip-of-the-day';
+import { useFontSize } from '@/contexts/font-size-context';
 
 import { useAuth } from '@/contexts/auth-context';
 import { auth } from '@/lib/firebase';
@@ -38,7 +38,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo, Target, Link as LinkIcon // Added LinkIcon
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo, Target, Link as LinkIcon
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -56,7 +56,8 @@ type PageName =
   | "simulador-microhematocrito"
   | "simulador-hemograma"
   | "simulador-frotis"
-  | "recursos" // Added
+  | "calculos" // Added
+  | "recursos"
   | "ajustes";
 
 interface CurrentPageDetail {
@@ -70,7 +71,8 @@ const navItems = [
   { id: "glosario", label: "Glosario", icon: BookMarked },
   { id: "buscador", label: "Buscador", icon: Search },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
-  { id: "recursos", label: "Recursos", icon: LinkIcon }, // Added
+  { id: "calculos", label: "Cálculos", icon: Calculator }, // Added
+  { id: "recursos", label: "Recursos", icon: LinkIcon },
   { id: "ajustes", label: "Ajustes", icon: Settings },
 ];
 
@@ -213,7 +215,7 @@ export default function HomeApp() {
   const [isSearchingAI, setIsSearchingAI] = useState(false);
   const { toast } = useToast();
   const { user, loading: authLoading, isFirebaseInitialized } = useAuth();
-  const { fontSize, setFontSize } = useFontSize(); // Added
+  const { fontSize, setFontSize } = useFontSize();
 
   const [showAppContent, setShowAppContent] = useState(false);
 
@@ -484,8 +486,8 @@ export default function HomeApp() {
                     </div>
                   </Button>
                 </div>
-                 <Image src="https://placehold.co/800x300.png" alt="Logo de HematoGO" width={800} height={300} className="rounded-lg shadow-md mt-8 mx-auto" data-ai-hint="hematology laboratory" />
-                 <TipOfTheDay /> {/* Added Tip of the Day */}
+                 <Image src="https://placehold.co/800x300.png" alt="Laboratorio de Hematología" width={800} height={300} className="rounded-lg shadow-md mt-8 mx-auto" data-ai-hint="hematology laboratory" />
+                 <TipOfTheDay />
               </CardContent>
             </Card>
           </PageContainer>
@@ -1003,7 +1005,55 @@ export default function HomeApp() {
           </PageContainer>
         );
       
-      case "recursos": // New case for Resources
+      case "calculos": // New case for Calculations
+        return (
+          <PageContainer title="Herramientas de Cálculo Hematológico">
+            <Card className="shadow-lg">
+              <CardHeader>
+                 <CardTitle className="text-3xl font-bold text-primary flex items-center">
+                   <Calculator className="text-4xl mr-3" /> Cálculos en Hematología
+                </CardTitle>
+                <CardDescription>
+                  Esta sección centraliza herramientas y guías para realizar cálculos hematológicos comunes.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <p className="text-base leading-relaxed">
+                  Aquí encontrarás enlaces a explicaciones detalladas de fórmulas y, próximamente, calculadoras interactivas para facilitar tu trabajo y estudio.
+                </p>
+                <Card 
+                  className="cursor-pointer transition-all duration-200 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:border-primary/30"
+                  onClick={() => navigateTo("detalle-tema", { id: "indices-eritrocitarios" })}
+                >
+                  <CardHeader>
+                    <CardTitle className="text-xl font-headline text-primary flex items-center">
+                      <Calculator className="mr-2 h-6 w-6" /> Cálculo de Índices Eritrocitarios
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">
+                      Aprende a calcular e interpretar el VCM, HCM, y CHCM. Accede a las fórmulas y su significado clínico.
+                    </p>
+                  </CardContent>
+                  <CardFooter>
+                    <Button variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
+                      Ir a Índices Eritrocitarios <MoveRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </CardFooter>
+                </Card>
+                <Alert>
+                   <Info className="h-4 w-4" />
+                   <AlertTitle className="font-headline">Más Calculadoras Próximamente</AlertTitle>
+                   <AlertDescription>
+                     Estamos trabajando para añadir más herramientas interactivas, como la calculadora del Índice de Producción Reticulocitaria (IPR) y otras relevantes.
+                   </AlertDescription>
+                 </Alert>
+              </CardContent>
+            </Card>
+          </PageContainer>
+        );
+        
+      case "recursos":
         return (
           <PageContainer title="Recursos Externos Curados">
             <Card className="shadow-lg">
@@ -1230,3 +1280,4 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
+
