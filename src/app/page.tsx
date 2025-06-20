@@ -502,7 +502,7 @@ export default function HomeApp() {
 
                 <p className="text-lg leading-relaxed">
                   Esta aplicación está diseñada para ser tu compañera en el aprendizaje y la consulta rápida
-                  de los temas fundamentales de la hematología clínica, basada en la guía "Hematología Básica".
+                  de los temas fundamentales de la hematología clínica.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("contenido-temas")}>

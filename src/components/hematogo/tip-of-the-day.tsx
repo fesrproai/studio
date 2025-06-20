@@ -47,9 +47,8 @@ export function TipOfTheDay() {
         </CardTitle>
       </CardHeader>
       <CardContent className="pb-4">
-        <p className="text-sm text-accent-foreground/90">{tip}</p>
+        <p className="text-sm text-accent/90">{tip}</p>
       </CardContent>
     </Card>
   );
 }
-
