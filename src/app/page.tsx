@@ -100,7 +100,7 @@ function AppLogo() {
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-10 w-10">
         <path fill="#B00020" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
         <circle cx="32" cy="33" r="12" fill="#FFFFFF"/>
-        <circle cx="32" cy="33" r="7" fill="#4A4A4A" fill-opacity="0.3"/>
+        <circle cx="32" cy="33" r="7" fill="#4A4A4A" fillOpacity="0.3"/>
       </svg>
       <div className="flex flex-col">
         <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
@@ -1114,7 +1114,7 @@ export default function HomeApp() {
                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-6 w-6">
                 <path fill="#B00020" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
                 <circle cx="32" cy="33" r="12" fill="#FFFFFF"/>
-                <circle cx="32" cy="33" r="7" fill="#4A4A4A" fill-opacity="0.3"/>
+                <circle cx="32" cy="33" r="7" fill="#4A4A4A" fillOpacity="0.3"/>
               </svg>
               <h1 className="text-lg font-bold font-headline text-primary">HematoGO</h1>
             </div>
