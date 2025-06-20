@@ -22,8 +22,11 @@ const cellTypesConfig = [
   { id: 'monocitos', name: 'Monocitos', key: 'M' },
   { id: 'eosinofilos', name: 'Eosinófilos', key: 'E' },
   { id: 'basofilos', name: 'Basófilos', key: 'B' },
-  { id: 'otros', name: 'Otros', key: 'O' }, // e.g., Blasts, NRBCs
+  { id: 'otros', name: 'Otros', key: 'O' },
 ];
+
+// Path to your sound file in the `public` directory
+const CLICK_SOUND_PATH = '/sounds/counter_click.mp3'; // IMPORTANT: Replace with your actual sound file path
 
 export function DifferentialCounter({ targetCount = 100 }: DifferentialCounterProps) {
   const initialCounts = cellTypesConfig.reduce((acc, cell) => {
@@ -35,6 +38,23 @@ export function DifferentialCounter({ targetCount = 100 }: DifferentialCounterPr
   const [totalCount, setTotalCount] = useState(0);
   const [history, setHistory] = useState<string[]>([]);
   const [isComplete, setIsComplete] = useState(false);
+  const [audio, setAudio] = useState<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    // Preload audio on component mount (client-side only)
+    if (typeof window !== 'undefined') {
+      const audioInstance = new Audio(CLICK_SOUND_PATH);
+      audioInstance.preload = 'auto';
+      setAudio(audioInstance);
+    }
+  }, []);
+
+  const playSound = () => {
+    if (audio) {
+      audio.currentTime = 0; // Rewind to the start
+      audio.play().catch(error => console.error("Error playing sound:", error));
+    }
+  };
 
   useEffect(() => {
     if (totalCount >= targetCount) {
@@ -47,6 +67,7 @@ export function DifferentialCounter({ targetCount = 100 }: DifferentialCounterPr
   const handleCellCount = (cellId: string) => {
     if (isComplete) return;
 
+    playSound();
     setCounts(prevCounts => ({
       ...prevCounts,
       [cellId]: prevCounts[cellId] + 1,
@@ -58,6 +79,7 @@ export function DifferentialCounter({ targetCount = 100 }: DifferentialCounterPr
   const handleUndo = () => {
     if (history.length === 0) return;
 
+    playSound();
     const lastCellId = history[history.length - 1];
     setCounts(prevCounts => ({
       ...prevCounts,
@@ -65,10 +87,11 @@ export function DifferentialCounter({ targetCount = 100 }: DifferentialCounterPr
     }));
     setTotalCount(prevTotal => prevTotal - 1);
     setHistory(prevHistory => prevHistory.slice(0, -1));
-    setIsComplete(false); // Can always undo even if complete
+    setIsComplete(false); 
   };
 
   const handleReset = () => {
+    playSound();
     setCounts(initialCounts);
     setTotalCount(0);
     setHistory([]);
