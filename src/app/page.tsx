@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -16,14 +17,16 @@ import {
 import { Button } from '@/components/ui/button';
 import { ThemeToggleButton } from '@/components/hematogo/theme-toggle-button';
 import { PageContainer } from '@/components/hematogo/page-container';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Image from 'next/image';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, Download, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, CircuitBoard, Gauge, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -121,12 +124,14 @@ export default function HomeApp() {
   const navigateTo = (page: PageName, detail: CurrentPageDetail | null = null) => {
     setCurrentPage(page);
     setCurrentPageDetail(detail);
-    // Close sidebar on mobile after navigation
     const mobileSidebarTrigger = document.querySelector('[data-sidebar="trigger"]') as HTMLElement;
     if (mobileSidebarTrigger && window.innerWidth < 768) {
-      // Logic to close mobile sidebar, depends on Sidebar component implementation
-      // For this specific sidebar, toggling it if open might be one way.
-      // Or find a specific close function if available.
+      // This attempts to close the sidebar if it's open by simulating a click on the trigger.
+      // Ensure your Sidebar component handles this correctly or provide a direct close function.
+      const sheet = document.querySelector('[data-sidebar="sidebar"][data-mobile="true"]');
+      if (sheet && sheet.getAttribute('data-state') === 'open') {
+        mobileSidebarTrigger.click();
+      }
     }
   };
   
@@ -265,7 +270,6 @@ export default function HomeApp() {
                         className="text-lg font-headline hover:text-primary cursor-pointer"
                         onClick={() => {
                           if (result.type === 'tema') navigateTo("detalle-tema", { id: result.item.id });
-                          // Could add navigation to specific glossary term if glossary items had anchors
                         }}
                       >
                         {result.item.title || result.item.term} ({result.type === 'tema' ? 'Tema' : 'Glosario'})
@@ -293,11 +297,14 @@ export default function HomeApp() {
         ];
         return (
           <PageContainer title="Simuladores Interactivos">
+            <p className="mb-6 text-muted-foreground">
+              Pon a prueba tus conocimientos con estos simuladores diseñados para reforzar tu aprendizaje en técnicas y conceptos clave de hematología.
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {simulators.map(sim => (
                  <Card 
                     key={sim.id} 
-                    className="hover:shadow-xl transition-shadow cursor-pointer"
+                    className="hover:shadow-xl transition-shadow cursor-pointer flex flex-col"
                     onClick={() => navigateTo(sim.page)}
                     role="button"
                     tabIndex={0}
@@ -311,48 +318,185 @@ export default function HomeApp() {
                       <CardTitle className="text-xl font-headline">{sim.title}</CardTitle>
                     </div>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="flex-grow">
                     <p className="text-sm text-muted-foreground">{sim.description}</p>
                   </CardContent>
+                  <CardFooter>
+                     <Button variant="outline" className="w-full">
+                        Iniciar Simulación <MoveRight className="ml-2 h-4 w-4" />
+                      </Button>
+                  </CardFooter>
                 </Card>
               ))}
             </div>
-             <Alert className="mt-8">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>En Desarrollo</AlertTitle>
-                <AlertDescription>
-                  Los simuladores interactivos son una característica planificada y se implementarán en futuras versiones.
-                  Por ahora, esta sección es demostrativa.
+             <Alert className="mt-8 bg-primary/5 border-primary/20">
+                <BrainCircuit className="h-5 w-5 text-primary" />
+                <AlertTitle className="text-primary font-headline">Simuladores en Expansión</AlertTitle>
+                <AlertDescription className="text-primary/80">
+                  Estamos trabajando para agregar más simuladores interactivos. ¡Vuelve pronto para nuevas experiencias de aprendizaje!
                 </AlertDescription>
               </Alert>
           </PageContainer>
         );
       
       case "simulador-toma-muestra":
-      case "simulador-microhematocrito":
-      case "simulador-hemograma":
          return (
-          <PageContainer title="Simulador Interactivo (En Desarrollo)">
-            <Card>
+          <PageContainer title="Simulador: Toma de Muestra">
+            <Card className="shadow-lg">
               <CardHeader>
-                <CardTitle className="text-2xl font-headline">Simulador: {
-                  currentPage === "simulador-toma-muestra" ? "Toma de Muestra" :
-                  currentPage === "simulador-microhematocrito" ? "Lectura de Microhematocrito" :
-                  "Interpretación de Hemograma"
-                }</CardTitle>
+                <div className="flex items-center space-x-3">
+                  <Syringe className="h-10 w-10 text-primary" />
+                  <CardTitle className="text-3xl font-headline">Simulación de Toma de Muestra (Venosa)</CardTitle>
+                </div>
+                <CardDescription>Aprende y practica el procedimiento correcto para la toma de muestra sanguínea venosa.</CardDescription>
               </CardHeader>
-              <CardContent className="text-center py-12">
-                <FlaskConical className="mx-auto h-24 w-24 text-primary/50 mb-4" />
-                <p className="text-xl text-muted-foreground">
-                  Este simulador interactivo está actualmente en desarrollo.
-                </p>
-                <p className="mt-2">¡Vuelve pronto para probarlo!</p>
-                <Image src="https://placehold.co/600x300.png?text=Simulador+Placeholder" alt="Placeholder Simulador" width={600} height={300} className="rounded-md shadow-md mt-8 mx-auto" data-ai-hint="interactive simulation medical" />
-                <Button onClick={() => navigateTo("simuladores")} className="mt-8">Volver a Simuladores</Button>
+              <CardContent className="space-y-6">
+                <Image src="https://placehold.co/700x350.png" alt="Simulación de Toma de Muestra" width={700} height={350} className="rounded-lg shadow-md mx-auto" data-ai-hint="phlebotomy simulation medical" />
+                
+                <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="item-1">
+                    <AccordionTrigger className="text-lg font-semibold">Paso 1: Preparación</AccordionTrigger>
+                    <AccordionContent className="text-base space-y-2">
+                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Verificar la solicitud médica y los datos del paciente.</p>
+                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Preparar todos los materiales: guantes, torniquete, antiséptico, tubos de recolección adecuados, gasas, curitas.</p>
+                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Explicar el procedimiento al paciente y asegurar su comodidad.</p>
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-2">
+                    <AccordionTrigger className="text-lg font-semibold">Paso 2: Selección y Punción de la Vena</AccordionTrigger>
+                    <AccordionContent className="text-base space-y-2">
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Colocar el torniquete y seleccionar la vena (generalmente en la fosa antecubital).</p>
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Realizar la asepsia del sitio de punción.</p>
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Realizar la venopunción con el bisel de la aguja hacia arriba.</p>
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-3">
+                    <AccordionTrigger className="text-lg font-semibold">Paso 3: Recolección y Finalización</AccordionTrigger>
+                    <AccordionContent className="text-base space-y-2">
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Recolectar los tubos en el orden correcto, invirtiéndolos suavemente si contienen aditivos.</p>
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Retirar el torniquete ANTES de retirar la aguja.</p>
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Retirar la aguja y aplicar presión con una gasa. Descartar la aguja en contenedor para cortopunzantes.</p>
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Etiquetar correctamente los tubos.</p>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+
+                <Alert variant="default" className="bg-accent/10 border-accent/30">
+                  <Info className="h-5 w-5 text-accent" />
+                  <AlertTitle className="text-accent font-semibold">Zona Interactiva (Próximamente)</AlertTitle>
+                  <AlertDescription className="text-accent/90">
+                    Aquí podrás interactuar con un escenario virtual para practicar los pasos de la toma de muestra.
+                  </AlertDescription>
+                </Alert>
               </CardContent>
+              <CardFooter>
+                <Button onClick={() => navigateTo("simuladores")} className="w-full md:w-auto">
+                  <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver a Simuladores
+                </Button>
+              </CardFooter>
             </Card>
           </PageContainer>
         );
+
+      case "simulador-microhematocrito":
+         return (
+          <PageContainer title="Simulador: Lectura de Microhematocrito">
+            <Card className="shadow-lg">
+              <CardHeader>
+                <div className="flex items-center space-x-3">
+                  <TestTube className="h-10 w-10 text-primary" />
+                  <CardTitle className="text-3xl font-headline">Simulación de Lectura de Microhematocrito</CardTitle>
+                </div>
+                <CardDescription>Aprende a realizar y leer correctamente la prueba de microhematocrito.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <Image src="https://placehold.co/700x350.png" alt="Lectura de Microhematocrito" width={700} height={350} className="rounded-lg shadow-md mx-auto" data-ai-hint="microhematocrit tube reader" />
+                
+                <p className="text-base leading-relaxed">El microhematocrito es una prueba rápida para determinar el porcentaje de glóbulos rojos en una muestra de sangre. Se realiza centrifugando sangre capilar o venosa anticoagulada en un tubo capilar.</p>
+
+                <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="item-1">
+                    <AccordionTrigger className="text-lg font-semibold">Procedimiento Básico</AccordionTrigger>
+                    <AccordionContent className="text-base space-y-2">
+                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Llenar el tubo capilar con sangre (aprox. 2/3 a 3/4 de su capacidad).</p>
+                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Sellar un extremo del tubo con plastilina.</p>
+                      <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Centrifugar en una microcentrífuga específica durante el tiempo y velocidad indicados.</p>
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-2">
+                    <AccordionTrigger className="text-lg font-semibold">Lectura e Interpretación</AccordionTrigger>
+                    <AccordionContent className="text-base space-y-2">
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Después de la centrifugación, se observan tres capas: glóbulos rojos (fondo), capa leucoplaquetaria o "buffy coat" (delgada capa blanquecina), y plasma (arriba).</p>
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Utilizar una tarjeta lectora de microhematocrito. Alinear el fondo de la columna de glóbulos rojos con la línea 0 y el tope del plasma con la línea 100.</p>
+                       <p><CheckCircle className="inline h-5 w-5 mr-2 text-green-500" />Leer el valor en la escala donde termina la columna de glóbulos rojos y comienza el buffy coat. Este valor es el hematocrito en porcentaje.</p>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+
+                 <Alert variant="default" className="bg-accent/10 border-accent/30">
+                  <Info className="h-5 w-5 text-accent" />
+                  <AlertTitle className="text-accent font-semibold">Zona Interactiva (Próximamente)</AlertTitle>
+                  <AlertDescription className="text-accent/90">
+                    Próximamente podrás arrastrar un tubo capilar virtual a una tarjeta lectora y practicar la lectura del microhematocrito.
+                  </AlertDescription>
+                </Alert>
+              </CardContent>
+              <CardFooter>
+                <Button onClick={() => navigateTo("simuladores")} className="w-full md:w-auto">
+                 <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver a Simuladores
+                </Button>
+              </CardFooter>
+            </Card>
+          </PageContainer>
+        );
+
+      case "simulador-hemograma":
+         return (
+          <PageContainer title="Simulador: Interpretación Básica de Hemograma">
+            <Card className="shadow-lg">
+              <CardHeader>
+                <div className="flex items-center space-x-3">
+                  <BarChart3 className="h-10 w-10 text-primary" />
+                  <CardTitle className="text-3xl font-headline">Simulación de Interpretación de Hemograma</CardTitle>
+                </div>
+                <CardDescription>Familiarízate con los parámetros básicos del hemograma y su interpretación inicial.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <Image src="https://placehold.co/700x350.png" alt="Interpretación de Hemograma" width={700} height={350} className="rounded-lg shadow-md mx-auto" data-ai-hint="blood test results chart" />
+                
+                <p className="text-base leading-relaxed">Este simulador te presentará casos simplificados para practicar la identificación de alteraciones comunes en el hemograma. Recuerda que la interpretación completa requiere correlación clínica.</p>
+                
+                <div className="p-4 border rounded-md bg-secondary/30">
+                  <h4 className="text-xl font-semibold mb-3 text-secondary-foreground">Ejemplo de Caso Interactivo (Próximamente):</h4>
+                  <p className="mb-2"><strong>Paciente:</strong> Juan Pérez, 45 años.</p>
+                  <p className="mb-1"><strong>Resultados del Hemograma:</strong></p>
+                  <ul className="list-disc ml-6 mb-3">
+                    <li>Glóbulos Rojos: 3.5 x10<sup>12</sup>/L (Ref: 4.5-5.5) <span className="text-red-500 font-bold">(Bajo)</span></li>
+                    <li>Hemoglobina: 10 g/dL (Ref: 13.5-17.5) <span className="text-red-500 font-bold">(Bajo)</span></li>
+                    <li>VCM: 75 fL (Ref: 80-100) <span className="text-red-500 font-bold">(Bajo)</span></li>
+                    <li>Leucocitos: 6.0 x10<sup>9</sup>/L (Ref: 4.0-11.0)</li>
+                    <li>Plaquetas: 250 x10<sup>9</sup>/L (Ref: 150-450)</li>
+                  </ul>
+                  <p className="font-medium"><strong>Posible Interpretación:</strong> Anemia microcítica.</p>
+                </div>
+
+                <Alert variant="default" className="bg-accent/10 border-accent/30">
+                  <Info className="h-5 w-5 text-accent" />
+                  <AlertTitle className="text-accent font-semibold">Simulador Interactivo (Próximamente)</AlertTitle>
+                  <AlertDescription className="text-accent/90">
+                    Se presentarán diferentes perfiles de hemograma y deberás seleccionar la interpretación más probable de una lista de opciones.
+                  </AlertDescription>
+                </Alert>
+              </CardContent>
+              <CardFooter>
+                 <Button onClick={() => navigateTo("simuladores")} className="w-full md:w-auto">
+                  <MoveRight className="mr-2 h-4 w-4 transform rotate-180" /> Volver a Simuladores
+                </Button>
+              </CardFooter>
+            </Card>
+          </PageContainer>
+        );
+
 
       default:
         return <PageContainer title="Página no encontrada" />;
@@ -372,7 +516,7 @@ export default function HomeApp() {
                 <SidebarMenuItem key={item.id}>
                   <SidebarMenuButton
                     onClick={() => navigateTo(item.id as PageName)}
-                    isActive={currentPage === item.id || (currentPage === "detalle-tema" && item.id === "contenido-temas") || (currentPage.startsWith("simulador-detail") && item.id === "simuladores")}
+                    isActive={currentPage === item.id || (currentPage === "detalle-tema" && item.id === "contenido-temas") || (currentPage.startsWith("simulador") && item.id === "simuladores")}
                     tooltip={item.label}
                     aria-label={item.label}
                   >
@@ -423,3 +567,4 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
+
