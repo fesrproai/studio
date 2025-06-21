@@ -38,7 +38,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, Printer
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, Printer, ArrowLeft
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -507,7 +507,7 @@ export default function HomeApp() {
     const navItem = navItems.find(item => item.id === page);
     if (page === "detalle-tema" && detail?.id) {
       const section = thematicSectionsData.find(s => s.id === detail.id);
-      return section ? `Contenido: ${section.title}` : "Detalle de Tema";
+      return section ? `${section.title}` : "Detalle de Tema";
     }
     if (page === "simulador-toma-muestra") return "Simulador: Toma de Muestra";
     if (page === "simulador-microhematocrito") return "Simulador: Microhematocrito";
@@ -687,7 +687,7 @@ export default function HomeApp() {
         const section = thematicSectionsData.find(s => s.id === currentPageDetail?.id);
         if (section) {
           return (
-            <PageContainer title={section.title}>
+            <PageContainer title={section.title} onBack={() => navigateTo("contenido-temas")}>
               <div className="flex justify-end mb-2">
                  <Button variant="outline" size="sm" onClick={() => typeof window !== "undefined" && window.print()}>
                   <Printer className="mr-2 h-4 w-4" /> Imprimir
@@ -928,7 +928,7 @@ export default function HomeApp() {
       
       case "simulador-toma-muestra":
          return (
-          <PageContainer title="Simulador: Toma de Muestra Venosa">
+          <PageContainer title="Simulador: Toma de Muestra Venosa" onBack={() => navigateTo("simuladores")}>
             <Card className="shadow-lg">
               <CardHeader>
                 <div className="flex items-center space-x-3">
@@ -977,9 +977,6 @@ export default function HomeApp() {
                 )}
               </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2">
-                <Button onClick={() => navigateTo("simuladores")} variant="outline">
-                  <Undo2 className="mr-2 h-4 w-4" /> Volver a Simuladores
-                </Button>
                 <Button onClick={resetPhlebotomySimulator} variant="secondary">
                   <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar Simulación
                 </Button>
@@ -990,7 +987,7 @@ export default function HomeApp() {
 
       case "simulador-microhematocrito":
          return (
-          <PageContainer title="Simulador: Lectura de Microhematocrito">
+          <PageContainer title="Simulador: Lectura de Microhematocrito" onBack={() => navigateTo("simuladores")}>
             <Card className="shadow-lg">
               <CardHeader>
                 <div className="flex items-center space-x-3">
@@ -1044,9 +1041,6 @@ export default function HomeApp() {
               </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                  <div className="flex gap-2">
-                    <Button onClick={() => navigateTo("simuladores")} variant="outline">
-                       <Undo2 className="mr-2 h-4 w-4" /> Volver
-                    </Button>
                     <Button onClick={resetMicrohematocritSimulator} variant="secondary">
                         <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
                     </Button>
@@ -1061,7 +1055,7 @@ export default function HomeApp() {
 
       case "simulador-hemograma":
          return (
-          <PageContainer title="Simulador: Interpretación Básica de Hemograma">
+          <PageContainer title="Simulador: Interpretación Básica de Hemograma" onBack={() => navigateTo("simuladores")}>
             <Card className="shadow-lg">
               <CardHeader>
                 <div className="flex items-center space-x-3">
@@ -1139,9 +1133,6 @@ export default function HomeApp() {
               </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                 <div className="flex gap-2">
-                    <Button onClick={() => navigateTo("simuladores")} variant="outline">
-                     <Undo2 className="mr-2 h-4 w-4" /> Volver
-                    </Button>
                     <Button onClick={resetHemogramSimulator} variant="secondary">
                       <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
                     </Button>
@@ -1162,7 +1153,7 @@ export default function HomeApp() {
       case "simulador-frotis":
         const currentCell = frotisCellsData[currentFrotisCellIndex];
         return (
-          <PageContainer title="Simulador: Identificación de Células en Frotis Sanguíneo">
+          <PageContainer title="Simulador: Identificación de Células en Frotis Sanguíneo" onBack={() => navigateTo("simuladores")}>
             <Card className="shadow-lg">
               <CardHeader>
                 <div className="flex items-center space-x-3">
@@ -1232,9 +1223,6 @@ export default function HomeApp() {
               </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                 <div className="flex gap-2">
-                    <Button onClick={() => navigateTo("simuladores")} variant="outline">
-                     <Undo2 className="mr-2 h-4 w-4" /> Volver
-                    </Button>
                     <Button onClick={resetFrotisSimulator} variant="secondary">
                       <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
                     </Button>
