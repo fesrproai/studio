@@ -976,7 +976,7 @@ export default function HomeApp() {
                   </Alert>
                 )}
               </CardContent>
-              <CardFooter className="flex-col sm:flex-row gap-2">
+              <CardFooter>
                 <Button onClick={resetPhlebotomySimulator} variant="secondary">
                   <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar Simulación
                 </Button>
@@ -1040,11 +1040,9 @@ export default function HomeApp() {
 
               </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
-                 <div className="flex gap-2">
-                    <Button onClick={resetMicrohematocritSimulator} variant="secondary">
-                        <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
-                    </Button>
-                </div>
+                <Button onClick={resetMicrohematocritSimulator} variant="secondary">
+                    <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
+                </Button>
                 <Button onClick={() => setShowMicrohematocritAnswer(true)} variant="ghost" className="text-accent hover:text-accent/80">
                     <Lightbulb className="mr-2 h-4 w-4"/> Mostrar Respuesta
                 </Button>
@@ -1132,11 +1130,9 @@ export default function HomeApp() {
                 )}
               </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
-                <div className="flex gap-2">
-                    <Button onClick={resetHemogramSimulator} variant="secondary">
-                      <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
-                    </Button>
-                </div>
+                <Button onClick={resetHemogramSimulator} variant="secondary">
+                  <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
+                </Button>
                  <Button 
                     onClick={() => setShowHemogramAnswer(true)} 
                     variant="ghost" 
@@ -1222,11 +1218,9 @@ export default function HomeApp() {
                 )}
               </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
-                <div className="flex gap-2">
-                    <Button onClick={resetFrotisSimulator} variant="secondary">
-                      <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
-                    </Button>
-                </div>
+                <Button onClick={resetFrotisSimulator} variant="secondary">
+                  <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
+                </Button>
                  <Button 
                     onClick={handleNextFrotisCell} 
                     variant="default"
@@ -1516,4 +1510,3 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
-
