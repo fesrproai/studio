@@ -282,38 +282,49 @@ export default function HomeApp() {
     setShuffledFlashcards(shuffleArray(glossaryTermsData));
 
     // Load recent visits from localStorage
-    const storedVisits = localStorage.getItem('hematogo-recent-visits');
-    if (storedVisits) {
-      setRecentVisits(JSON.parse(storedVisits));
-    }
-    // Load search history from localStorage
-    const storedSearchHistory = localStorage.getItem('hematogo-search-history');
-    if (storedSearchHistory) {
-      setSearchHistory(JSON.parse(storedSearchHistory));
+    try {
+      const storedVisits = localStorage.getItem('hematogo-recent-visits');
+      if (storedVisits) {
+        setRecentVisits(JSON.parse(storedVisits));
+      }
+      // Load search history from localStorage
+      const storedSearchHistory = localStorage.getItem('hematogo-search-history');
+      if (storedSearchHistory) {
+        setSearchHistory(JSON.parse(storedSearchHistory));
+      }
+    } catch (error) {
+      console.error("Failed to parse from localStorage", error);
     }
   }, []);
 
-  const addRecentVisit = (page: PageName, title: string, detailId?: string) => {
+  const addRecentVisit = useCallback((page: PageName, title: string, detailId?: string) => {
     setRecentVisits(prev => {
       const newVisit = { page, title, detailId, timestamp: Date.now() };
-      // Remove if already exists to move to top, or if same as current one (to avoid duplicates if navigating to same page)
       let filtered = prev.filter(v => !(v.page === page && v.detailId === detailId));
       const updatedVisits = [newVisit, ...filtered].slice(0, MAX_RECENT_VISITS);
-      localStorage.setItem('hematogo-recent-visits', JSON.stringify(updatedVisits));
+      try {
+        localStorage.setItem('hematogo-recent-visits', JSON.stringify(updatedVisits));
+      } catch (error) {
+        console.error("Failed to save to localStorage", error);
+      }
       return updatedVisits;
     });
-  };
+  }, []);
   
-  const addSearchHistoryTerm = (term: string) => {
+  const addSearchHistoryTerm = useCallback((term: string) => {
+    if (!term.trim()) return;
     setSearchHistory(prev => {
       const lowercasedTerm = term.toLowerCase();
-      // Remove if already exists to move to top
       let filtered = prev.filter(t => t.toLowerCase() !== lowercasedTerm);
       const updatedHistory = [term, ...filtered].slice(0, MAX_SEARCH_HISTORY);
-      localStorage.setItem('hematogo-search-history', JSON.stringify(updatedHistory));
+       try {
+        localStorage.setItem('hematogo-search-history', JSON.stringify(updatedHistory));
+      } catch (error) {
+        console.error("Failed to save to localStorage", error);
+      }
       return updatedHistory;
     });
-  };
+  }, []);
 
 
   const handleShuffleFlashcards = useCallback(() => {
@@ -503,7 +514,7 @@ export default function HomeApp() {
     }
   };
 
-  const getPageTitle = (page: PageName, detail?: CurrentPageDetail | null): string => {
+  const getPageTitle = useCallback((page: PageName, detail?: CurrentPageDetail | null): string => {
     const navItem = navItems.find(item => item.id === page);
     if (page === "detalle-tema" && detail?.id) {
       const section = thematicSectionsData.find(s => s.id === detail.id);
@@ -515,10 +526,10 @@ export default function HomeApp() {
     if (page === "simulador-frotis") return "Simulador: Frotis Sanguíneo";
     
     return navItem?.label || "Página Desconocida";
-  };
+  }, []);
 
 
-  const navigateTo = (page: PageName, detail: CurrentPageDetail | null = null) => {
+  const navigateTo = useCallback((page: PageName, detail: CurrentPageDetail | null = null) => {
     setCurrentPage(page);
     setCurrentPageDetail(detail);
 
@@ -536,7 +547,7 @@ export default function HomeApp() {
         mobileSidebarTrigger.click();
       }
     }
-  };
+  }, [getPageTitle, addRecentVisit, handleShuffleFlashcards]);
 
   const filteredGlossaryTerms = useMemo(() => {
     if (!glossarySearchTerm.trim()) {
@@ -688,7 +699,7 @@ export default function HomeApp() {
         if (section) {
           return (
             <PageContainer title={section.title} onBack={() => navigateTo("contenido-temas")}>
-              <div className="flex justify-end mb-2">
+              <div className="flex justify-end mb-2 no-print">
                  <Button variant="outline" size="sm" onClick={() => typeof window !== "undefined" && window.print()}>
                   <Printer className="mr-2 h-4 w-4" /> Imprimir
                 </Button>
@@ -1432,12 +1443,7 @@ export default function HomeApp() {
     if (currentPage === "simulador-hemograma") resetHemogramSimulator();
     if (currentPage === "simulador-frotis") resetFrotisSimulator();
     if (currentPage === "flashcards") handleShuffleFlashcards();
-    if (currentPage !== "buscador") {
-      // setSearchTerm(""); // Keep search term if navigating away and back quickly
-      // setAiSearchResult(null); // Keep result if navigating away and back quickly
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentPage]); // Removed handleShuffleFlashcards from dependencies as it's stable
+  }, [currentPage, handleShuffleFlashcards]); 
 
   if (!showAppContent) {
     return <SplashScreen />;
@@ -1446,7 +1452,7 @@ export default function HomeApp() {
   return (
     <SidebarProvider defaultOpen>
       <div className="flex min-h-screen bg-background">
-        <Sidebar collapsible="icon" className="shadow-lg">
+        <Sidebar collapsible="icon" className="shadow-lg no-print">
           <SidebarHeader>
             <AppLogo />
           </SidebarHeader>
@@ -1492,8 +1498,8 @@ export default function HomeApp() {
             </div>
           </SidebarFooter>
         </Sidebar>
-        <SidebarInset className="flex-1">
-          <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 md:hidden">
+        <SidebarInset className="flex-1 sidebar-inset">
+          <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 md:hidden no-print sidebar-header-mobile">
             <SidebarTrigger className="sm:hidden" />
             <div className="flex items-center gap-2">
                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-6 w-6">

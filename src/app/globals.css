@@ -109,3 +109,30 @@ body {
     @apply font-headline;
   }
 }
+
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print, 
+  [data-sidebar], 
+  [data-sidebar-trigger], 
+  .sidebar-header-mobile, 
+  .sidebar-footer,
+  .page-container-header button,
+  .card-footer {
+    display: none !important;
+  }
+  .page-container-header h1 {
+    margin-left: 0 !important;
+  }
+  .sidebar-inset, .page-container {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
