@@ -38,7 +38,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, Printer, ArrowLeft
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -205,7 +205,7 @@ const frotisCellsData = [
     question: 'Esta célula se distingue por sus grandes gránulos citoplasmáticos que se tiñen de color rojo-anaranjado brillante con la eosina y un núcleo típicamente bilobulado. ¿Cuál es?',
     options: ['Basófilo', 'Neutrófilo en Banda', 'Linfocito Atípico', 'Eosinófilo'],
     correctAnswer: 'Eosinófilo',
-    explanation: 'Es un Eosinófilo. Se caracteriza por sus gránulos grandes y eosinofílicos (rojo-naranja) en el citoplasma y un núcleo usualmente bilobulado. Participan en respuestas alérgicas y defensa contra parásitos.',
+    explanation: 'Es un Eosinófilo. Se caracteriza por sus gránulos grandes y eosinófilos (rojo-naranja) en el citoplasma y un núcleo usualmente bilobulado. Participan en respuestas alérgicas y defensa contra parásitos.',
   },
   {
     id: 'basofilo',
@@ -699,11 +699,6 @@ export default function HomeApp() {
         if (section) {
           return (
             <PageContainer title={section.title} onBack={() => navigateTo("contenido-temas")}>
-              <div className="flex justify-end mb-2 no-print">
-                 <Button variant="outline" size="sm" onClick={() => typeof window !== "undefined" && window.print()}>
-                  <Printer className="mr-2 h-4 w-4" /> Imprimir
-                </Button>
-              </div>
               {section.content()}
             </PageContainer>
           );
@@ -1516,3 +1511,5 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
+
+    
