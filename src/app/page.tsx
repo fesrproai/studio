@@ -31,6 +31,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { SplashScreen } from '@/components/hematogo/splash-screen';
 import { TipOfTheDay } from '@/components/hematogo/tip-of-the-day';
 import { useFontSize } from '@/contexts/font-size-context';
+import { DifferentialCounter } from '@/components/hematogo/differential-counter';
 
 import { useAuth } from '@/contexts/auth-context';
 import { auth } from '@/lib/firebase';
@@ -38,7 +39,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Print, WandSparkles
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -58,6 +59,8 @@ type PageName =
   | "simulador-hemograma"
   | "simulador-frotis"
   | "calculos"
+  | "calculo-diferencial"
+  | "calculo-indices"
   | "recursos"
   | "ajustes";
 
@@ -229,6 +232,115 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return newArray;
 };
 
+// --- New Calculator Component ---
+const ErythrocyteIndicesCalculator = () => {
+  const [rbc, setRbc] = useState('');
+  const [hgb, setHgb] = useState('');
+  const [hct, setHct] = useState('');
+  const [indices, setIndices] = useState<{ vcm: number | null, hcm: number | null, chcm: number | null }>({ vcm: null, hcm: null, chcm: null });
+
+  const calculateIndices = () => {
+    const rbcVal = parseFloat(rbc);
+    const hgbVal = parseFloat(hgb);
+    const hctVal = parseFloat(hct);
+
+    if (rbcVal > 0 && hgbVal > 0 && hctVal > 0) {
+      const vcm = (hctVal / (rbcVal * 1000000)) * 10000000;
+      const hcm = (hgbVal / (rbcVal * 1000000)) * 1000000000000;
+      const chcm = (hgbVal / hctVal) * 100;
+      setIndices({
+        vcm: parseFloat(vcm.toFixed(1)),
+        hcm: parseFloat(hcm.toFixed(1)),
+        chcm: parseFloat(chcm.toFixed(1)),
+      });
+    } else {
+      setIndices({ vcm: null, hcm: null, chcm: null });
+    }
+  };
+  
+  const getInterpretation = (value: number | null, type: 'vcm' | 'hcm' | 'chcm') => {
+    if (value === null) return '';
+    if (type === 'vcm') {
+      if (value < 80) return <span className="text-red-500">Microcítico</span>;
+      if (value > 100) return <span className="text-yellow-600">Macrocítico</span>;
+      return <span className="text-green-600">Normocítico</span>;
+    }
+    if (type === 'hcm') {
+       if (value < 27) return <span className="text-red-500">Hipocrómico</span>;
+       if (value > 33) return <span className="text-yellow-600">Hipercrómico</span>;
+       return <span className="text-green-600">Normocrómico</span>;
+    }
+    if (type === 'chcm') {
+      if (value < 32) return <span className="text-red-500">Hipocrómico</span>;
+      if (value > 36) return <span className="text-yellow-600">Hipercrómico</span>;
+      return <span className="text-green-600">Normocrómico</span>;
+    }
+    return '';
+  };
+
+
+  return (
+    <Card className="shadow-lg">
+      <CardHeader>
+        <div className="flex items-center space-x-3">
+          <Calculator className="h-10 w-10 text-primary" />
+          <CardTitle className="text-3xl font-headline">Calculadora de Índices Eritrocitarios</CardTitle>
+        </div>
+        <CardDescription>Ingresa los valores del hemograma para calcular VCM, HCM y CHCM.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <Label htmlFor="rbc">Glóbulos Rojos (x10¹²/L)</Label>
+            <Input id="rbc" type="number" value={rbc} onChange={(e) => setRbc(e.target.value)} placeholder="Ej: 4.5" />
+          </div>
+          <div>
+            <Label htmlFor="hgb">Hemoglobina (g/dL)</Label>
+            <Input id="hgb" type="number" value={hgb} onChange={(e) => setHgb(e.target.value)} placeholder="Ej: 14" />
+          </div>
+          <div>
+            <Label htmlFor="hct">Hematocrito (%)</Label>
+            <Input id="hct" type="number" value={hct} onChange={(e) => setHct(e.target.value)} placeholder="Ej: 42" />
+          </div>
+        </div>
+         <Button onClick={calculateIndices} className="w-full">
+            <WandSparkles className="mr-2 h-5 w-5"/> Calcular Índices
+        </Button>
+        {indices.vcm !== null && (
+          <div className="space-y-4 pt-4 border-t">
+             <CardTitle className="text-2xl font-headline text-primary">Resultados</CardTitle>
+             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <Card className="p-4 text-center">
+                    <p className="text-sm font-medium text-muted-foreground">VCM (fL)</p>
+                    <p className="text-3xl font-bold">{indices.vcm}</p>
+                    <p className="text-sm font-semibold">{getInterpretation(indices.vcm, 'vcm')}</p>
+                </Card>
+                 <Card className="p-4 text-center">
+                    <p className="text-sm font-medium text-muted-foreground">HCM (pg)</p>
+                    <p className="text-3xl font-bold">{indices.hcm}</p>
+                    <p className="text-sm font-semibold">{getInterpretation(indices.hcm, 'hcm')}</p>
+                </Card>
+                 <Card className="p-4 text-center">
+                    <p className="text-sm font-medium text-muted-foreground">CHCM (g/dL)</p>
+                    <p className="text-3xl font-bold">{indices.chcm}</p>
+                    <p className="text-sm font-semibold">{getInterpretation(indices.chcm, 'chcm')}</p>
+                </Card>
+             </div>
+             <Alert>
+                <Info className="h-4 w-4" />
+                <AlertTitle>Nota</AlertTitle>
+                <AlertDescription>
+                  Las fórmulas utilizadas son: VCM = (Hct / RBC) * 10; HCM = (Hgb / RBC) * 10; CHCM = (Hgb / Hct) * 100. Los valores de referencia para la interpretación son aproximados.
+                </AlertDescription>
+              </Alert>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
+
+
 export default function HomeApp() {
   const [currentPage, setCurrentPage] = useState<PageName>("inicio");
   const [currentPageDetail, setCurrentPageDetail] = useState<CurrentPageDetail | null>(null);
@@ -261,6 +373,7 @@ export default function HomeApp() {
   const [showHemogramAnswer, setShowHemogramAnswer] = useState(false);
 
   // Frotis simulator state
+  const [shuffledFrotisCells, setShuffledFrotisCells] = useState<typeof frotisCellsData>([]);
   const [currentFrotisCellIndex, setCurrentFrotisCellIndex] = useState(0);
   const [selectedFrotisOption, setSelectedFrotisOption] = useState<string | null>(null);
   const [frotisSubmissionFeedback, setFrotisSubmissionFeedback] = useState<string | null>(null);
@@ -280,6 +393,7 @@ export default function HomeApp() {
   useEffect(() => {
     // Initialize and shuffle flashcards on client mount
     setShuffledFlashcards(shuffleArray(glossaryTermsData));
+    setShuffledFrotisCells(shuffleArray(frotisCellsData));
 
     // Load recent visits from localStorage
     try {
@@ -332,6 +446,12 @@ export default function HomeApp() {
     setCurrentFlashcardIndex(0);
     setIsFlashcardFlipped(false);
   }, []);
+  
+  const handleShuffleFrotisCells = useCallback(() => {
+    setShuffledFrotisCells(shuffleArray(frotisCellsData));
+    resetFrotisSimulator(true);
+  }, []);
+
 
   const handleNextFlashcard = () => {
     setCurrentFlashcardIndex((prev) => (prev + 1) % shuffledFlashcards.length);
@@ -372,6 +492,7 @@ export default function HomeApp() {
   const resetPhlebotomySimulator = () => {
     setCurrentPhlebotomyStep(0);
     setPhlebotomyStepsCompleted(Array(phlebotomySteps.length).fill(false));
+    toast({ title: "Simulación Reiniciada", description: "El simulador de toma de muestra está listo para empezar de nuevo." });
   };
 
   const handlePhlebotomyStepComplete = (index: number) => {
@@ -395,6 +516,7 @@ export default function HomeApp() {
     setMicrohematocritReading("");
     setMicrohematocritFeedback(null);
     setShowMicrohematocritAnswer(false);
+    toast({ title: "Simulador Reiniciado", description: "El simulador de microhematocrito está listo." });
   };
 
   const checkMicrohematocritReading = () => {
@@ -417,6 +539,7 @@ export default function HomeApp() {
     setSelectedInterpretation(null);
     setHemogramFeedback(null);
     setShowHemogramAnswer(false);
+    toast({ title: "Simulador Reiniciado", description: "El caso de hemograma ha sido reiniciado." });
   };
 
   const checkHemogramInterpretation = () => {
@@ -432,12 +555,15 @@ export default function HomeApp() {
     }
   };
 
-  const resetFrotisSimulator = () => {
+  const resetFrotisSimulator = (isShuffling = false) => {
     setCurrentFrotisCellIndex(0);
     setSelectedFrotisOption(null);
     setFrotisSubmissionFeedback(null);
     setIsFrotisCorrect(null);
     setShowFrotisCellExplanation(false);
+    if (!isShuffling) {
+      toast({ title: "Simulador Reiniciado", description: "El simulador de frotis está listo de nuevo." });
+    }
   };
 
   const handleFrotisOptionChange = (option: string) => {
@@ -455,7 +581,7 @@ export default function HomeApp() {
       toast({ title: "Error", variant: "destructive", description: "Debes seleccionar una respuesta." });
       return;
     }
-    const currentCell = frotisCellsData[currentFrotisCellIndex];
+    const currentCell = shuffledFrotisCells[currentFrotisCellIndex];
     if (selectedFrotisOption === currentCell.correctAnswer) {
       setFrotisSubmissionFeedback("¡Correcto! " + currentCell.explanation);
       setIsFrotisCorrect(true);
@@ -473,7 +599,7 @@ export default function HomeApp() {
     setFrotisSubmissionFeedback(null);
     setIsFrotisCorrect(null);
     setShowFrotisCellExplanation(false);
-    setCurrentFrotisCellIndex((prevIndex) => (prevIndex + 1) % frotisCellsData.length);
+    setCurrentFrotisCellIndex((prevIndex) => (prevIndex + 1) % shuffledFrotisCells.length);
   };
 
 
@@ -524,6 +650,8 @@ export default function HomeApp() {
     if (page === "simulador-microhematocrito") return "Simulador: Microhematocrito";
     if (page === "simulador-hemograma") return "Simulador: Hemograma";
     if (page === "simulador-frotis") return "Simulador: Frotis Sanguíneo";
+    if (page === "calculo-diferencial") return "Cálculo: Contador Diferencial";
+    if (page === "calculo-indices") return "Cálculo: Índices Eritrocitarios";
     
     return navItem?.label || "Página Desconocida";
   }, []);
@@ -539,7 +667,13 @@ export default function HomeApp() {
     if (page === "flashcards") {
        handleShuffleFlashcards(); 
     }
+    if (page === 'simulador-frotis') {
+      handleShuffleFrotisCells();
+    }
+    
     setGlossarySearchTerm(""); 
+
+    // Auto-close mobile sidebar on navigation
     const mobileSidebarTrigger = document.querySelector('[data-sidebar="trigger"]') as HTMLElement;
     if (mobileSidebarTrigger && window.innerWidth < 768) {
       const sheet = document.querySelector('[data-sidebar="sidebar"][data-mobile="true"]');
@@ -547,7 +681,7 @@ export default function HomeApp() {
         mobileSidebarTrigger.click();
       }
     }
-  }, [getPageTitle, addRecentVisit, handleShuffleFlashcards]);
+  }, [getPageTitle, addRecentVisit, handleShuffleFlashcards, handleShuffleFrotisCells]);
 
   const filteredGlossaryTerms = useMemo(() => {
     if (!glossarySearchTerm.trim()) {
@@ -698,7 +832,7 @@ export default function HomeApp() {
         const section = thematicSectionsData.find(s => s.id === currentPageDetail?.id);
         if (section) {
           return (
-            <PageContainer title={section.title} onBack={() => navigateTo("contenido-temas")}>
+            <PageContainer title={section.title} onBack={() => navigateTo("contenido-temas")} onPrint={() => window.print()}>
               {section.content()}
             </PageContainer>
           );
@@ -1153,7 +1287,10 @@ export default function HomeApp() {
         );
       
       case "simulador-frotis":
-        const currentCell = frotisCellsData[currentFrotisCellIndex];
+        const currentCell = shuffledFrotisCells[currentFrotisCellIndex];
+        if (!currentCell) {
+          return <PageContainer title="Cargando Simulador..."><p>Preparando las células...</p></PageContainer>
+        }
         return (
           <PageContainer title="Simulador: Identificación de Células en Frotis Sanguíneo" onBack={() => navigateTo("simuladores")}>
             <Card className="shadow-lg">
@@ -1178,7 +1315,7 @@ export default function HomeApp() {
               </CardHeader>
               <CardContent className="space-y-6">
                  <Card className="bg-card p-4 shadow-inner">
-                    <CardTitle className="text-xl mb-3 font-headline text-center">Célula {currentFrotisCellIndex + 1} de {frotisCellsData.length}: {currentCell.name}</CardTitle>
+                    <CardTitle className="text-xl mb-3 font-headline text-center">Célula {currentFrotisCellIndex + 1} de {shuffledFrotisCells.length}</CardTitle>
                     <div className="flex flex-col items-center">
                         <Image 
                             src={currentCell.imageSrc} 
@@ -1224,15 +1361,17 @@ export default function HomeApp() {
                 )}
               </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
-                <Button onClick={resetFrotisSimulator} variant="secondary">
-                  <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
-                </Button>
+                 <div>
+                    <Button onClick={() => handleShuffleFrotisCells()} variant="secondary">
+                      <Shuffle className="mr-2 h-4 w-4" /> Barajar y Reiniciar
+                    </Button>
+                 </div>
                  <Button 
                     onClick={handleNextFrotisCell} 
                     variant="default"
-                    disabled={currentFrotisCellIndex === frotisCellsData.length -1 && !showFrotisCellExplanation}
+                    disabled={!showFrotisCellExplanation && currentFrotisCellIndex < shuffledFrotisCells.length}
                   >
-                    {currentFrotisCellIndex === frotisCellsData.length - 1 ? "Ver Resultados (Finalizar)" : "Siguiente Célula"} <ChevronRight className="ml-2 h-4 w-4"/>
+                    {currentFrotisCellIndex === shuffledFrotisCells.length - 1 ? "Finalizar" : "Siguiente Célula"} <ChevronRight className="ml-2 h-4 w-4"/>
                 </Button>
               </CardFooter>
             </Card>
@@ -1240,50 +1379,68 @@ export default function HomeApp() {
         );
       
       case "calculos":
+        const calculationTools = [
+          { id: "diferencial", title: "Contador Diferencial", description: "Piano de conteo para fórmula leucocitaria.", page: "calculo-diferencial" as PageName, icon: Users },
+          { id: "indices", title: "Índices Eritrocitarios", description: "Calcula VCM, HCM y CHCM.", page: "calculo-indices" as PageName, icon: Calculator },
+        ];
         return (
           <PageContainer title="Herramientas de Cálculo Hematológico">
-            <Card className="shadow-lg">
-              <CardHeader>
-                 <CardTitle className="text-3xl font-bold text-primary flex items-center">
-                   <Calculator className="text-4xl mr-3" /> Cálculos en Hematología
-                </CardTitle>
-                <CardDescription>
-                  Esta sección centraliza herramientas y guías para realizar cálculos hematológicos comunes.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <p className="text-base leading-relaxed">
-                  Aquí encontrarás enlaces a explicaciones detalladas de fórmulas y, próximamente, calculadoras interactivas para facilitar tu trabajo y estudio.
-                </p>
-                <Card 
-                  className="cursor-pointer transition-all duration-200 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:border-primary/30"
-                  onClick={() => navigateTo("detalle-tema", { id: "indices-eritrocitarios" })}
-                >
-                  <CardHeader>
-                    <CardTitle className="text-xl font-headline text-primary flex items-center">
-                      <Calculator className="mr-2 h-6 w-6" /> Cálculo de Índices Eritrocitarios
-                    </CardTitle>
+             <p className="mb-6 text-muted-foreground">
+              Selecciona una herramienta para realizar cálculos hematológicos comunes de forma interactiva.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {calculationTools.map(tool => {
+                const ToolIcon = tool.icon;
+                return (
+                 <Card 
+                    key={tool.id} 
+                    className="cursor-pointer transition-all duration-200 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:border-primary/30 flex flex-col"
+                    onClick={() => navigateTo(tool.page)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => e.key === 'Enter' && navigateTo(tool.page)}
+                  >
+                  <CardHeader className="flex flex-row items-center space-x-4 pb-2">
+                    <div className="p-3 rounded-full bg-accent/10 text-accent">
+                      <ToolIcon className="h-8 w-8" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-xl font-headline">{tool.title}</CardTitle>
+                    </div>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      Aprende a calcular e interpretar el VCM, HCM, y CHCM. Accede a las fórmulas y su significado clínico.
-                    </p>
+                  <CardContent className="flex-grow">
+                    <p className="text-sm text-muted-foreground">{tool.description}</p>
                   </CardContent>
-                  <CardFooter>
-                    <Button variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
-                      Ir a Índices Eritrocitarios <MoveRight className="ml-2 h-4 w-4" />
-                    </Button>
+                   <CardFooter>
+                     <Button variant="default" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground transition-transform hover:scale-105" tabIndex={-1}>
+                        <PlaySquare className="mr-2 h-5 w-5" /> Abrir Herramienta
+                      </Button>
                   </CardFooter>
                 </Card>
-                <Alert>
-                   <Info className="h-4 w-4" />
-                   <AlertTitle className="font-headline">Más Calculadoras Próximamente</AlertTitle>
-                   <AlertDescription>
-                     Estamos trabajando para añadir más herramientas interactivas, como la calculadora del Índice de Producción Reticulocitaria (IPR) y otras relevantes.
-                   </AlertDescription>
-                 </Alert>
-              </CardContent>
-            </Card>
+                );
+              })}
+            </div>
+             <Alert className="mt-8">
+               <Info className="h-4 w-4" />
+               <AlertTitle className="font-headline">Más Calculadoras Próximamente</AlertTitle>
+               <AlertDescription>
+                 Estamos trabajando para añadir más herramientas interactivas, como la calculadora del Índice de Producción Reticulocitaria (IPR) y otras relevantes.
+               </AlertDescription>
+             </Alert>
+          </PageContainer>
+        );
+        
+      case "calculo-diferencial":
+        return (
+          <PageContainer title="Contador Diferencial" onBack={() => navigateTo("calculos")}>
+            <DifferentialCounter />
+          </PageContainer>
+        );
+
+      case "calculo-indices":
+        return (
+          <PageContainer title="Calculadora de Índices Eritrocitarios" onBack={() => navigateTo("calculos")}>
+            <ErythrocyteIndicesCalculator />
           </PageContainer>
         );
         
@@ -1300,7 +1457,7 @@ export default function HomeApp() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="p-4 border rounded-lg hover:shadow-md transition-shadow">
+                <div className="p-4 border rounded-lg hover:shadow-md transition-shadow hover:border-accent/50">
                   <h4 className="font-semibold text-lg text-primary mb-1">Atlas de Histología (University of Michigan)</h4>
                   <p className="text-sm text-muted-foreground mb-2">Excelente recurso visual para morfología celular, incluyendo frotis sanguíneos.</p>
                   <Button asChild variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
@@ -1309,7 +1466,7 @@ export default function HomeApp() {
                     </a>
                   </Button>
                 </div>
-                <div className="p-4 border rounded-lg hover:shadow-md transition-shadow">
+                <div className="p-4 border rounded-lg hover:shadow-md transition-shadow hover:border-accent/50">
                   <h4 className="font-semibold text-lg text-primary mb-1">BloodLine Image Atlas (ASH)</h4>
                   <p className="text-sm text-muted-foreground mb-2">Completo atlas de imágenes de la Sociedad Americana de Hematología (ASH).</p>
                    <Button asChild variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
@@ -1318,7 +1475,7 @@ export default function HomeApp() {
                     </a>
                   </Button>
                 </div>
-                 <div className="p-4 border rounded-lg hover:shadow-md transition-shadow">
+                 <div className="p-4 border rounded-lg hover:shadow-md transition-shadow hover:border-accent/50">
                   <h4 className="font-semibold text-lg text-primary mb-1">Hematology.org (ASH)</h4>
                   <p className="text-sm text-muted-foreground mb-2">Sitio principal de la Sociedad Americana de Hematología, con guías, noticias y recursos educativos.</p>
                    <Button asChild variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
@@ -1418,7 +1575,23 @@ export default function HomeApp() {
 
 
       default:
-        return <PageContainer title="Página no encontrada" />;
+        return (
+          <PageContainer title="Página no encontrada">
+             <Card className="text-center p-8">
+                <CardHeader>
+                    <CardTitle className="text-4xl font-bold text-destructive">Error 404</CardTitle>
+                    <CardDescription className="text-lg">La página que buscas no existe o ha sido movida.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <HelpCircle className="mx-auto h-24 w-24 text-muted-foreground/50 mb-4" />
+                    <p className="mb-6">Te sugerimos volver al inicio para encontrar lo que necesitas.</p>
+                    <Button onClick={() => navigateTo('inicio')}>
+                        <Home className="mr-2 h-5 w-5" /> Volver a Inicio
+                    </Button>
+                </CardContent>
+             </Card>
+          </PageContainer>
+        );
     }
   };
 
@@ -1433,10 +1606,12 @@ export default function HomeApp() {
 
 
   useEffect(() => {
-    if (currentPage === "simulador-toma-muestra") resetPhlebotomySimulator();
-    if (currentPage === "simulador-microhematocrito") resetMicrohematocritSimulator();
-    if (currentPage === "simulador-hemograma") resetHemogramSimulator();
-    if (currentPage === "simulador-frotis") resetFrotisSimulator();
+    if (currentPage.startsWith("simulador") || currentPage.startsWith("calculo")) {
+        if(currentPage === 'simulador-toma-muestra') resetPhlebotomySimulator();
+        if(currentPage === 'simulador-microhematocrito') resetMicrohematocritSimulator();
+        if(currentPage === 'simulador-hemograma') resetHemogramSimulator();
+        if(currentPage === 'simulador-frotis') resetFrotisSimulator(true); // Don't show toast on initial load
+    }
     if (currentPage === "flashcards") handleShuffleFlashcards();
   }, [currentPage, handleShuffleFlashcards]); 
 
@@ -1457,7 +1632,7 @@ export default function HomeApp() {
                 <SidebarMenuItem key={item.id}>
                   <SidebarMenuButton
                     onClick={() => navigateTo(item.id as PageName)}
-                    isActive={currentPage === item.id || (currentPage === "detalle-tema" && item.id === "contenido-temas") || (currentPage.startsWith("simulador") && item.id === "simuladores")}
+                    isActive={currentPage === item.id || (currentPage === "detalle-tema" && item.id === "contenido-temas") || (currentPage.startsWith("simulador") && item.id === "simuladores") || (currentPage.startsWith("calculo") && item.id === "calculos")}
                     tooltip={item.label}
                     aria-label={item.label}
                   >
@@ -1511,5 +1686,3 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
-
-    

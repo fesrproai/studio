@@ -508,13 +508,6 @@ export const thematicSectionsData: ThematicSection[] = [
               </TableBody>
             </Table>
           </div>
-          
-          <h3 className={subHeadingStyle}>Piano de Conteo Diferencial Interactivo</h3>
-          <p className={commonTextStyle}>
-            Utiliza el siguiente simulador para practicar el conteo diferencial de leucocitos. Intenta contar hasta 100 células y observa los porcentajes.
-          </p>
-          <DifferentialCounter />
-
 
           <Alert variant="default" className="bg-secondary border-secondary-foreground/30 mt-8">
             <Info className="h-5 w-5 text-secondary-foreground" />
