@@ -26,6 +26,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { SplashScreen } from '@/components/hematogo/splash-screen';
@@ -44,6 +45,7 @@ import {
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
 import { glossaryTermsData, type GlossaryTerm } from '@/content/glossary-terms';
+import { quizQuestionsData, type QuizQuestion } from '@/content/quiz-questions';
 import { hematologySearch } from '@/ai/flows/hematology-search-flow';
 
 type PageName = 
@@ -84,7 +86,7 @@ const navItems = [
   { id: "inicio", label: "Inicio", icon: Home },
   { id: "contenido-temas", label: "Contenido por Temas", icon: BookOpenText },
   { id: "glosario", label: "Glosario", icon: BookMarked },
-  { id: "flashcards", label: "Flashcards", icon: BookCopy },
+  { id: "flashcards", label: "Flashcards & Quiz", icon: FileQuestion },
   { id: "buscador", label: "Buscador IA", icon: Search },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
   { id: "calculos", label: "Cálculos", icon: Calculator },
@@ -240,7 +242,7 @@ const ErythrocyteIndicesCalculator = () => {
   const [indices, setIndices] = useState<{ vcm: number | null, hcm: number | null, chcm: number | null }>({ vcm: null, hcm: null, chcm: null });
   const [anemiaDiagnosis, setAnemiaDiagnosis] = useState<string | null>(null);
 
-  const calculateIndices = () => {
+  const calculateIndices = useCallback(() => {
     setAnemiaDiagnosis(null);
     const rbcVal = parseFloat(rbc);
     const hgbVal = parseFloat(hgb);
@@ -260,18 +262,18 @@ const ErythrocyteIndicesCalculator = () => {
       
       let diagnosis = '';
       if (calculatedIndices.vcm < 80) {
-        diagnosis = 'Los índices sugieren una morfología microcítica. Si la CHCM también es baja, sería hipocrómica. Este patrón es clásico de la anemia ferropénica o talasemias.';
+        diagnosis = `Los índices sugieren una morfología microcítica. Si la CHCM también es baja (hipocrómica), este patrón es clásico de la anemia ferropénica o talasemias.`;
       } else if (calculatedIndices.vcm > 100) {
-        diagnosis = 'Los índices sugieren una morfología macrocítica. Este hallazgo es común en anemias megaloblásticas (déficit de Vitamina B12 o folato) o en hepatopatías.';
+        diagnosis = `Los índices sugieren una morfología macrocítica. Este hallazgo es común en anemias megaloblásticas (déficit de Vitamina B12 o folato) o en hepatopatías.`;
       } else {
-        diagnosis = 'Los índices sugieren una morfología normocítica. Si se confirma la anemia, las causas pueden ser variadas, como enfermedad crónica, pérdida aguda de sangre o anemia aplásica.';
+        diagnosis = `Los índices sugieren una morfología normocítica. Si se confirma la anemia, las causas pueden ser variadas, como enfermedad crónica, pérdida aguda de sangre o anemia aplásica.`;
       }
       setAnemiaDiagnosis(diagnosis);
 
     } else {
       setIndices({ vcm: null, hcm: null, chcm: null });
     }
-  };
+  }, [rbc, hgb, hct]);
   
   const getInterpretation = (value: number | null, type: 'vcm' | 'hcm' | 'chcm') => {
     if (value === null) return '';
@@ -409,15 +411,27 @@ export default function HomeApp() {
   const [currentFlashcardIndex, setCurrentFlashcardIndex] = useState(0);
   const [isFlashcardFlipped, setIsFlashcardFlipped] = useState(false);
 
+  // --- Quiz State ---
+  const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([]);
+  const [currentQuizQuestionIndex, setCurrentQuizQuestionIndex] = useState(0);
+  const [selectedQuizOption, setSelectedQuizOption] = useState<string | null>(null);
+  const [isQuizAnswerChecked, setIsQuizAnswerChecked] = useState(false);
+  const [isQuizCorrect, setIsQuizCorrect] = useState(false);
+  const [quizScore, setQuizScore] = useState(0);
+  const [isQuizFinished, setIsQuizFinished] = useState(false);
+
+
   // Recent Visits State
   const [recentVisits, setRecentVisits] = useState<RecentVisit[]>([]);
   // Search History State
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
 
   useEffect(() => {
-    // Initialize and shuffle flashcards on client mount
+    // Initialize and shuffle data on client mount
     setShuffledFlashcards(shuffleArray(glossaryTermsData));
     setShuffledFrotisCells(shuffleArray(frotisCellsData));
+    setQuizQuestions(shuffleArray(quizQuestionsData));
+
 
     // Load recent visits from localStorage
     try {
@@ -513,11 +527,11 @@ export default function HomeApp() {
     }
   };
   
-  const resetPhlebotomySimulator = () => {
+  const resetPhlebotomySimulator = useCallback(() => {
     setCurrentPhlebotomyStep(0);
     setPhlebotomyStepsCompleted(Array(phlebotomySteps.length).fill(false));
     toast({ title: "Simulación Reiniciada", description: "El simulador de toma de muestra está listo para empezar de nuevo." });
-  };
+  }, [toast]);
 
   const handlePhlebotomyStepComplete = (index: number) => {
     const newCompleted = [...phlebotomyStepsCompleted];
@@ -536,12 +550,12 @@ export default function HomeApp() {
     }
   };
 
-  const resetMicrohematocritSimulator = () => {
+  const resetMicrohematocritSimulator = useCallback(() => {
     setMicrohematocritReading("");
     setMicrohematocritFeedback(null);
     setShowMicrohematocritAnswer(false);
     toast({ title: "Simulador Reiniciado", description: "El simulador de microhematocrito está listo." });
-  };
+  }, [toast]);
 
   const checkMicrohematocritReading = () => {
     const userValue = parseFloat(microhematocritReading);
@@ -559,12 +573,12 @@ export default function HomeApp() {
     }
   };
 
-  const resetHemogramSimulator = () => {
+  const resetHemogramSimulator = useCallback(() => {
     setSelectedInterpretation(null);
     setHemogramFeedback(null);
     setShowHemogramAnswer(false);
     toast({ title: "Simulador Reiniciado", description: "El caso de hemograma ha sido reiniciado." });
-  };
+  }, [toast]);
 
   const checkHemogramInterpretation = () => {
     if (!selectedInterpretation) {
@@ -579,7 +593,7 @@ export default function HomeApp() {
     }
   };
 
-  const resetFrotisSimulator = (isShuffling = false) => {
+  const resetFrotisSimulator = useCallback((isShuffling = false) => {
     setCurrentFrotisCellIndex(0);
     setSelectedFrotisOption(null);
     setFrotisSubmissionFeedback(null);
@@ -588,7 +602,7 @@ export default function HomeApp() {
     if (!isShuffling) {
       toast({ title: "Simulador Reiniciado", description: "El simulador de frotis está listo de nuevo." });
     }
-  };
+  }, [toast]);
 
   const handleFrotisOptionChange = (option: string) => {
     setSelectedFrotisOption(option);
@@ -625,6 +639,49 @@ export default function HomeApp() {
     setShowFrotisCellExplanation(false);
     setCurrentFrotisCellIndex((prevIndex) => (prevIndex + 1) % shuffledFrotisCells.length);
   };
+
+  // --- Quiz Handlers ---
+  const handleRestartQuiz = useCallback(() => {
+    setQuizQuestions(shuffleArray(quizQuestionsData));
+    setCurrentQuizQuestionIndex(0);
+    setSelectedQuizOption(null);
+    setIsQuizAnswerChecked(false);
+    setIsQuizCorrect(false);
+    setQuizScore(0);
+    setIsQuizFinished(false);
+    toast({ title: "Quiz Reiniciado", description: "¡Buena suerte en tu nuevo intento!" });
+  }, [toast]);
+
+  const handleCheckQuizAnswer = useCallback(() => {
+    if (!selectedQuizOption) {
+      toast({
+        variant: "destructive",
+        title: "Sin respuesta",
+        description: "Por favor, selecciona una opción antes de verificar.",
+      });
+      return;
+    }
+
+    const currentQuestion = quizQuestions[currentQuizQuestionIndex];
+    const isCorrect = selectedQuizOption === currentQuestion.correctAnswer;
+
+    setIsQuizCorrect(isCorrect);
+    if (isCorrect) {
+      setQuizScore(prev => prev + 1);
+    }
+    setIsQuizAnswerChecked(true);
+  }, [selectedQuizOption, quizQuestions, currentQuizQuestionIndex, toast]);
+
+  const handleNextQuizQuestion = useCallback(() => {
+    if (currentQuizQuestionIndex < quizQuestions.length - 1) {
+      setCurrentQuizQuestionIndex(prev => prev + 1);
+      setSelectedQuizOption(null);
+      setIsQuizAnswerChecked(false);
+      setIsQuizCorrect(false);
+    } else {
+      setIsQuizFinished(true);
+    }
+  }, [currentQuizQuestionIndex, quizQuestions.length]);
 
 
   const handleSignInWithGoogle = async () => {
@@ -665,7 +722,6 @@ export default function HomeApp() {
   };
 
   const getPageTitle = useCallback((page: PageName, detail?: CurrentPageDetail | null): string => {
-    const navItem = navItems.find(item => item.id === page);
     if (page === "detalle-tema" && detail?.id) {
       const section = thematicSectionsData.find(s => s.id === detail.id);
       return section ? `${section.title}` : "Detalle de Tema";
@@ -677,6 +733,7 @@ export default function HomeApp() {
     if (page === "calculo-diferencial") return "Cálculo: Contador Diferencial";
     if (page === "calculo-indices") return "Cálculo: Índices Eritrocitarios";
     
+    const navItem = navItems.find(item => item.id === page);
     return navItem?.label || "Página Desconocida";
   }, []);
 
@@ -690,6 +747,7 @@ export default function HomeApp() {
 
     if (page === "flashcards") {
        handleShuffleFlashcards(); 
+       handleRestartQuiz();
     }
     if (page === 'simulador-frotis') {
       handleShuffleFrotisCells();
@@ -705,7 +763,7 @@ export default function HomeApp() {
         mobileSidebarTrigger.click();
       }
     }
-  }, [getPageTitle, addRecentVisit, handleShuffleFlashcards, handleShuffleFrotisCells]);
+  }, [getPageTitle, addRecentVisit, handleShuffleFlashcards, handleShuffleFrotisCells, handleRestartQuiz]);
 
   const filteredGlossaryTerms = useMemo(() => {
     if (!glossarySearchTerm.trim()) {
@@ -751,10 +809,10 @@ export default function HomeApp() {
                     </div>
                   </Button>
                    <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("flashcards")}>
-                    <BookCopy className="mr-3 h-6 w-6" />
+                    <FileQuestion className="mr-3 h-6 w-6" />
                      <div>
-                      <p className="font-semibold">Flashcards</p>
-                      <p className="text-sm font-normal text-primary-foreground/80">Estudia términos con tarjetas.</p>
+                      <p className="font-semibold">Flashcards & Quiz</p>
+                      <p className="text-sm font-normal text-primary-foreground/80">Pon a prueba tu conocimiento.</p>
                     </div>
                   </Button>
                   <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("buscador")}>
@@ -905,49 +963,125 @@ export default function HomeApp() {
       
       case "flashcards":
         const currentFlashcard = shuffledFlashcards[currentFlashcardIndex];
+        const currentQuizQuestion = quizQuestions[currentQuizQuestionIndex];
+        const quizProgress = isQuizFinished ? 100 : (currentQuizQuestionIndex / quizQuestions.length) * 100;
         return (
-          <PageContainer title="Flashcards del Glosario">
-            {shuffledFlashcards.length > 0 && currentFlashcard ? (
-              <Card className="max-w-xl mx-auto shadow-xl">
-                <CardHeader>
-                  <CardTitle className="text-center text-2xl font-headline text-primary">
-                    Flashcard ({currentFlashcardIndex + 1} / {shuffledFlashcards.length})
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div 
-                    className="min-h-[200px] flex items-center justify-center p-6 border rounded-md cursor-pointer bg-card hover:bg-muted/50 transition-colors"
-                    onClick={() => setIsFlashcardFlipped(!isFlashcardFlipped)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && setIsFlashcardFlipped(!isFlashcardFlipped)}
-                    aria-live="polite"
-                  >
-                    {isFlashcardFlipped ? (
-                      <p className="text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: currentFlashcard.definition }} />
-                    ) : (
-                      <h2 className="text-3xl font-bold text-center">{currentFlashcard.term}</h2>
-                    )}
-                  </div>
-                  <p className="text-center text-sm text-muted-foreground mt-2">
-                    {isFlashcardFlipped ? "Mostrando Definición" : "Mostrando Término"} (Haz clic para voltear)
-                  </p>
-                </CardContent>
-                <CardFooter className="flex flex-col sm:flex-row justify-between gap-2">
-                  <Button onClick={handlePreviousFlashcard} variant="outline">
-                    <Undo2 className="mr-2 h-4 w-4 transform rotate-180 scale-x-[-1]" /> Anterior
-                  </Button>
-                  <Button onClick={handleShuffleFlashcards} variant="secondary">
-                    <Shuffle className="mr-2 h-4 w-4" /> Barajar
-                  </Button>
-                  <Button onClick={handleNextFlashcard} variant="outline">
-                    Siguiente <MoveRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </CardFooter>
-              </Card>
-            ) : (
-              <p>Cargando flashcards...</p>
-            )}
+          <PageContainer title="Flashcards & Quiz">
+            <Tabs defaultValue="flashcards" className="w-full">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="flashcards"><BookCopy className="mr-2 h-4 w-4"/>Flashcards</TabsTrigger>
+                <TabsTrigger value="quiz"><BrainCircuit className="mr-2 h-4 w-4"/>Quiz de Práctica</TabsTrigger>
+              </TabsList>
+              <TabsContent value="flashcards" className="pt-6">
+                {shuffledFlashcards.length > 0 && currentFlashcard ? (
+                  <Card className="max-w-xl mx-auto shadow-xl">
+                    <CardHeader>
+                      <CardTitle className="text-center text-2xl font-headline text-primary">
+                        Flashcard ({currentFlashcardIndex + 1} / {shuffledFlashcards.length})
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div 
+                        className="min-h-[200px] flex items-center justify-center p-6 border rounded-md cursor-pointer bg-card hover:bg-muted/50 transition-colors"
+                        onClick={() => setIsFlashcardFlipped(!isFlashcardFlipped)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => e.key === 'Enter' && setIsFlashcardFlipped(!isFlashcardFlipped)}
+                        aria-live="polite"
+                      >
+                        {isFlashcardFlipped ? (
+                          <p className="text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: currentFlashcard.definition }} />
+                        ) : (
+                          <h2 className="text-3xl font-bold text-center">{currentFlashcard.term}</h2>
+                        )}
+                      </div>
+                      <p className="text-center text-sm text-muted-foreground mt-2">
+                        {isFlashcardFlipped ? "Mostrando Definición" : "Mostrando Término"} (Haz clic para voltear)
+                      </p>
+                    </CardContent>
+                    <CardFooter className="flex flex-col sm:flex-row justify-between gap-2">
+                      <Button onClick={handlePreviousFlashcard} variant="outline">
+                        <Undo2 className="mr-2 h-4 w-4 transform rotate-180 scale-x-[-1]" /> Anterior
+                      </Button>
+                      <Button onClick={handleShuffleFlashcards} variant="secondary">
+                        <Shuffle className="mr-2 h-4 w-4" /> Barajar
+                      </Button>
+                      <Button onClick={handleNextFlashcard} variant="outline">
+                        Siguiente <MoveRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                ) : (
+                  <p>Cargando flashcards...</p>
+                )}
+              </TabsContent>
+              <TabsContent value="quiz" className="pt-6">
+                 <Card className="max-w-3xl mx-auto shadow-xl">
+                  {isQuizFinished ? (
+                     <CardContent className="pt-6 text-center">
+                        <CardTitle className="text-3xl font-headline text-primary mb-4">¡Quiz Completado!</CardTitle>
+                        <CheckCircle className="h-16 w-16 text-green-500 mx-auto my-4"/>
+                        <p className="text-2xl mb-2">Tu puntuación final es:</p>
+                        <p className="text-4xl font-bold mb-6">{quizScore} / {quizQuestions.length}</p>
+                        <Button onClick={handleRestartQuiz} size="lg">
+                          <RotateCcw className="mr-2 h-5 w-5"/> Volver a Intentar
+                        </Button>
+                     </CardContent>
+                  ) : (
+                    <>
+                      <CardHeader>
+                        <CardTitle className="text-center text-2xl font-headline text-primary">
+                          Pregunta {currentQuizQuestionIndex + 1} de {quizQuestions.length}
+                        </CardTitle>
+                        <Progress value={quizProgress} className="w-full mt-2" />
+                      </CardHeader>
+                      <CardContent className="space-y-6">
+                        <p className="text-lg font-semibold text-center min-h-[5em] flex items-center justify-center">{currentQuizQuestion.question}</p>
+                        <RadioGroup 
+                          value={selectedQuizOption || ""} 
+                          onValueChange={setSelectedQuizOption}
+                          disabled={isQuizAnswerChecked}
+                          className="space-y-3"
+                        >
+                          {currentQuizQuestion.options.map((option, index) => (
+                            <Label 
+                              key={index} 
+                              htmlFor={`quiz-opt-${index}`} 
+                              className={`flex items-center space-x-3 p-3 border rounded-md cursor-pointer transition-colors ${
+                                isQuizAnswerChecked && option === currentQuizQuestion.correctAnswer ? 'border-green-500 bg-green-500/10' :
+                                isQuizAnswerChecked && option === selectedQuizOption && !isQuizCorrect ? 'border-red-500 bg-red-500/10' :
+                                'hover:bg-muted/50'
+                              }`}
+                            >
+                              <RadioGroupItem value={option} id={`quiz-opt-${index}`} />
+                              <span className="text-base">{option}</span>
+                            </Label>
+                          ))}
+                        </RadioGroup>
+                        {isQuizAnswerChecked && (
+                           <Alert variant={isQuizCorrect ? 'default' : 'destructive'} className={isQuizCorrect ? 'bg-green-500/10 border-green-500/30' : 'bg-red-500/10 border-red-500/30'}>
+                             {isQuizCorrect ? <CheckCircle className="h-5 w-5 text-green-600"/> : <AlertTriangle className="h-5 w-5 text-red-600"/>}
+                            <AlertTitle className="font-bold">{isQuizCorrect ? "¡Correcto!" : "Incorrecto"}</AlertTitle>
+                            <AlertDescription>{currentQuizQuestion.explanation}</AlertDescription>
+                          </Alert>
+                        )}
+                      </CardContent>
+                      <CardFooter className="flex justify-end">
+                        {!isQuizAnswerChecked ? (
+                           <Button onClick={handleCheckQuizAnswer}>
+                             <CheckCircle className="mr-2 h-4 w-4" /> Verificar
+                           </Button>
+                        ) : (
+                           <Button onClick={handleNextQuizQuestion}>
+                            {currentQuizQuestionIndex === quizQuestions.length - 1 ? "Finalizar Quiz" : "Siguiente"} <MoveRight className="ml-2 h-4 w-4" />
+                           </Button>
+                        )}
+                      </CardFooter>
+                    </>
+                  )}
+                 </Card>
+              </TabsContent>
+            </Tabs>
           </PageContainer>
         );
 
@@ -1630,14 +1764,26 @@ export default function HomeApp() {
 
 
   useEffect(() => {
-    if (currentPage.startsWith("simulador") || currentPage.startsWith("calculo")) {
-        if(currentPage === 'simulador-toma-muestra') resetPhlebotomySimulator();
-        if(currentPage === 'simulador-microhematocrito') resetMicrohematocritSimulator();
-        if(currentPage === 'simulador-hemograma') resetHemogramSimulator();
-        if(currentPage === 'simulador-frotis') resetFrotisSimulator(true); // Don't show toast on initial load
+    // Reset simulators on page navigation
+    const pageId = currentPage;
+    const simulatorsToReset: PageName[] = [
+      'simulador-toma-muestra', 
+      'simulador-microhematocrito',
+      'simulador-hemograma', 
+      'simulador-frotis'
+    ];
+    if (simulatorsToReset.includes(pageId)) {
+        if(pageId === 'simulador-toma-muestra') resetPhlebotomySimulator();
+        if(pageId === 'simulador-microhematocrito') resetMicrohematocritSimulator();
+        if(pageId === 'simulador-hemograma') resetHemogramSimulator();
+        if(pageId === 'simulador-frotis') resetFrotisSimulator(true); // Don't show toast on initial load
     }
-    if (currentPage === "flashcards") handleShuffleFlashcards();
-  }, [currentPage, handleShuffleFlashcards]); 
+    // Reset flashcards and quiz
+    if (pageId === "flashcards") {
+      handleShuffleFlashcards();
+      handleRestartQuiz();
+    }
+  }, [currentPage, handleShuffleFlashcards, resetPhlebotomySimulator, resetMicrohematocritSimulator, resetHemogramSimulator, resetFrotisSimulator, handleRestartQuiz]); 
 
   if (!showAppContent) {
     return <SplashScreen />;
