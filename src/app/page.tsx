@@ -1604,7 +1604,7 @@ export default function HomeApp() {
         
       case "recursos":
         return (
-          <PageContainer title="Recursos Externos Curados">
+          <PageContainer title="Recursos Externos">
             <Card className="shadow-lg">
               <CardHeader>
                 <CardTitle className="text-3xl font-bold text-primary flex items-center">
