@@ -39,7 +39,7 @@ import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Print, WandSparkles
+  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -238,21 +238,36 @@ const ErythrocyteIndicesCalculator = () => {
   const [hgb, setHgb] = useState('');
   const [hct, setHct] = useState('');
   const [indices, setIndices] = useState<{ vcm: number | null, hcm: number | null, chcm: number | null }>({ vcm: null, hcm: null, chcm: null });
+  const [anemiaDiagnosis, setAnemiaDiagnosis] = useState<string | null>(null);
 
   const calculateIndices = () => {
+    setAnemiaDiagnosis(null);
     const rbcVal = parseFloat(rbc);
     const hgbVal = parseFloat(hgb);
     const hctVal = parseFloat(hct);
 
     if (rbcVal > 0 && hgbVal > 0 && hctVal > 0) {
-      const vcm = (hctVal / (rbcVal * 1000000)) * 10000000;
-      const hcm = (hgbVal / (rbcVal * 1000000)) * 1000000000000;
+      const vcm = (hctVal / rbcVal) * 10;
+      const hcm = (hgbVal / rbcVal) * 10;
       const chcm = (hgbVal / hctVal) * 100;
-      setIndices({
+      
+      const calculatedIndices = {
         vcm: parseFloat(vcm.toFixed(1)),
         hcm: parseFloat(hcm.toFixed(1)),
         chcm: parseFloat(chcm.toFixed(1)),
-      });
+      };
+      setIndices(calculatedIndices);
+      
+      let diagnosis = '';
+      if (calculatedIndices.vcm < 80) {
+        diagnosis = 'Los índices sugieren una morfología microcítica. Si la CHCM también es baja, sería hipocrómica. Este patrón es clásico de la anemia ferropénica o talasemias.';
+      } else if (calculatedIndices.vcm > 100) {
+        diagnosis = 'Los índices sugieren una morfología macrocítica. Este hallazgo es común en anemias megaloblásticas (déficit de Vitamina B12 o folato) o en hepatopatías.';
+      } else {
+        diagnosis = 'Los índices sugieren una morfología normocítica. Si se confirma la anemia, las causas pueden ser variadas, como enfermedad crónica, pérdida aguda de sangre o anemia aplásica.';
+      }
+      setAnemiaDiagnosis(diagnosis);
+
     } else {
       setIndices({ vcm: null, hcm: null, chcm: null });
     }
@@ -326,6 +341,15 @@ const ErythrocyteIndicesCalculator = () => {
                     <p className="text-sm font-semibold">{getInterpretation(indices.chcm, 'chcm')}</p>
                 </Card>
              </div>
+             {anemiaDiagnosis && (
+                <Alert variant="default" className="mt-4 bg-primary/10 border-primary/30">
+                    <Target className="h-4 w-4 text-primary" />
+                    <AlertTitle className="font-headline text-primary">Orientación Diagnóstica</AlertTitle>
+                    <AlertDescription className="text-primary/90">
+                        {anemiaDiagnosis}
+                    </AlertDescription>
+                </Alert>
+             )}
              <Alert>
                 <Info className="h-4 w-4" />
                 <AlertTitle>Nota</AlertTitle>
