@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AlertTriangle, Info, Syringe, TestTubeDiagonal, Dna, Microscope, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, CircuitBoard, Gauge, ShieldCheck, Droplet, ThermometerSnowflake, ListChecks, Cog, BellRing, BarChart3, BrainCircuit } from 'lucide-react';
+import { AlertTriangle, Info, Syringe, TestTubeDiagonal, Dna, Microscope, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, CircuitBoard, Gauge, ShieldCheck, Droplet, ThermometerSnowflake, ListChecks, Cog, BellRing, BarChart3, BrainCircuit, Print } from 'lucide-react';
 import { DifferentialCounter } from '@/components/hematogo/differential-counter';
 
 export interface ThematicSection {
@@ -38,7 +38,7 @@ export const thematicSectionsData: ThematicSection[] = [
             el ambiente y la comunidad de posibles riesgos biológicos. Implica un conjunto de medidas
             preventivas destinadas a minimizar la exposición a agentes infecciosos.
           </p>
-          <Image src="https://placehold.co/600x400.png" alt="Laboratorio de Bioseguridad" width={600} height={400} className="rounded-md shadow-md mx-auto" data-ai-hint="laboratory safety" />
+          <Image src="https://placehold.co/700x350.png" alt="Laboratorio de Bioseguridad" width={700} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="laboratory safety" />
           
           <h3 className={subHeadingStyle}>Principios Clave de Bioseguridad</h3>
           <ul className="space-y-2">
