@@ -47,6 +47,7 @@ import { thematicSectionsData, type ThematicSection } from '@/content/thematic-s
 import { glossaryTermsData, type GlossaryTerm } from '@/content/glossary-terms';
 import { quizQuestionsData, type QuizQuestion } from '@/content/quiz-questions';
 import { hematologySearch } from '@/ai/flows/hematology-search-flow';
+import { generateClinicalCase, type GenerateClinicalCaseOutput } from '@/ai/flows/case-generator-flow';
 
 type PageName = 
   | "inicio"
@@ -55,6 +56,7 @@ type PageName =
   | "glosario"
   | "flashcards"
   | "buscador"
+  | "generador-casos" // New page
   | "simuladores"
   | "simulador-toma-muestra"
   | "simulador-microhematocrito"
@@ -88,6 +90,7 @@ const navItems = [
   { id: "glosario", label: "Glosario", icon: BookMarked },
   { id: "flashcards", label: "Flashcards & Quiz", icon: FileQuestion },
   { id: "buscador", label: "Buscador IA", icon: Search },
+  { id: "generador-casos", label: "Generador de Casos", icon: WandSparkles },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
   { id: "calculos", label: "Cálculos", icon: Calculator },
   { id: "recursos", label: "Recursos", icon: LinkIcon },
@@ -234,7 +237,7 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return newArray;
 };
 
-// --- New Calculator Component ---
+// --- Erythrocyte Indices Calculator Component ---
 const ErythrocyteIndicesCalculator = () => {
   const [rbc, setRbc] = useState('');
   const [hgb, setHgb] = useState('');
@@ -411,7 +414,7 @@ export default function HomeApp() {
   const [currentFlashcardIndex, setCurrentFlashcardIndex] = useState(0);
   const [isFlashcardFlipped, setIsFlashcardFlipped] = useState(false);
 
-  // --- Quiz State ---
+  // Quiz State
   const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([]);
   const [currentQuizQuestionIndex, setCurrentQuizQuestionIndex] = useState(0);
   const [selectedQuizOption, setSelectedQuizOption] = useState<string | null>(null);
@@ -420,6 +423,10 @@ export default function HomeApp() {
   const [quizScore, setQuizScore] = useState(0);
   const [isQuizFinished, setIsQuizFinished] = useState(false);
 
+  // Case Generator State
+  const [caseTopic, setCaseTopic] = useState("");
+  const [generatedCase, setGeneratedCase] = useState<GenerateClinicalCaseOutput | null>(null);
+  const [isGeneratingCase, setIsGeneratingCase] = useState(false);
 
   // Recent Visits State
   const [recentVisits, setRecentVisits] = useState<RecentVisit[]>([]);
@@ -524,6 +531,32 @@ export default function HomeApp() {
       });
     } finally {
       setIsSearchingAI(false);
+    }
+  };
+
+  const handleGenerateCase = async () => {
+    if (!caseTopic.trim()) {
+      toast({
+        variant: "destructive",
+        title: "Tema Requerido",
+        description: "Por favor, ingresa un tema para generar el caso clínico.",
+      });
+      return;
+    }
+    setIsGeneratingCase(true);
+    setGeneratedCase(null);
+    try {
+      const result = await generateClinicalCase({ topic: caseTopic });
+      setGeneratedCase(result);
+    } catch (error) {
+      console.error("AI case generation error:", error);
+      toast({
+        variant: "destructive",
+        title: "Error de Generación",
+        description: "No se pudo generar el caso clínico. Intenta con otro tema o más tarde.",
+      });
+    } finally {
+      setIsGeneratingCase(false);
     }
   };
   
@@ -1172,6 +1205,99 @@ export default function HomeApp() {
                       Tus búsquedas recientes aparecerán aquí.
                     </p>
                   )}
+              </CardContent>
+            </Card>
+          </PageContainer>
+        );
+
+      case "generador-casos":
+        return (
+          <PageContainer title="Generador de Casos Clínicos con IA">
+            <Card className="shadow-xl">
+              <CardHeader>
+                <CardTitle className="text-3xl font-headline text-primary flex items-center">
+                  <WandSparkles className="mr-3 h-8 w-8" /> Generador de Casos Clínicos
+                </CardTitle>
+                <CardDescription>
+                  Introduce un tema o diagnóstico hematológico y la IA generará un caso clínico completo para que practiques tus habilidades de interpretación.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="flex space-x-2">
+                  <Input 
+                    type="text" 
+                    placeholder="Ej: Anemia ferropénica, Leucemia mieloide aguda..." 
+                    value={caseTopic}
+                    onChange={(e) => setCaseTopic(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleGenerateCase()}
+                    className="flex-grow text-base"
+                    aria-label="Tema del caso clínico"
+                  />
+                  <Button onClick={handleGenerateCase} disabled={isGeneratingCase}>
+                    {isGeneratingCase ? <Sparkles className="mr-2 h-4 w-4 animate-spin" /> : <WandSparkles className="mr-2 h-4 w-4" />}
+                    {isGeneratingCase ? "Generando..." : "Generar Caso"}
+                  </Button>
+                </div>
+                {isGeneratingCase && (
+                  <div className="space-y-4 text-center py-10">
+                    <Sparkles className="mx-auto h-16 w-16 text-primary animate-pulse" />
+                    <p className="text-lg text-muted-foreground">Creando un caso clínico único para ti...</p>
+                    <p className="text-sm text-muted-foreground">(Esto puede tardar unos segundos)</p>
+                  </div>
+                )}
+                {generatedCase && !isGeneratingCase && (
+                  <div className="space-y-6 pt-4 border-t">
+                    <CardTitle className="text-2xl font-headline text-primary">{generatedCase.caseTitle}</CardTitle>
+                    
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-xl font-headline">Historia Clínica</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-base leading-relaxed whitespace-pre-line">{generatedCase.clinicalHistory}</p>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-xl font-headline">Resultados del Hemograma</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-sm">
+                            <thead>
+                              <tr className="border-b">
+                                <th className="text-left p-2 font-medium">Parámetro</th>
+                                <th className="text-left p-2 font-medium">Valor</th>
+                                <th className="text-left p-2 font-medium">Referencia</th>
+                                <th className="text-left p-2 font-medium">Estado</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {generatedCase.hemogramResults.map(res => (
+                                <tr key={res.parameter} className="border-b last:border-b-0 hover:bg-muted/50">
+                                  <td className="p-2">{res.parameter}</td>
+                                  <td className={`p-2 font-medium ${res.status !== 'Normal' ? 'text-destructive' : ''}`}>{res.value}</td>
+                                  <td className="p-2 text-muted-foreground">{res.ref}</td>
+                                  <td className={`p-2 ${res.status === 'Bajo' || res.status === 'Low' ? 'text-red-500' : res.status === 'Alto' || res.status === 'High' ? 'text-yellow-600' : 'text-green-600'}`}>{res.status}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-xl font-headline">Interpretación Diagnóstica</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-base leading-relaxed whitespace-pre-line">{generatedCase.diagnosticInterpretation}</p>
+                      </CardContent>
+                    </Card>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </PageContainer>
