@@ -599,9 +599,7 @@ export const thematicSectionsData: ThematicSection[] = [
             Después de la centrifugación, se observan tres capas: plasma (superior, amarillento), capa leucoplaquetaria o "buffy coat" (media, blanquecina, compuesta por leucocitos y plaquetas) y eritrocitos empaquetados (inferior, roja).
             La lectura se realiza utilizando un lector de hematocrito manual o una regla milimetrada. Se mide la altura de la columna de eritrocitos y la altura total de la columna de sangre (eritrocitos + capa leucoplaquetaria + plasma), excluyendo la masilla de sellado.
           </p>
-          <p className={commonTextStyle}>
-            Hematocrito (%) = (Altura de la columna de eritrocitos / Altura total de la columna de sangre) x 100.
-          </p>
+          <p className="font-mono bg-muted p-2 rounded-md">Hematocrito (%) = (Altura de la columna de eritrocitos / Altura total de la columna de sangre) x 100.</p>
 
           <h3 className={subHeadingStyle}>Interpretación</h3>
           <p className={commonTextStyle}>
