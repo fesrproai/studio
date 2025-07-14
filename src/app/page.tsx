@@ -33,6 +33,8 @@ import { SplashScreen } from '@/components/hematogo/splash-screen';
 import { TipOfTheDay } from '@/components/hematogo/tip-of-the-day';
 import { useFontSize } from '@/contexts/font-size-context';
 import { DifferentialCounter } from '@/components/hematogo/differential-counter';
+import { AIImage } from '@/components/hematogo/ai-image';
+
 
 import { useAuth } from '@/contexts/auth-context';
 import { auth } from '@/lib/firebase';
@@ -178,8 +180,7 @@ const frotisCellsData = [
   {
     id: 'neutrofilo',
     name: 'Neutrófilo',
-    imageSrc: 'https://placehold.co/300x300.png',
-    dataAiHint: 'neutrophil cell',
+    dataAiHint: 'neutrophil cell microscope',
     question: '¿Qué tipo de leucocito es este, caracterizado por su núcleo multilobulado y citoplasma con gránulos finos de color neutro/rosa pálido?',
     options: ['Neutrófilo', 'Linfocito', 'Monocito', 'Eosinófilo'],
     correctAnswer: 'Neutrófilo',
@@ -188,8 +189,7 @@ const frotisCellsData = [
   {
     id: 'linfocito',
     name: 'Linfocito',
-    imageSrc: 'https://placehold.co/300x300.png',
-    dataAiHint: 'lymphocyte cell',
+    dataAiHint: 'lymphocyte cell microscope',
     question: 'Esta célula presenta un núcleo grande, redondo u ovalado, que ocupa la mayor parte de la célula, con citoplasma escaso y generalmente agranular de color azul claro. ¿Cuál es?',
     options: ['Neutrófilo', 'Linfocito', 'Monocito', 'Basófilo'],
     correctAnswer: 'Linfocito',
@@ -198,8 +198,7 @@ const frotisCellsData = [
   {
     id: 'monocito',
     name: 'Monocito',
-    imageSrc: 'https://placehold.co/300x300.png',
-    dataAiHint: 'monocyte cell',
+    dataAiHint: 'monocyte cell microscope',
     question: 'Este es el leucocito de mayor tamaño, con un núcleo frecuentemente arriñonado o en forma de herradura y citoplasma abundante de color gris azulado, a menudo con vacuolas finas. ¿Qué célula es?',
     options: ['Linfocito', 'Neutrófilo Segmentado', 'Monocito', 'Eosinófilo'],
     correctAnswer: 'Monocito',
@@ -208,8 +207,7 @@ const frotisCellsData = [
   {
     id: 'eosinofilo',
     name: 'Eosinófilo',
-    imageSrc: 'https://placehold.co/300x300.png',
-    dataAiHint: 'eosinophil cell',
+    dataAiHint: 'eosinophil cell microscope',
     question: 'Esta célula se distingue por sus grandes gránulos citoplasmáticos que se tiñen de color rojo-anaranjado brillante con la eosina y un núcleo típicamente bilobulado. ¿Cuál es?',
     options: ['Basófilo', 'Neutrófilo en Banda', 'Linfocito Atípico', 'Eosinófilo'],
     correctAnswer: 'Eosinófilo',
@@ -218,8 +216,7 @@ const frotisCellsData = [
   {
     id: 'basofilo',
     name: 'Basófilo',
-    imageSrc: 'https://placehold.co/300x300.png',
-    dataAiHint: 'basophil cell',
+    dataAiHint: 'basophil cell microscope',
     question: 'Este leucocito es el menos común y posee gránulos grandes, de color azul oscuro o púrpura intenso, que a menudo oscurecen el núcleo. ¿Cómo se llama?',
     options: ['Monocito', 'Basófilo', 'Célula Plasmática', 'Neutrófilo'],
     correctAnswer: 'Basófilo',
@@ -870,7 +867,13 @@ export default function HomeApp() {
                     </div>
                   </Button>
                 </div>
-                 <Image src="https://placehold.co/800x300.png" alt="Laboratorio de Hematología" width={800} height={300} className="rounded-lg shadow-md mt-8 mx-auto" data-ai-hint="hematology laboratory" />
+                 <AIImage 
+                  className="rounded-lg shadow-md mt-8 mx-auto" 
+                  alt="Laboratorio de Hematología" 
+                  dataAiHint="hematology laboratory" 
+                  width={800} 
+                  height={300} 
+                />
                  <TipOfTheDay />
                  <Card className="mt-6">
                     <CardHeader className="pb-3 pt-4">
@@ -1366,7 +1369,13 @@ export default function HomeApp() {
                   <Progress value={phlebotomyProgress} className="w-full" />
                   <p className="text-sm text-muted-foreground mt-1 text-center">{Math.round(phlebotomyProgress)}% completado</p>
                 </div>
-                <Image src="https://placehold.co/700x250.png" alt="Simulación de Toma de Muestra" width={700} height={250} className="rounded-lg shadow-md mx-auto" data-ai-hint="phlebotomy procedure steps" />
+                <AIImage 
+                  className="rounded-lg shadow-md mx-auto" 
+                  alt="Simulación de Toma de Muestra" 
+                  dataAiHint="phlebotomy procedure steps" 
+                  width={700} 
+                  height={250} 
+                />
                 
                 <Accordion type="single" collapsible className="w-full" value={`phleb-item-${currentPhlebotomyStep}`} onValueChange={(value) => setCurrentPhlebotomyStep(phlebotomySteps.findIndex(s => `phleb-item-${phlebotomySteps.findIndex(step => step.id === s.id)}` === value) )}>
                   {phlebotomySteps.map((step, index) => (
@@ -1421,7 +1430,13 @@ export default function HomeApp() {
                 <CardDescription>Observa la imagen y anota tu lectura del microhematocrito (valor en %).</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <Image src="https://placehold.co/400x400.png" alt="Lectura de Microhematocrito" width={400} height={400} className="rounded-lg shadow-md mx-auto border-2 border-primary/50" data-ai-hint="microhematocrit reader tube" />
+                <AIImage 
+                  className="rounded-lg shadow-md mx-auto border-2 border-primary/50" 
+                  alt="Lectura de Microhematocrito" 
+                  dataAiHint="microhematocrit reader tube" 
+                  width={400} 
+                  height={400} 
+                />
                 
                 <p className="text-base leading-relaxed">Utiliza la imagen de referencia (representa un tubo capilar centrifugado con su lector). Alinea el fondo de los glóbulos rojos con el 0% y el tope del plasma con el 100%. Lee el valor donde termina la columna de glóbulos rojos.</p>
                 
@@ -1601,13 +1616,12 @@ export default function HomeApp() {
                  <Card className="bg-card p-4 shadow-inner">
                     <CardTitle className="text-xl mb-3 font-headline text-center">Célula {currentFrotisCellIndex + 1} de {shuffledFrotisCells.length}</CardTitle>
                     <div className="flex flex-col items-center">
-                        <Image 
-                            src={currentCell.imageSrc} 
+                        <AIImage 
+                            className="rounded-lg shadow-md border-2 border-primary/30 object-cover w-[300px] h-[300px]" 
                             alt={`Imagen de ${currentCell.name}`} 
+                            dataAiHint={currentCell.dataAiHint}
                             width={300} 
                             height={300} 
-                            className="rounded-lg shadow-md border-2 border-primary/30 object-cover" 
-                            data-ai-hint={currentCell.dataAiHint}
                         />
                         <p className="text-center mt-4 text-base leading-relaxed">{currentCell.question}</p>
                     </div>

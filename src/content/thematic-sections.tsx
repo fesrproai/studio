@@ -6,6 +6,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AlertTriangle, Info, Syringe, TestTubeDiagonal, Dna, Microscope, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, CircuitBoard, Gauge, ShieldCheck, Droplet, ThermometerSnowflake, ListChecks, Cog, BellRing, BarChart3, BrainCircuit, Print } from 'lucide-react';
 import { DifferentialCounter } from '@/components/hematogo/differential-counter';
+import { AIImage } from '@/components/hematogo/ai-image';
 
 export interface ThematicSection {
   id: string;
@@ -38,7 +39,13 @@ export const thematicSectionsData: ThematicSection[] = [
             el ambiente y la comunidad de posibles riesgos biológicos. Implica un conjunto de medidas
             preventivas destinadas a minimizar la exposición a agentes infecciosos.
           </p>
-          <Image src="https://placehold.co/700x350.png" alt="Laboratorio de Bioseguridad" width={700} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="laboratory safety" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Laboratorio de Bioseguridad" 
+            dataAiHint="laboratory safety" 
+            width={700} 
+            height={350} 
+          />
           
           <h3 className={subHeadingStyle}>Principios Clave de Bioseguridad</h3>
           <ul className="space-y-2">
@@ -75,7 +82,13 @@ export const thematicSectionsData: ThematicSection[] = [
             Actuar de manera rápida y eficiente ante un accidente en el laboratorio puede minimizar
             sus consecuencias. Es vital conocer los protocolos de emergencia.
           </p>
-          <Image src="https://placehold.co/600x300.png" alt="Protocolo de Emergencia" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="emergency response" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Protocolo de Emergencia" 
+            dataAiHint="emergency response" 
+            width={600} 
+            height={300} 
+          />
           <h3 className={subHeadingStyle}>Pasos Generales a Seguir</h3>
            <ul className="space-y-2">
             <li className={listItemStyle}><strong>Mantener la Calma:</strong> Evaluar la situación sin pánico.</li>
@@ -111,7 +124,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             La hematopoyesis es el proceso continuo de formación, desarrollo y maduración de todas las células sanguíneas a partir de una célula madre hematopoyética pluripotencial.
           </p>
-          <Image src="https://placehold.co/600x400.png" alt="Proceso de Hematopoyesis" width={600} height={400} className="rounded-md shadow-md mx-auto" data-ai-hint="hematopoiesis cell diagram" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Proceso de Hematopoyesis" 
+            dataAiHint="hematopoiesis cell diagram" 
+            width={600} 
+            height={400} 
+          />
           <h3 className={subHeadingStyle}>Sitios de Hematopoyesis</h3>
           <ul className="space-y-2">
             <li className={listItemStyle}><strong>Vida Fetal:</strong> Saco vitelino, hígado, bazo, médula ósea.</li>
@@ -149,7 +168,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             La obtención de una muestra de sangre de calidad es el primer paso crítico para la precisión de los análisis hematológicos. Existen diferentes técnicas y consideraciones según el tipo de muestra requerida.
           </p>
-          <Image src="https://placehold.co/600x350.png" alt="Toma de Muestra Sanguínea" width={600} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="blood collection phlebotomy" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Toma de Muestra Sanguínea" 
+            dataAiHint="blood collection phlebotomy" 
+            width={600} 
+            height={350} 
+          />
           <h3 className={subHeadingStyle}>Tipos de Muestras</h3>
           <ul className="space-y-2">
             <li className={listItemStyle}><strong>Sangre Venosa:</strong> Obtenida por venopunción, es la más común para la mayoría de los análisis hematológicos.</li>
@@ -191,7 +216,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             Los anticoagulantes son sustancias que impiden la coagulación de la sangre, permitiendo que se mantenga en estado líquido para su análisis. La elección del anticoagulante es crucial y depende de las pruebas a realizar.
           </p>
-          <Image src="https://placehold.co/600x300.png" alt="Tubos con Anticoagulantes" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="blood collection tubes colors" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Tubos con Anticoagulantes" 
+            dataAiHint="blood collection tubes colors" 
+            width={600} 
+            height={300} 
+          />
           <h3 className={subHeadingStyle}>Principales Anticoagulantes</h3>
           <ul className="space-y-3">
             <li className={listItemStyle}>
@@ -389,7 +420,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             El hemograma, también conocido como Conteo Sanguíneo Completo (CSC) o Biometría Hemática, es uno de los análisis de sangre más solicitados. Proporciona información cuantitativa y cualitativa sobre los tres principales tipos de células sanguíneas: glóbulos rojos, glóbulos blancos y plaquetas.
           </p>
-          <Image src="https://placehold.co/600x350.png" alt="Componentes del Hemograma" width={600} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="blood cells" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Componentes del Hemograma" 
+            dataAiHint="blood cells diagram" 
+            width={600} 
+            height={350} 
+          />
           <h3 className={subHeadingStyle}>Componentes Principales del Hemograma</h3>
           <ul className="space-y-2">
             <li className={listItemStyle}><strong>Serie Roja (Eritrocitos):</strong>
@@ -535,7 +572,13 @@ export const thematicSectionsData: ThematicSection[] = [
            <p className={commonTextStyle}>
             El método de microhematocrito es una técnica estándar para determinar el porcentaje del volumen sanguíneo ocupado por los eritrocitos.
           </p>
-          <Image src="https://placehold.co/600x350.png" alt="Microhematocrito" width={600} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="microhematocrit centrifuge reader" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Microhematocrito" 
+            dataAiHint="microhematocrit centrifuge reader" 
+            width={600} 
+            height={350} 
+          />
 
           <h3 className={subHeadingStyle}>Principio</h3>
           <p className={commonTextStyle}>
@@ -601,7 +644,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             La determinación cuantitativa de la concentración de hemoglobina en sangre es un parámetro fundamental del hemograma. El método de referencia es el de la cianmetahemoglobina.
           </p>
-          <Image src="https://placehold.co/600x350.png" alt="Determinación de Hemoglobina" width={600} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="hemoglobin test spectrophotometer" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Determinación de Hemoglobina" 
+            dataAiHint="hemoglobin test spectrophotometer" 
+            width={600} 
+            height={350} 
+          />
 
           <h3 className={subHeadingStyle}>Fundamento</h3>
           <p className={commonTextStyle}>
@@ -663,7 +712,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             Los índices eritrocitarios, también conocidos como índices corpusculares o constantes corpusculares, son cálculos que proporcionan información sobre el tamaño promedio de los glóbulos rojos y su contenido de hemoglobina. Son esenciales para la clasificación morfológica de las anemias.
           </p>
-          <Image src="https://placehold.co/600x300.png" alt="Índices Eritrocitarios" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="red blood cells analysis" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Índices Eritrocitarios" 
+            dataAiHint="red blood cells analysis" 
+            width={600} 
+            height={300} 
+          />
 
           <p className={commonTextStyle}>
             Estos índices se calculan a partir de los valores obtenidos en el hemograma: recuento de eritrocitos (RBC, en millones/µL), concentración de hemoglobina (Hb, en g/dL) y hematocrito (Hct, en %).
@@ -723,7 +778,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             El recuento de reticulocitos es una medida de la producción de glóbulos rojos (eritropoyesis) por la médula ósea. Los reticulocitos son eritrocitos jóvenes e inmaduros que aún contienen ARN ribosomal.
           </p>
-          <Image src="https://placehold.co/600x350.png" alt="Reticulocitos al microscopio" width={600} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="reticulocytes smear microscope" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Reticulocitos al microscopio" 
+            dataAiHint="reticulocytes smear microscope" 
+            width={600} 
+            height={350} 
+          />
 
           <h3 className={subHeadingStyle}>Fundamento</h3>
           <p className={commonTextStyle}>
@@ -783,7 +844,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             El frotis sanguíneo (o extensión sanguínea) es una preparación que permite la observación microscópica detallada de las células sanguíneas. Es una herramienta diagnóstica crucial en hematología para evaluar la morfología celular y realizar el recuento diferencial leucocitario manual.
           </p>
-          <Image src="https://placehold.co/600x400.png" alt="Frotis sanguíneo al microscopio" width={600} height={400} className="rounded-md shadow-md mx-auto" data-ai-hint="blood smear microscope cells" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Frotis sanguíneo al microscopio" 
+            dataAiHint="blood smear microscope cells" 
+            width={600} 
+            height={400} 
+          />
           
           <h3 className={subHeadingStyle}>Objetivo</h3>
           <p className={commonTextStyle}>Evaluar la morfología, tamaño, color y distribución de eritrocitos, leucocitos y plaquetas, así como identificar células anormales o inmaduras y parásitos sanguíneos.</p>
@@ -837,7 +904,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             El conteo leucocitario total (WBC) y la fórmula diferencial proporcionan información sobre el número total y las proporciones relativas de los diferentes tipos de glóbulos blancos en la sangre.
           </p>
-          <Image src="https://placehold.co/600x350.png" alt="Fórmula leucocitaria" width={600} height={350} className="rounded-md shadow-md mx-auto" data-ai-hint="leukocyte differential count" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Fórmula leucocitaria" 
+            dataAiHint="leukocyte differential count" 
+            width={600} 
+            height={350} 
+          />
           
           <h3 className={subHeadingStyle}>Conteo Leucocitario Total</h3>
           <p className={commonTextStyle}>Actualmente se realiza de forma rutinaria mediante contadores hematológicos automáticos. Los métodos manuales (cámara de Neubauer) son laboriosos y menos precisos, reservándose para situaciones especiales.</p>
@@ -886,7 +959,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             La Velocidad de Sedimentación Globular (VSG), también conocida como Velocidad de Hemossedimentación (VHS) o Eritrosedimentación, es una prueba inespecífica que mide la velocidad a la que los eritrocitos sedimentan en un tubo de ensayo vertical estandarizado durante un período de una hora.
           </p>
-          <Image src="https://placehold.co/500x400.png" alt="Tubos de VSG" width={500} height={400} className="rounded-md shadow-md mx-auto" data-ai-hint="ESR tubes rack" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Tubos de VSG" 
+            dataAiHint="ESR tubes rack" 
+            width={500} 
+            height={400} 
+          />
 
           <h3 className={subHeadingStyle}>Fundamento</h3>
           <p className={commonTextStyle}>
@@ -950,7 +1029,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             Las pruebas de coagulación evalúan la capacidad de la sangre para formar coágulos (hemostasia). Son esenciales en el diagnóstico de trastornos hemorrágicos (ej. hemofilia) y trombóticos (ej. trombofilia), así como en el monitoreo de terapia anticoagulante. Las muestras se recogen en tubos con citrato de sodio (tapa celeste).
           </p>
-          <Image src="https://placehold.co/600x300.png" alt="Pruebas de Coagulación en laboratorio" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="coagulation test lab" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Pruebas de Coagulación en laboratorio" 
+            dataAiHint="coagulation test lab" 
+            width={600} 
+            height={300} 
+          />
           
           <h3 className={subHeadingStyle}>Pruebas Comunes</h3>
 
@@ -1015,7 +1100,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             Los contadores hematológicos automáticos han revolucionado el laboratorio de hematología, permitiendo el análisis rápido, preciso y multiparamétrico de las muestras de sangre.
           </p>
-          <Image src="https://placehold.co/600x400.png" alt="Contador Hematológico Automático" width={600} height={400} className="rounded-md shadow-md mx-auto" data-ai-hint="hematology analyzer machine" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Contador Hematológico Automático" 
+            dataAiHint="hematology analyzer machine" 
+            width={600} 
+            height={400} 
+          />
 
           <h3 className={subHeadingStyle}>Tecnologías Principales</h3>
           <ul className="space-y-2">
@@ -1086,7 +1177,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             Exploración detallada de los principios tecnológicos detrás de los contadores hematológicos automáticos, como la impedancia eléctrica (Coulter), citometría de flujo (dispersión de luz láser y fluorescencia), y métodos citoquímicos. Se discutirán sus aplicaciones, ventajas, limitaciones e interferencias comunes.
           </p>
-          <Image src="https://placehold.co/600x300.png" alt="Interior de contador hematológico" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="hematology analyzer technology" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Interior de contador hematológico" 
+            dataAiHint="hematology analyzer technology" 
+            width={600} 
+            height={300} 
+          />
            <Alert variant="default">
             <Info className="h-5 w-5" />
             <AlertTitle>En Construcción</AlertTitle>
@@ -1114,7 +1211,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             Esta sección presentará tablas con los valores de referencia comunes para los principales parámetros hematológicos en adultos y, si es posible, variaciones por edad y sexo.
           </p>
-          <Image src="https://placehold.co/600x300.png" alt="Tabla de referencia" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="medical chart values" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Tabla de referencia" 
+            dataAiHint="medical chart values" 
+            width={600} 
+            height={300} 
+          />
           <Alert variant="default">
             <Info className="h-5 w-5" />
             <AlertTitle>En Construcción</AlertTitle>
@@ -1141,7 +1244,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             Identificación de valores hematológicos críticos que requieren notificación inmediata al personal médico debido a su potencial riesgo para el paciente. Estos pueden incluir, por ejemplo: Hemoglobina extremadamente baja o alta, Recuento de plaquetas peligrosamente bajo, Recuento de leucocitos extremadamente bajo o alto con presencia de blastos, etc. 
           </p>
-          <Image src="https://placehold.co/600x300.png" alt="Alerta médica" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="medical alert symbol" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Alerta médica" 
+            dataAiHint="medical alert symbol" 
+            width={600} 
+            height={300} 
+          />
            <Alert variant="destructive">
             <AlertTriangle className="h-5 w-5" />
             <AlertTitle>Importancia Clínica</AlertTitle>
@@ -1168,7 +1277,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             Guías y ejemplos para la interpretación de resultados complejos del hemograma, correlacionando diferentes parámetros y considerando el contexto clínico. Se abordarán escenarios como anemias de difícil clasificación, patrones leucocitarios en diversas patologías (infecciones, neoplasias), y la integración de índices eritrocitarios y plaquetarios avanzados.
           </p>
-          <Image src="https://placehold.co/600x300.png" alt="Análisis de datos de hemograma" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="data analysis charts" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Análisis de datos de hemograma" 
+            dataAiHint="data analysis charts" 
+            width={600} 
+            height={300} 
+          />
            <Alert variant="default">
             <Info className="h-5 w-5" />
             <AlertTitle>En Desarrollo</AlertTitle>
@@ -1196,7 +1311,13 @@ export const thematicSectionsData: ThematicSection[] = [
           <p className={commonTextStyle}>
             Esta sección podría albergar futuros simuladores para otros procedimientos o interpretaciones hematológicas, como identificación de células en frotis, casos de coagulación, etc.
           </p>
-          <Image src="https://placehold.co/600x300.png" alt="Ideas de simulación" width={600} height={300} className="rounded-md shadow-md mx-auto" data-ai-hint="virtual reality lab" />
+          <AIImage 
+            className="rounded-md shadow-md mx-auto" 
+            alt="Ideas de simulación" 
+            dataAiHint="virtual reality lab" 
+            width={600} 
+            height={300} 
+          />
            <Alert variant="default">
             <Info className="h-5 w-5" />
             <AlertTitle>Próximas Adiciones</AlertTitle>
