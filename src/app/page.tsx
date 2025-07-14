@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
@@ -40,9 +41,11 @@ import { useAuth } from '@/contexts/auth-context';
 import { auth } from '@/lib/firebase';
 import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
+import ReactMarkdown from 'react-markdown';
+
 
 import { 
-  Home, BookOpenText, BookMarked, Search, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles
+  Home, BookOpenText, BookMarked, MessageCircle, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -50,6 +53,7 @@ import { glossaryTermsData, type GlossaryTerm } from '@/content/glossary-terms';
 import { quizQuestionsData, type QuizQuestion } from '@/content/quiz-questions';
 import { hematologySearch } from '@/ai/flows/hematology-search-flow';
 import { generateClinicalCase, type GenerateClinicalCaseOutput } from '@/ai/flows/case-generator-flow';
+import { askTutor } from '@/ai/flows/tutor-flow';
 
 type PageName = 
   | "inicio"
@@ -57,8 +61,8 @@ type PageName =
   | "detalle-tema"
   | "glosario"
   | "flashcards"
-  | "buscador"
-  | "generador-casos" // New page
+  | "tutor"
+  | "generador-casos"
   | "simuladores"
   | "simulador-toma-muestra"
   | "simulador-microhematocrito"
@@ -82,16 +86,20 @@ interface RecentVisit {
   timestamp: number;
 }
 
+interface ChatMessage {
+  role: 'user' | 'model';
+  content: string;
+}
+
 
 const MAX_RECENT_VISITS = 5;
-const MAX_SEARCH_HISTORY = 5;
 
 const navItems = [
   { id: "inicio", label: "Inicio", icon: Home },
   { id: "contenido-temas", label: "Contenido por Temas", icon: BookOpenText },
   { id: "glosario", label: "Glosario", icon: BookMarked },
   { id: "flashcards", label: "Flashcards & Quiz", icon: FileQuestion },
-  { id: "buscador", label: "Buscador IA", icon: Search },
+  { id: "tutor", label: "Tutor IA", icon: MessageCircle },
   { id: "generador-casos", label: "Generador de Casos", icon: WandSparkles },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
   { id: "calculos", label: "Cálculos", icon: Calculator },
@@ -370,9 +378,6 @@ const ErythrocyteIndicesCalculator = () => {
 export default function HomeApp() {
   const [currentPage, setCurrentPage] = useState<PageName>("inicio");
   const [currentPageDetail, setCurrentPageDetail] = useState<CurrentPageDetail | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [aiSearchResult, setAiSearchResult] = useState<string | null>(null);
-  const [isSearchingAI, setIsSearchingAI] = useState(false);
   const { toast } = useToast();
   const { user, loading: authLoading, isFirebaseInitialized } = useAuth();
   const { fontSize, setFontSize } = useFontSize();
@@ -425,10 +430,14 @@ export default function HomeApp() {
   const [generatedCase, setGeneratedCase] = useState<GenerateClinicalCaseOutput | null>(null);
   const [isGeneratingCase, setIsGeneratingCase] = useState(false);
 
+  // AI Tutor State
+  const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
+  const [tutorQuery, setTutorQuery] = useState("");
+  const [isTutorThinking, setIsTutorThinking] = useState(false);
+  const chatContainerRef = React.useRef<HTMLDivElement>(null);
+
   // Recent Visits State
   const [recentVisits, setRecentVisits] = useState<RecentVisit[]>([]);
-  // Search History State
-  const [searchHistory, setSearchHistory] = useState<string[]>([]);
 
   useEffect(() => {
     // Initialize and shuffle data on client mount
@@ -442,11 +451,6 @@ export default function HomeApp() {
       const storedVisits = localStorage.getItem('hematogo-recent-visits');
       if (storedVisits) {
         setRecentVisits(JSON.parse(storedVisits));
-      }
-      // Load search history from localStorage
-      const storedSearchHistory = localStorage.getItem('hematogo-search-history');
-      if (storedSearchHistory) {
-        setSearchHistory(JSON.parse(storedSearchHistory));
       }
     } catch (error) {
       console.error("Failed to parse from localStorage", error);
@@ -466,22 +470,6 @@ export default function HomeApp() {
       return updatedVisits;
     });
   }, []);
-  
-  const addSearchHistoryTerm = useCallback((term: string) => {
-    if (!term.trim()) return;
-    setSearchHistory(prev => {
-      const lowercasedTerm = term.toLowerCase();
-      let filtered = prev.filter(t => t.toLowerCase() !== lowercasedTerm);
-      const updatedHistory = [term, ...filtered].slice(0, MAX_SEARCH_HISTORY);
-       try {
-        localStorage.setItem('hematogo-search-history', JSON.stringify(updatedHistory));
-      } catch (error) {
-        console.error("Failed to save to localStorage", error);
-      }
-      return updatedHistory;
-    });
-  }, []);
-
 
   const handleShuffleFlashcards = useCallback(() => {
     setShuffledFlashcards(shuffleArray(glossaryTermsData));
@@ -505,31 +493,6 @@ export default function HomeApp() {
     setIsFlashcardFlipped(false);
   };
 
-
-  const handleSearch = async (query?: string) => {
-    const currentSearchTerm = query || searchTerm;
-    if (!currentSearchTerm.trim()) {
-      setAiSearchResult(null);
-      return;
-    }
-    setIsSearchingAI(true);
-    setAiSearchResult(null);
-    try {
-      addSearchHistoryTerm(currentSearchTerm); // Add to history
-      const result = await hematologySearch({ query: currentSearchTerm });
-      setAiSearchResult(result.response);
-    } catch (error) {
-      console.error("AI search error:", error);
-      setAiSearchResult("Hubo un error al procesar tu búsqueda. Intenta de nuevo.");
-      toast({
-        variant: "destructive",
-        title: "Error en la búsqueda",
-        description: "No se pudo conectar con el asistente de IA.",
-      });
-    } finally {
-      setIsSearchingAI(false);
-    }
-  };
 
   const handleGenerateCase = async () => {
     if (!caseTopic.trim()) {
@@ -557,6 +520,41 @@ export default function HomeApp() {
     }
   };
   
+  const handleTutorSubmit = async () => {
+    if (!tutorQuery.trim() || isTutorThinking) return;
+
+    const newHistory: ChatMessage[] = [...chatHistory, { role: 'user', content: tutorQuery }];
+    setChatHistory(newHistory);
+    setTutorQuery("");
+    setIsTutorThinking(true);
+
+    try {
+      const result = await askTutor({
+        history: chatHistory, // Pass previous history for context
+        query: tutorQuery,
+      });
+      setChatHistory(prev => [...prev, { role: 'model', content: result.response }]);
+    } catch (error) {
+      console.error("AI tutor error:", error);
+      setChatHistory(prev => [...prev, { role: 'model', content: "Lo siento, tuve un problema para procesar tu pregunta. Por favor, intenta de nuevo." }]);
+      toast({
+        variant: "destructive",
+        title: "Error del Tutor IA",
+        description: "No se pudo conectar con el asistente de IA.",
+      });
+    } finally {
+      setIsTutorThinking(false);
+    }
+  };
+
+  useEffect(() => {
+    // Auto-scroll chat to the bottom
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
+  }, [chatHistory]);
+
+
   const resetPhlebotomySimulator = useCallback(() => {
     setCurrentPhlebotomyStep(0);
     setPhlebotomyStepsCompleted(Array(phlebotomySteps.length).fill(false));
@@ -845,11 +843,11 @@ export default function HomeApp() {
                       <p className="text-sm font-normal text-primary-foreground/80">Pon a prueba tu conocimiento.</p>
                     </div>
                   </Button>
-                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("buscador")}>
-                    <Search className="mr-3 h-6 w-6" />
+                  <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("tutor")}>
+                    <MessageCircle className="mr-3 h-6 w-6" />
                      <div>
-                      <p className="font-semibold">Buscador IA</p>
-                      <p className="text-sm font-normal text-primary-foreground/80">Encuentra información con IA.</p>
+                      <p className="font-semibold">Tutor IA</p>
+                      <p className="text-sm font-normal text-primary-foreground/80">Habla con un tutor de IA.</p>
                     </div>
                   </Button>
                   <Button size="lg" variant="default" className="w-full justify-start text-left py-6 transition-transform hover:scale-105" onClick={() => navigateTo("simuladores")}>
@@ -1114,95 +1112,80 @@ export default function HomeApp() {
           </PageContainer>
         );
 
-      case "buscador":
+      case "tutor":
         return (
-          <PageContainer title="Buscador con IA HematoBot">
-            <div className="flex space-x-2 mb-6">
-              <Input 
-                type="search" 
-                placeholder="Pregunta a HematoBot sobre hematología..." 
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                className="flex-grow text-base"
-                aria-label="Campo de búsqueda IA"
-              />
-              <Button onClick={() => handleSearch()} disabled={isSearchingAI} aria-label="Buscar con IA">
-                {isSearchingAI ? <Sparkles className="mr-2 h-4 w-4 animate-spin" /> : <Search className="mr-2 h-4 w-4" />}
-                {isSearchingAI ? "Buscando..." : "Buscar"}
-              </Button>
-            </div>
-
-            {isSearchingAI && (
-              <div className="space-y-3 text-center">
-                <Sparkles className="mx-auto h-12 w-12 text-primary animate-pulse" />
-                <p className="text-muted-foreground">HematoBot está pensando...</p>
-              </div>
-            )}
-
-            {aiSearchResult && !isSearchingAI && (
-              <Card className="shadow-lg">
+          <PageContainer title="Tutor IA HematoBot">
+            <div className="flex flex-col h-[calc(100vh-10rem)] max-h-[700px] max-w-3xl mx-auto">
+              <Card className="flex-grow flex flex-col shadow-xl">
                 <CardHeader>
-                  <CardTitle className="text-2xl font-headline text-primary flex items-center gap-2">
-                    <Lightbulb /> Respuesta de HematoBot:
+                  <CardTitle className="flex items-center gap-2 text-primary">
+                    <MessageCircle />
+                    <span>Conversando con HematoBot</span>
                   </CardTitle>
+                   <CardDescription>
+                    Hazle preguntas, pídele que defina términos con su herramienta de glosario, o solicita que genere un caso clínico.
+                  </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  {aiSearchResult.split('\n\n').map((paragraph, index) => (
-                    <p key={index} className="text-base leading-relaxed whitespace-pre-line">{paragraph}</p>
-                  ))}
-                </CardContent>
+                <ScrollArea className="flex-grow p-4" ref={chatContainerRef}>
+                  <div className="space-y-4">
+                    {chatHistory.length === 0 && (
+                      <Alert variant="default" className="bg-primary/5 border-primary/20">
+                          <Info className="h-5 w-5 text-primary" />
+                          <AlertTitle className="text-primary font-headline">¡Hola! Soy HematoBot</AlertTitle>
+                          <AlertDescription className="text-primary/80">
+                            Puedes preguntarme algo como: <br/>
+                            - "¿Qué es la anisocitosis?"<br/>
+                            - "Genera un caso clínico sobre anemia megaloblástica"
+                          </AlertDescription>
+                      </Alert>
+                    )}
+                    {chatHistory.map((msg, index) => (
+                      <div key={index} className={`flex items-end gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                        {msg.role === 'model' && <Avatar className="h-8 w-8"><AvatarFallback>AI</AvatarFallback></Avatar>}
+                        <div className={`rounded-lg px-4 py-2 max-w-sm md:max-w-md lg:max-w-lg ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                           <ReactMarkdown
+                              className="prose dark:prose-invert"
+                              components={{
+                                p: ({node, ...props}) => <p className="mb-2 last:mb-0" {...props} />,
+                                strong: ({node, ...props}) => <strong className="font-bold" {...props} />,
+                                ul: ({node, ...props}) => <ul className="list-disc list-inside" {...props} />,
+                                ol: ({node, ...props}) => <ol className="list-decimal list-inside" {...props} />,
+                              }}
+                            >{msg.content}</ReactMarkdown>
+                        </div>
+                         {msg.role === 'user' && <Avatar className="h-8 w-8"><AvatarFallback><User/></AvatarFallback></Avatar>}
+                      </div>
+                    ))}
+                    {isTutorThinking && (
+                       <div className="flex items-end gap-2 justify-start">
+                         <Avatar className="h-8 w-8"><AvatarFallback>AI</AvatarFallback></Avatar>
+                         <div className="rounded-lg px-4 py-2 bg-muted flex items-center space-x-2">
+                           <Sparkles className="h-5 w-5 text-primary animate-pulse" />
+                           <span className="text-sm text-muted-foreground">HematoBot está pensando...</span>
+                         </div>
+                       </div>
+                    )}
+                  </div>
+                </ScrollArea>
+                <CardFooter className="pt-4 border-t">
+                   <div className="flex w-full space-x-2">
+                      <Input
+                        type="text"
+                        placeholder="Escribe tu pregunta a HematoBot..."
+                        value={tutorQuery}
+                        onChange={(e) => setTutorQuery(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && handleTutorSubmit()}
+                        disabled={isTutorThinking}
+                        className="flex-grow text-base"
+                      />
+                      <Button onClick={handleTutorSubmit} disabled={isTutorThinking || !tutorQuery.trim()}>
+                        {isTutorThinking ? <Sparkles className="h-4 w-4 animate-spin" /> : <MoveRight className="h-4 w-4" />}
+                        <span className="sr-only">Enviar</span>
+                      </Button>
+                    </div>
+                </CardFooter>
               </Card>
-            )}
-             {!aiSearchResult && !isSearchingAI && searchTerm && (
-                <Alert variant="destructive" className="bg-destructive/10 border-destructive/30">
-                    <AlertTriangle className="h-4 w-4 text-destructive" />
-                    <AlertTitle className="font-semibold text-destructive">Sin Resultados</AlertTitle>
-                    <AlertDescription className="text-destructive/90">
-                        HematoBot no encontró una respuesta para "{searchTerm}" o hubo un problema. Intenta con otra pregunta.
-                    </AlertDescription>
-                </Alert>
-            )}
-             {!aiSearchResult && !isSearchingAI && !searchTerm && (
-                <Alert variant="default" className="bg-primary/5 border-primary/20">
-                    <Info className="h-5 w-5 text-primary" />
-                    <AlertTitle className="text-primary font-headline">¿Qué quieres saber?</AlertTitle>
-                    <AlertDescription className="text-primary/80">
-                    Usa el buscador para preguntar a HematoBot sobre cualquier tema de hematología. Por ejemplo: "¿Qué es la anemia?" o "Explícame la hematopoyesis".
-                    </AlertDescription>
-                </Alert>
-            )}
-            <Card className="mt-8">
-              <CardHeader className="pb-3 pt-4">
-                <CardTitle className="text-xl font-headline text-primary/80 flex items-center">
-                  <History className="mr-2 h-5 w-5" /> Historial de Búsqueda
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="pb-4">
-                 {searchHistory.length > 0 ? (
-                    <ul className="space-y-1">
-                      {searchHistory.map((item, index) => (
-                        <li key={index}>
-                          <Button
-                            variant="link"
-                            className="p-0 h-auto text-sm text-accent hover:text-accent/80"
-                            onClick={() => {
-                              setSearchTerm(item);
-                              handleSearch(item);
-                            }}
-                          >
-                            {item}
-                          </Button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-sm text-muted-foreground italic">
-                      Tus búsquedas recientes aparecerán aquí.
-                    </p>
-                  )}
-              </CardContent>
-            </Card>
+            </div>
           </PageContainer>
         );
 
