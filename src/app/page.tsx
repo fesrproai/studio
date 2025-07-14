@@ -867,13 +867,6 @@ export default function HomeApp() {
                     </div>
                   </Button>
                 </div>
-                 <AIImage 
-                  className="rounded-lg shadow-md mt-8 mx-auto" 
-                  alt="Laboratorio de Hematología" 
-                  dataAiHint="hematology laboratory" 
-                  width={800} 
-                  height={300} 
-                />
                  <TipOfTheDay />
                  <Card className="mt-6">
                     <CardHeader className="pb-3 pt-4">
