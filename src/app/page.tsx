@@ -79,20 +79,11 @@ interface CurrentPageDetail {
   data?: any;
 }
 
-interface RecentVisit {
-  page: PageName;
-  title: string;
-  detailId?: string; 
-  timestamp: number;
-}
-
 interface ChatMessage {
   role: 'user' | 'model';
   content: string;
 }
 
-
-const MAX_RECENT_VISITS = 5;
 
 const navItems = [
   { id: "inicio", label: "Inicio", icon: Home },
@@ -436,39 +427,11 @@ export default function HomeApp() {
   const [isTutorThinking, setIsTutorThinking] = useState(false);
   const chatContainerRef = React.useRef<HTMLDivElement>(null);
 
-  // Recent Visits State
-  const [recentVisits, setRecentVisits] = useState<RecentVisit[]>([]);
-
   useEffect(() => {
     // Initialize and shuffle data on client mount
     setShuffledFlashcards(shuffleArray(glossaryTermsData));
     setShuffledFrotisCells(shuffleArray(frotisCellsData));
     setQuizQuestions(shuffleArray(quizQuestionsData));
-
-
-    // Load recent visits from localStorage
-    try {
-      const storedVisits = localStorage.getItem('hematogo-recent-visits');
-      if (storedVisits) {
-        setRecentVisits(JSON.parse(storedVisits));
-      }
-    } catch (error) {
-      console.error("Failed to parse from localStorage", error);
-    }
-  }, []);
-
-  const addRecentVisit = useCallback((page: PageName, title: string, detailId?: string) => {
-    setRecentVisits(prev => {
-      const newVisit = { page, title, detailId, timestamp: Date.now() };
-      let filtered = prev.filter(v => !(v.page === page && v.detailId === detailId));
-      const updatedVisits = [newVisit, ...filtered].slice(0, MAX_RECENT_VISITS);
-      try {
-        localStorage.setItem('hematogo-recent-visits', JSON.stringify(updatedVisits));
-      } catch (error) {
-        console.error("Failed to save to localStorage", error);
-      }
-      return updatedVisits;
-    });
   }, []);
 
   const handleShuffleFlashcards = useCallback(() => {
@@ -770,9 +733,6 @@ export default function HomeApp() {
     setCurrentPage(page);
     setCurrentPageDetail(detail);
 
-    const title = getPageTitle(page, detail);
-    addRecentVisit(page, title, detail?.id);
-
     if (page === "flashcards") {
        handleShuffleFlashcards(); 
        handleRestartQuiz();
@@ -791,7 +751,7 @@ export default function HomeApp() {
         mobileSidebarTrigger.click();
       }
     }
-  }, [getPageTitle, addRecentVisit, handleShuffleFlashcards, handleShuffleFrotisCells, handleRestartQuiz]);
+  }, [handleShuffleFlashcards, handleShuffleFrotisCells, handleRestartQuiz]);
 
   const filteredGlossaryTerms = useMemo(() => {
     if (!glossarySearchTerm.trim()) {
@@ -866,34 +826,6 @@ export default function HomeApp() {
                   </Button>
                 </div>
                  <TipOfTheDay />
-                 <Card className="mt-6">
-                    <CardHeader className="pb-3 pt-4">
-                        <CardTitle className="text-xl font-headline text-primary/80 flex items-center">
-                        <History className="mr-2 h-5 w-5" /> Visitados Recientemente
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="pb-4">
-                        {recentVisits.length > 0 ? (
-                          <ul className="space-y-2">
-                            {recentVisits.map((visit) => (
-                              <li key={visit.timestamp}>
-                                <Button 
-                                  variant="link" 
-                                  className="p-0 h-auto text-base text-accent hover:text-accent/80"
-                                  onClick={() => navigateTo(visit.page, visit.detailId ? {id: visit.detailId} : null)}
-                                >
-                                  {visit.title}
-                                </Button>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <p className="text-sm text-muted-foreground italic">
-                            Aún no has visitado ninguna sección. ¡Explora la app!
-                          </p>
-                        )}
-                    </CardContent>
-                </Card>
               </CardContent>
             </Card>
           </PageContainer>
