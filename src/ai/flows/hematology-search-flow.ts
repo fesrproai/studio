@@ -12,12 +12,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const HematologySearchInputSchema = z.object({
-  query: z.string().describe('The user\'s search query related to hematology.'),
+  query: z.string().describe('The user\'s search query or question related to hematology.'),
 });
 export type HematologySearchInput = z.infer<typeof HematologySearchInputSchema>;
 
 const HematologySearchOutputSchema = z.object({
-  response: z.string().describe('The AI-generated answer to the hematology query.'),
+  response: z.string().describe('A concise, AI-generated answer to the hematology query, formatted in markdown.'),
 });
 export type HematologySearchOutput = z.infer<typeof HematologySearchOutputSchema>;
 
@@ -30,12 +30,12 @@ const searchPrompt = ai.definePrompt({
   input: {schema: HematologySearchInputSchema},
   output: {schema: HematologySearchOutputSchema},
   prompt: `You are HematoBot, an expert AI assistant for the HematoGO application, an interactive guide to clinical hematology.
-The user is searching for information related to: "{{query}}".
+The user is asking a question or searching for information. Your task is to provide a helpful, concise, and informative answer based on their query, drawing from general hematology knowledge.
 
-Please provide a helpful, concise, and informative answer based on this query, drawing from general hematology knowledge.
-If appropriate, you can mention that the HematoGO app contains detailed thematic sections (covering topics like bioseguridad, hemograma, hematopoyesis, toma de muestras, etc.) and a glossary of terms where they might find more specific information.
-Keep your response structured in a few paragraphs for readability. Do not use markdown for lists, just plain text paragraphs.
-Focus on being informative and guiding the user.
+User's query: "{{query}}".
+
+Structure your response in clear, easy-to-read markdown. Use paragraphs, bullet points, or bold text as needed.
+Focus on being an expert guide. Your answer should be direct and to the point.
 Answer in Spanish.`,
 });
 
@@ -48,7 +48,7 @@ const hematologySearchFlow = ai.defineFlow(
   async (input) => {
     const {output} = await searchPrompt(input);
     if (!output) {
-      return { response: "Lo siento, no pude generar una respuesta en este momento." };
+      return { response: "Lo siento, no pude generar una respuesta en este momento. Por favor, intenta reformular tu pregunta." };
     }
     return output;
   }

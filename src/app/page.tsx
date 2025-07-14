@@ -14,6 +14,9 @@ import {
   SidebarFooter,
   SidebarInset,
   SidebarTrigger,
+  SidebarInput,
+  SidebarGroup,
+  SidebarGroupLabel
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { ThemeToggleButton } from '@/components/hematogo/theme-toggle-button';
@@ -22,7 +25,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import Image from 'next/image';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
@@ -45,7 +47,7 @@ import ReactMarkdown from 'react-markdown';
 
 
 import { 
-  Home, BookOpenText, BookMarked, MessageCircle, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles
+  Home, BookOpenText, BookMarked, MessageCircle, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles, Search
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -377,6 +379,12 @@ export default function HomeApp() {
 
   // Glossary search state
   const [glossarySearchTerm, setGlossarySearchTerm] = useState("");
+  
+  // AI Search state
+  const [aiSearchQuery, setAiSearchQuery] = useState("");
+  const [aiSearchResult, setAiSearchResult] = useState<string | null>(null);
+  const [isAiSearching, setIsAiSearching] = useState(false);
+
 
   // Phlebotomy simulator state
   const [currentPhlebotomyStep, setCurrentPhlebotomyStep] = useState(0);
@@ -766,6 +774,26 @@ export default function HomeApp() {
       .sort((a,b) => a.term.localeCompare(b.term));
   }, [glossarySearchTerm]);
   
+    const handleAiSearch = useCallback(async () => {
+    if (!aiSearchQuery.trim()) return;
+    setIsAiSearching(true);
+    setAiSearchResult(null);
+    try {
+      const result = await hematologySearch({ query: aiSearchQuery });
+      setAiSearchResult(result.response);
+    } catch (error) {
+      console.error("AI search error:", error);
+      setAiSearchResult("Hubo un error al realizar la búsqueda. Por favor, intenta de nuevo.");
+      toast({
+        variant: "destructive",
+        title: "Error de Búsqueda IA",
+        description: "No se pudo conectar con el asistente de IA.",
+      });
+    } finally {
+      setIsAiSearching(false);
+    }
+  }, [aiSearchQuery, toast]);
+
   const renderContent = () => {
     switch (currentPage) {
       case "inicio":
@@ -1845,6 +1873,41 @@ export default function HomeApp() {
             <AppLogo />
           </SidebarHeader>
           <SidebarContent>
+            <SidebarGroup>
+                <SidebarGroupLabel>Búsqueda IA</SidebarGroupLabel>
+                <div className="relative">
+                 <SidebarInput 
+                    placeholder="Pregúntale a HematoBot..."
+                    value={aiSearchQuery}
+                    onChange={(e) => setAiSearchQuery(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleAiSearch()}
+                  />
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7"
+                    onClick={handleAiSearch}
+                    disabled={isAiSearching}
+                  >
+                   {isAiSearching ? <Sparkles className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+                  </Button>
+                </div>
+                 {aiSearchResult && !isAiSearching && (
+                  <Card className="mt-2 text-sm max-h-48 overflow-y-auto">
+                    <CardContent className="p-2">
+                       <ReactMarkdown
+                          className="prose prose-sm dark:prose-invert"
+                          components={{
+                            p: ({node, ...props}) => <p className="mb-2 last:mb-0" {...props} />,
+                            strong: ({node, ...props}) => <strong className="font-bold" {...props} />,
+                            ul: ({node, ...props}) => <ul className="list-disc list-inside text-xs" {...props} />,
+                            ol: ({node, ...props}) => <ol className="list-decimal list-inside text-xs" {...props} />,
+                          }}
+                        >{aiSearchResult}</ReactMarkdown>
+                    </CardContent>
+                  </Card>
+                )}
+            </SidebarGroup>
             <SidebarMenu>
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.id}>
