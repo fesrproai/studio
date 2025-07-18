@@ -8,91 +8,107 @@ body {
 
 @layer base {
   :root {
-    --background: 210 20% 98%; /* Very light cool gray */
-    --foreground: 210 10% 23%; /* Dark desaturated blue for text */
+    --background: 0 0% 96%; /* Light Gray (#F5F5F5) - slightly lighter than E0E0E0 for better contrast */
+    --foreground: 0 0% 15%; /* Dark Gray for text */
+    
     --card: 0 0% 100%; /* White */
-    --card-foreground: 210 10% 23%;
+    --card-foreground: 0 0% 15%;
+    
     --popover: 0 0% 100%;
-    --popover-foreground: 210 10% 23%;
-    --primary: 0 72% 51%; /* Vibrant Red #D43C3C */
+    --popover-foreground: 0 0% 15%;
+    
+    --primary: 345 80% 32%; /* Deep Burgundy (#800020) - adjusted for vibrancy */
     --primary-foreground: 0 0% 98%; /* White text on primary */
-    --secondary: 210 15% 90%; /* Light gray */
-    --secondary-foreground: 210 10% 23%;
-    --muted: 210 15% 90%;
-    --muted-foreground: 210 10% 45%; /* Slightly darker muted text */
-    --accent: 180 60% 45%; /* Teal #33A6A6 */
-    --accent-foreground: 0 0% 100%; /* White text on accent */
+    
+    --secondary: 0 0% 90%; /* Light Gray (#E6E6E6) */
+    --secondary-foreground: 0 0% 10%;
+    
+    --muted: 0 0% 92%; /* Slightly darker muted gray */
+    --muted-foreground: 0 0% 40%;
+    
+    --accent: 340 59% 64%; /* Pale Rose (#D87093) */
+    --accent-foreground: 0 0% 10%; /* Dark text on accent */
+    
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 210 10% 85%; /* Light gray border */
-    --input: 210 10% 85%;
-    --ring: 0 72% 51%; /* Primary color for rings */
     
-    --chart-1: 0 72% 51%; /* Primary Red */
-    --chart-2: 180 60% 45%; /* Accent Teal */
-    --chart-3: 0 72% 35%; /* Darker Red */
-    --chart-4: 180 60% 30%; /* Darker Teal */
-    --chart-5: 210 10% 50%; /* Medium Gray */
+    --border: 0 0% 88%; /* Light Gray (#E0E0E0) */
+    --input: 0 0% 88%;
+    --ring: 345 80% 40%; /* Brighter burgundy for rings */
+    
+    --chart-1: 345 80% 32%; /* Primary Burgundy */
+    --chart-2: 340 59% 64%; /* Accent Rose */
+    --chart-3: 345 60% 45%; /* Lighter Burgundy */
+    --chart-4: 340 40% 70%; /* Lighter Rose */
+    --chart-5: 0 0% 50%; /* Medium Gray */
     --radius: 0.5rem;
 
     /* Sidebar Light Theme */
-    --sidebar-background: 210 15% 94%; /* Slightly darker light gray */
-    --sidebar-foreground: 0 72% 35%; /* Darker primary red for text */
-    --sidebar-primary: 0 72% 51%; /* Primary red */
+    --sidebar-background: 0 0% 92%; /* Sidebar Gray */
+    --sidebar-foreground: 345 80% 25%; /* Darker Burgundy text */
+    --sidebar-primary: 345 80% 32%; /* Primary Burgundy */
     --sidebar-primary-foreground: 0 0% 98%; /* White text */
-    --sidebar-accent: 180 60% 40%; /* Slightly darker teal for hover */
-    --sidebar-accent-foreground: 0 0% 98%; /* White text */
-    --sidebar-border: 210 10% 80%;
-    --sidebar-ring: 0 72% 51%;
+    --sidebar-accent: 340 59% 64%; /* Pale Rose for hover */
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 85%;
+    --sidebar-ring: 345 80% 40%;
   }
 
   .dark {
-    --background: 220 15% 10%; /* Very dark blue-gray */
+    --background: 240 5% 12%; /* Very dark blue-gray */
     --foreground: 0 0% 95%; /* Light gray text */
-    --card: 220 15% 13%; /* Slightly lighter than background */
+    
+    --card: 240 5% 16%; /* Slightly lighter than background */
     --card-foreground: 0 0% 95%;
-    --popover: 220 15% 13%;
+    
+    --popover: 240 5% 16%;
     --popover-foreground: 0 0% 95%;
-    --primary: 0 80% 65%; /* Lighter, vibrant red #E65A5A */
-    --primary-foreground: 0 0% 98%; /* White text on dark primary */
-    --secondary: 220 15% 20%;
+    
+    --primary: 345 70% 55%; /* Lighter, vibrant burgundy for dark mode */
+    --primary-foreground: 0 0% 98%; 
+    
+    --secondary: 240 5% 22%;
     --secondary-foreground: 0 0% 95%;
-    --muted: 220 15% 20%;
-    --muted-foreground: 0 0% 60%;
-    --accent: 180 50% 60%; /* Lighter teal #66BDBD */
-    --accent-foreground: 220 15% 10%; /* Dark text on light teal accent */
-    --destructive: 0 62.8% 30.6%;
+    
+    --muted: 240 5% 22%;
+    --muted-foreground: 0 0% 65%;
+    
+    --accent: 340 60% 70%; /* Brighter Pale Rose for dark mode */
+    --accent-foreground: 0 0% 10%;
+    
+    --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 15% 25%;
-    --input: 220 15% 25%;
-    --ring: 0 80% 65%; /* Match dark primary */
+    
+    --border: 240 5% 25%;
+    --input: 240 5% 25%;
+    --ring: 345 70% 55%;
 
-    --chart-1: 0 80% 65%; /* Primary Red - Dark */
-    --chart-2: 180 50% 60%; /* Accent Teal - Dark */
-    --chart-3: 0 80% 45%; /* Darker Red - Dark */
-    --chart-4: 180 50% 40%; /* Darker Teal - Dark */
-    --chart-5: 210 10% 70%; /* Lighter Gray - Dark */
+    --chart-1: 345 70% 55%;
+    --chart-2: 340 60% 70%;
+    --chart-3: 345 70% 40%;
+    --chart-4: 340 60% 55%;
+    --chart-5: 0 0% 70%;
 
     /* Sidebar Dark Theme */
-    --sidebar-background: 220 15% 8%; /* Darker than main dark bg */
-    --sidebar-foreground: 0 0% 90%; /* Light gray text */
-    --sidebar-primary: 0 80% 65%; /* Match dark primary */
-    --sidebar-primary-foreground: 0 0% 98%; /* White text */
-    --sidebar-accent: 180 50% 55%; /* Slightly darker teal for hover */
-    --sidebar-accent-foreground: 0 0% 98%; /* White text */
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 0 80% 65%;
+    --sidebar-background: 240 5% 10%; /* Darker than main dark bg */
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 345 70% 55%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 340 60% 70%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 240 5% 20%;
+    --sidebar-ring: 345 70% 55%;
   }
 }
 
 @layer base {
   html {
-    font-size: 16px; /* Default base for rem calculations, Tailwind scales based on this */
+    font-size: 16px; 
   }
   html.font-size-sm {
     font-size: 14px;
   }
-  html.font-size-base { /* Explicitly defining for clarity, matches default */
+  html.font-size-base { 
     font-size: 16px;
   }
   html.font-size-lg {
@@ -105,7 +121,7 @@ body {
   body {
     @apply bg-background text-foreground font-body;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3, h4, h5, h6, .font-headline {
     @apply font-headline;
   }
 }

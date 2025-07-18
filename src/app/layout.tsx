@@ -11,7 +11,7 @@ const isProd = process.env.NODE_ENV === 'production';
 export const metadata: Metadata = {
   title: 'HematoGO: Guía de Hematología',
   description: 'Guía interactiva para el estudio de la Hematología Clínica',
-  ...(isProd && { manifest: '/manifest.json' })
+  ...(isProd && { manifest: '/manifest.webmanifest' })
 };
 
 export default function RootLayout({
@@ -24,8 +24,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Belleza&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Belleza&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">

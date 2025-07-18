@@ -133,10 +133,10 @@ const thematicIcons: { [key: string]: React.ElementType } = {
 function AppLogo() {
   return (
     <div className="flex items-center gap-2 px-2 py-3">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-10 w-10">
-        <path fill="#B00020" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-10 w-10 text-primary">
+        <path fill="currentColor" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
         <circle cx="32" cy="33" r="12" fill="#FFFFFF"/>
-        <circle cx="32" cy="33" r="7" fill="#4A4A4A" fillOpacity="0.3"/>
+        <circle cx="32" cy="33" r="7" fill="hsl(var(--primary) / 0.3)"/>
       </svg>
       <div className="flex flex-col">
         <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
@@ -283,22 +283,23 @@ const ErythrocyteIndicesCalculator = () => {
   
   const getInterpretation = (value: number | null, type: 'vcm' | 'hcm' | 'chcm') => {
     if (value === null) return '';
+    let className = 'text-green-600 dark:text-green-400';
+    let text = '';
+    
     if (type === 'vcm') {
-      if (value < 80) return <span className="text-red-500">Microcítico</span>;
-      if (value > 100) return <span className="text-yellow-600">Macrocítico</span>;
-      return <span className="text-green-600">Normocítico</span>;
+      if (value < 80) { className = 'text-red-600 dark:text-red-400'; text = 'Microcítico'; }
+      else if (value > 100) { className = 'text-yellow-600 dark:text-yellow-400'; text = 'Macrocítico'; }
+      else { text = 'Normocítico'; }
+    } else if (type === 'hcm') {
+      if (value < 27) { className = 'text-red-600 dark:text-red-400'; text = 'Hipocrómico'; }
+      else if (value > 33) { className = 'text-yellow-600 dark:text-yellow-400'; text = 'Hipercrómico'; }
+      else { text = 'Normocrómico'; }
+    } else if (type === 'chcm') {
+      if (value < 32) { className = 'text-red-600 dark:text-red-400'; text = 'Hipocrómico'; }
+      else if (value > 36) { className = 'text-yellow-600 dark:text-yellow-400'; text = 'Hipercrómico'; }
+      else { text = 'Normocrómico'; }
     }
-    if (type === 'hcm') {
-       if (value < 27) return <span className="text-red-500">Hipocrómico</span>;
-       if (value > 33) return <span className="text-yellow-600">Hipercrómico</span>;
-       return <span className="text-green-600">Normocrómico</span>;
-    }
-    if (type === 'chcm') {
-      if (value < 32) return <span className="text-red-500">Hipocrómico</span>;
-      if (value > 36) return <span className="text-yellow-600">Hipercrómico</span>;
-      return <span className="text-green-600">Normocrómico</span>;
-    }
-    return '';
+    return <span className={className}>{text}</span>;
   };
 
 
@@ -905,7 +906,7 @@ export default function HomeApp() {
                         <Icon className="h-8 w-8" />
                        </div>
                        <div>
-                        <CardTitle className="text-xl font-headline">{section.emoji} {section.title}</CardTitle>
+                        <CardTitle className="text-xl font-headline">{section.title}</CardTitle>
                        </div>
                     </CardHeader>
                     <CardContent>
@@ -958,16 +959,16 @@ export default function HomeApp() {
                       <CardTitle className="text-xl font-headline text-primary">{term.term}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p dangerouslySetInnerHTML={{ __html: term.definition }} className="text-base leading-relaxed" />
+                      <div className="prose dark:prose-invert max-w-none text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: term.definition }} />
                     </CardContent>
                   </Card>
                 ))}
               </div>
             ) : (
-              <Alert variant="default" className="bg-destructive/10 border-destructive/30">
-                <FileQuestion className="h-5 w-5 text-destructive" />
-                <AlertTitle className="font-headline text-destructive">No se encontraron términos</AlertTitle>
-                <AlertDescription className="text-destructive/90">
+              <Alert variant="destructive">
+                <FileQuestion className="h-5 w-5" />
+                <AlertTitle className="font-headline">No se encontraron términos</AlertTitle>
+                <AlertDescription>
                   No hay términos que coincidan con "{glossarySearchTerm}". Intenta con otra palabra o revisa el listado completo.
                 </AlertDescription>
               </Alert>
@@ -1003,7 +1004,7 @@ export default function HomeApp() {
                         aria-live="polite"
                       >
                         {isFlashcardFlipped ? (
-                          <p className="text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: currentFlashcard.definition }} />
+                          <div className="prose dark:prose-invert text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: currentFlashcard.definition }} />
                         ) : (
                           <h2 className="text-3xl font-bold text-center">{currentFlashcard.term}</h2>
                         )}
@@ -1241,7 +1242,7 @@ export default function HomeApp() {
                                 <td className="p-2">{res.parameter}</td>
                                 <td className={`p-2 font-medium ${res.status !== 'Normal' ? 'text-destructive' : ''}`}>{res.value}</td>
                                 <td className="p-2 text-muted-foreground">{res.ref}</td>
-                                <td className={`p-2 ${res.status === 'Bajo' || res.status === 'Low' ? 'text-red-500' : res.status === 'Alto' || res.status === 'High' ? 'text-yellow-600' : 'text-green-600'}`}>{res.status}</td>
+                                <td className={`p-2 font-bold ${res.status === 'Bajo' || res.status === 'Low' ? 'text-red-500' : res.status === 'Alto' || res.status === 'High' ? 'text-yellow-600' : 'text-green-600'}`}>{res.status}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -1528,7 +1529,7 @@ export default function HomeApp() {
                                     <td className="p-2">{res.parameter}</td>
                                     <td className={`p-2 font-medium ${res.status !== 'Normal' ? 'text-destructive' : ''}`}>{res.value}</td>
                                     <td className="p-2 text-muted-foreground">{res.ref}</td>
-                                    <td className={`p-2 ${res.status === 'Bajo' ? 'text-red-500' : res.status === 'Alto' ? 'text-yellow-600' : 'text-green-600'}`}>{res.status}</td>
+                                    <td className={`p-2 font-bold ${res.status === 'Bajo' ? 'text-red-500' : res.status === 'Alto' ? 'text-yellow-600' : 'text-green-600'}`}>{res.status}</td>
                                 </tr>
                                 ))}
                             </tbody>
@@ -2018,10 +2019,10 @@ export default function HomeApp() {
           <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 md:hidden no-print sidebar-header-mobile">
             <SidebarTrigger className="sm:hidden" />
             <div className="flex items-center gap-2">
-               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-6 w-6">
-                <path fill="#B00020" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-6 w-6 text-primary">
+                <path fill="currentColor" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
                 <circle cx="32" cy="33" r="12" fill="#FFFFFF"/>
-                <circle cx="32" cy="33" r="7" fill="#4A4A4A" fillOpacity="0.3"/>
+                <circle cx="32" cy="33" r="7" fill="hsl(var(--primary) / 0.3)"/>
               </svg>
               <h1 className="text-lg font-bold font-headline text-primary">HematoGO</h1>
             </div>
