@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
@@ -47,14 +46,14 @@ import ReactMarkdown from 'react-markdown';
 
 
 import { 
-  Home, BookOpenText, BookMarked, MessageCircle, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles, Search
+  Home, BookOpenText, BookMarked, MessageCircle, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles, Search, BookHeart
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
 import { glossaryTermsData, type GlossaryTerm } from '@/content/glossary-terms';
 import { quizQuestionsData, type QuizQuestion } from '@/content/quiz-questions';
+import { clinicalCasesData, type ClinicalCase } from '@/content/clinical-cases';
 import { hematologySearch } from '@/ai/flows/hematology-search-flow';
-import { generateClinicalCase, type GenerateClinicalCaseOutput } from '@/ai/flows/case-generator-flow';
 import { askTutor } from '@/ai/flows/tutor-flow';
 
 type PageName = 
@@ -64,7 +63,8 @@ type PageName =
   | "glosario"
   | "flashcards"
   | "tutor"
-  | "generador-casos"
+  | "casos-clinicos"
+  | "detalle-caso"
   | "simuladores"
   | "simulador-toma-muestra"
   | "simulador-microhematocrito"
@@ -93,7 +93,7 @@ const navItems = [
   { id: "glosario", label: "Glosario", icon: BookMarked },
   { id: "flashcards", label: "Flashcards & Quiz", icon: FileQuestion },
   { id: "tutor", label: "Tutor IA", icon: MessageCircle },
-  { id: "generador-casos", label: "Generador de Casos", icon: WandSparkles },
+  { id: "casos-clinicos", label: "Casos Clínicos", icon: BookHeart },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
   { id: "calculos", label: "Cálculos", icon: Calculator },
   { id: "recursos", label: "Recursos", icon: LinkIcon },
@@ -424,11 +424,6 @@ export default function HomeApp() {
   const [quizScore, setQuizScore] = useState(0);
   const [isQuizFinished, setIsQuizFinished] = useState(false);
 
-  // Case Generator State
-  const [caseTopic, setCaseTopic] = useState("");
-  const [generatedCase, setGeneratedCase] = useState<GenerateClinicalCaseOutput | null>(null);
-  const [isGeneratingCase, setIsGeneratingCase] = useState(false);
-
   // AI Tutor State
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const [tutorQuery, setTutorQuery] = useState("");
@@ -462,33 +457,6 @@ export default function HomeApp() {
   const handlePreviousFlashcard = () => {
     setCurrentFlashcardIndex((prev) => (prev - 1 + shuffledFlashcards.length) % shuffledFlashcards.length);
     setIsFlashcardFlipped(false);
-  };
-
-
-  const handleGenerateCase = async () => {
-    if (!caseTopic.trim()) {
-      toast({
-        variant: "destructive",
-        title: "Tema Requerido",
-        description: "Por favor, ingresa un tema para generar el caso clínico.",
-      });
-      return;
-    }
-    setIsGeneratingCase(true);
-    setGeneratedCase(null);
-    try {
-      const result = await generateClinicalCase({ topic: caseTopic });
-      setGeneratedCase(result);
-    } catch (error) {
-      console.error("AI case generation error:", error);
-      toast({
-        variant: "destructive",
-        title: "Error de Generación",
-        description: "No se pudo generar el caso clínico. Intenta con otro tema o más tarde.",
-      });
-    } finally {
-      setIsGeneratingCase(false);
-    }
   };
   
   const handleTutorSubmit = async () => {
@@ -724,6 +692,10 @@ export default function HomeApp() {
     if (page === "detalle-tema" && detail?.id) {
       const section = thematicSectionsData.find(s => s.id === detail.id);
       return section ? `${section.title}` : "Detalle de Tema";
+    }
+     if (page === "detalle-caso" && detail?.id) {
+      const clinicalCase = clinicalCasesData.find(c => c.id === detail.id);
+      return clinicalCase ? `Caso: ${clinicalCase.caseTitle}` : "Detalle de Caso";
     }
     if (page === "simulador-toma-muestra") return "Simulador: Toma de Muestra";
     if (page === "simulador-microhematocrito") return "Simulador: Microhematocrito";
@@ -1083,7 +1055,7 @@ export default function HomeApp() {
                     <span>Conversando con HematoBot</span>
                   </CardTitle>
                    <CardDescription>
-                    Hazle preguntas, pídele que defina términos con su herramienta de glosario, o solicita que genere un caso clínico.
+                    Hazle preguntas o pídele que defina términos con su herramienta de glosario.
                   </CardDescription>
                 </CardHeader>
                 <ScrollArea className="flex-grow p-4" ref={chatContainerRef}>
@@ -1095,7 +1067,7 @@ export default function HomeApp() {
                           <AlertDescription className="text-primary/80">
                             Puedes preguntarme algo como: <br/>
                             - "¿Qué es la anisocitosis?"<br/>
-                            - "Genera un caso clínico sobre anemia megaloblástica"
+                            - "¿Cuál es la función de los neutrófilos?"
                           </AlertDescription>
                       </Alert>
                     )}
@@ -1149,98 +1121,96 @@ export default function HomeApp() {
           </PageContainer>
         );
 
-      case "generador-casos":
+      case "casos-clinicos":
         return (
-          <PageContainer title="Generador de Casos Clínicos con IA">
-            <Card className="shadow-xl">
-              <CardHeader>
-                <CardTitle className="text-3xl font-headline text-primary flex items-center">
-                  <WandSparkles className="mr-3 h-8 w-8" /> Generador de Casos Clínicos
-                </CardTitle>
-                <CardDescription>
-                  Introduce un tema o diagnóstico hematológico y la IA generará un caso clínico completo para que practiques tus habilidades de interpretación.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="flex space-x-2">
-                  <Input 
-                    type="text" 
-                    placeholder="Ej: Anemia ferropénica, Leucemia mieloide aguda..." 
-                    value={caseTopic}
-                    onChange={(e) => setCaseTopic(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && handleGenerateCase()}
-                    className="flex-grow text-base"
-                    aria-label="Tema del caso clínico"
-                  />
-                  <Button onClick={handleGenerateCase} disabled={isGeneratingCase}>
-                    {isGeneratingCase ? <Sparkles className="mr-2 h-4 w-4 animate-spin" /> : <WandSparkles className="mr-2 h-4 w-4" />}
-                    {isGeneratingCase ? "Generando..." : "Generar Caso"}
-                  </Button>
-                </div>
-                {isGeneratingCase && (
-                  <div className="space-y-4 text-center py-10">
-                    <Sparkles className="mx-auto h-16 w-16 text-primary animate-pulse" />
-                    <p className="text-lg text-muted-foreground">Creando un caso clínico único para ti...</p>
-                    <p className="text-sm text-muted-foreground">(Esto puede tardar unos segundos)</p>
-                  </div>
-                )}
-                {generatedCase && !isGeneratingCase && (
-                  <div className="space-y-6 pt-4 border-t">
-                    <CardTitle className="text-2xl font-headline text-primary">{generatedCase.caseTitle}</CardTitle>
-                    
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-xl font-headline">Historia Clínica</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-base leading-relaxed whitespace-pre-line">{generatedCase.clinicalHistory}</p>
-                      </CardContent>
-                    </Card>
-
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-xl font-headline">Resultados del Hemograma</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="overflow-x-auto">
-                          <table className="w-full text-sm">
-                            <thead>
-                              <tr className="border-b">
-                                <th className="text-left p-2 font-medium">Parámetro</th>
-                                <th className="text-left p-2 font-medium">Valor</th>
-                                <th className="text-left p-2 font-medium">Referencia</th>
-                                <th className="text-left p-2 font-medium">Estado</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {generatedCase.hemogramResults.map(res => (
-                                <tr key={res.parameter} className="border-b last:border-b-0 hover:bg-muted/50">
-                                  <td className="p-2">{res.parameter}</td>
-                                  <td className={`p-2 font-medium ${res.status !== 'Normal' ? 'text-destructive' : ''}`}>{res.value}</td>
-                                  <td className="p-2 text-muted-foreground">{res.ref}</td>
-                                  <td className={`p-2 ${res.status === 'Bajo' || res.status === 'Low' ? 'text-red-500' : res.status === 'Alto' || res.status === 'High' ? 'text-yellow-600' : 'text-green-600'}`}>{res.status}</td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-xl font-headline">Interpretación Diagnóstica</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-base leading-relaxed whitespace-pre-line">{generatedCase.diagnosticInterpretation}</p>
-                      </CardContent>
-                    </Card>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+          <PageContainer title="Casos Clínicos de Estudio">
+             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {clinicalCasesData.map((clinicalCase) => (
+                  <Card 
+                    key={clinicalCase.id} 
+                    className="cursor-pointer transition-all duration-200 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:border-accent/30 flex flex-col"
+                    onClick={() => navigateTo("detalle-caso", { id: clinicalCase.id })}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => e.key === 'Enter' && navigateTo("detalle-caso", { id: clinicalCase.id })}
+                  >
+                    <CardHeader className="pb-2">
+                       <CardTitle className="text-xl font-headline text-primary">{clinicalCase.caseTitle}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                      <p className="text-sm text-muted-foreground line-clamp-3">
+                        {clinicalCase.clinicalHistory}
+                      </p>
+                    </CardContent>
+                     <CardFooter className="pt-2 pb-4">
+                        <Button variant="link" className="p-0 h-auto text-sm text-accent hover:text-accent/80" tabIndex={-1}>
+                            Ver caso completo <ChevronRight className="ml-1 h-4 w-4" />
+                        </Button>
+                    </CardFooter>
+                  </Card>
+                ))}
+            </div>
           </PageContainer>
         );
+
+      case "detalle-caso":
+        const clinicalCase = clinicalCasesData.find(c => c.id === currentPageDetail?.id);
+        if (clinicalCase) {
+          return (
+            <PageContainer title={`Caso: ${clinicalCase.caseTitle}`} onBack={() => navigateTo("casos-clinicos")} onPrint={() => window.print()}>
+               <div className="space-y-6">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-xl font-headline text-primary flex items-center gap-2"><History className="h-6 w-6"/> Historia Clínica</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-base leading-relaxed whitespace-pre-line">{clinicalCase.clinicalHistory}</p>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-xl font-headline text-primary flex items-center gap-2"><TestTube className="h-6 w-6"/> Resultados del Hemograma</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-sm">
+                          <thead>
+                            <tr className="border-b">
+                              <th className="text-left p-2 font-medium">Parámetro</th>
+                              <th className="text-left p-2 font-medium">Valor</th>
+                              <th className="text-left p-2 font-medium">Referencia</th>
+                              <th className="text-left p-2 font-medium">Estado</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {clinicalCase.hemogramResults.map(res => (
+                              <tr key={res.parameter} className="border-b last:border-b-0 hover:bg-muted/50">
+                                <td className="p-2">{res.parameter}</td>
+                                <td className={`p-2 font-medium ${res.status !== 'Normal' ? 'text-destructive' : ''}`}>{res.value}</td>
+                                <td className="p-2 text-muted-foreground">{res.ref}</td>
+                                <td className={`p-2 ${res.status === 'Bajo' || res.status === 'Low' ? 'text-red-500' : res.status === 'Alto' || res.status === 'High' ? 'text-yellow-600' : 'text-green-600'}`}>{res.status}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-xl font-headline text-primary flex items-center gap-2"><Lightbulb className="h-6 w-6"/> Interpretación Diagnóstica</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-base leading-relaxed whitespace-pre-line">{clinicalCase.diagnosticInterpretation}</p>
+                    </CardContent>
+                  </Card>
+                </div>
+            </PageContainer>
+          );
+        }
+        return <PageContainer title="Error"><p>Caso clínico no encontrado.</p></PageContainer>;
 
       case "simuladores":
         const simulators = [
@@ -1913,7 +1883,7 @@ export default function HomeApp() {
                 <SidebarMenuItem key={item.id}>
                   <SidebarMenuButton
                     onClick={() => navigateTo(item.id as PageName)}
-                    isActive={currentPage === item.id || (currentPage === "detalle-tema" && item.id === "contenido-temas") || (currentPage.startsWith("simulador") && item.id === "simuladores") || (currentPage.startsWith("calculo") && item.id === "calculos")}
+                    isActive={currentPage === item.id || (currentPage === "detalle-tema" && item.id === "contenido-temas") || (currentPage.startsWith("simulador") && item.id === "simuladores") || (currentPage.startsWith("calculo") && item.id === "calculos") || (currentPage === "detalle-caso" && item.id === "casos-clinicos")}
                     tooltip={item.label}
                     aria-label={item.label}
                   >

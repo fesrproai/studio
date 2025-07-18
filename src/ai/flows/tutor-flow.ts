@@ -10,7 +10,6 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {generateClinicalCase} from '@/ai/flows/case-generator-flow';
 import {glossaryTermsData} from '@/content/glossary-terms';
 import {z} from 'genkit';
 import type {Message} from 'genkit/model';
@@ -42,46 +41,14 @@ const lookUpGlossaryTerm = ai.defineTool(
   }
 );
 
-const generateCaseStudy = ai.defineTool(
-  {
-    name: 'generateCaseStudy',
-    description: 'Generates a clinical case study based on a given hematology topic. Use this when the user asks to create, generate, or make a clinical case.',
-    inputSchema: z.object({
-      topic: z.string().describe('The hematology topic for the case study, e.g., "iron deficiency anemia".'),
-    }),
-    outputSchema: z.any(), 
-  },
-  async (input) => {
-    console.log(`[Tool Call] Generating clinical case for: ${input.topic}`);
-    try {
-        const result = await generateClinicalCase({ topic: input.topic });
-        // Format the output as a string for the model to present.
-        let caseText = `**Título del Caso:** ${result.caseTitle}\n\n`;
-        caseText += `**Historia Clínica:**\n${result.clinicalHistory}\n\n`;
-        caseText += `**Resultados del Hemograma:**\n`;
-        result.hemogramResults.forEach(res => {
-            caseText += `- ${res.parameter}: ${res.value} (Ref: ${res.ref}) - ${res.status}\n`;
-        });
-        caseText += `\n**Interpretación Diagnóstica:**\n${result.diagnosticInterpretation}`;
-        
-        return caseText;
-    } catch (error) {
-        console.error("Error generating case study via tool:", error);
-        return "Hubo un error al generar el caso clínico. Por favor, intenta de nuevo.";
-    }
-  }
-);
-
-
 const tutorPrompt = ai.definePrompt({
   name: 'tutorPrompt',
-  tools: [lookUpGlossaryTerm, generateCaseStudy],
+  tools: [lookUpGlossaryTerm],
   system: `You are HematoBot, an expert AI tutor for the HematoGO application, an interactive guide to clinical hematology.
 Your tone is friendly, knowledgeable, and encouraging.
 You are having a conversation with a user, who is likely a medical student or professional.
-Use the tools provided to answer questions about glossary terms or to generate clinical case studies when requested.
+Use the tools provided to answer questions about glossary terms.
 If you use a tool, present the information to the user in a clear, readable format. Don't just output raw JSON. Explain the result.
-When generating a case, format it nicely with markdown for titles and lists.
 Answer in Spanish.
 Keep your answers concise and to the point.
 `,
