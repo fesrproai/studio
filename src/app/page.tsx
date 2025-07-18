@@ -30,7 +30,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast"
+import toast, { Toaster as HotToaster } from 'react-hot-toast';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Skeleton } from '@/components/ui/skeleton';
 import { SplashScreen } from '@/components/hematogo/splash-screen';
 import { TipOfTheDay } from '@/components/hematogo/tip-of-the-day';
 import { useFontSize } from '@/contexts/font-size-context';
@@ -46,7 +48,7 @@ import ReactMarkdown from 'react-markdown';
 
 
 import { 
-  Home, BookOpenText, BookMarked, MessageCircle, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles, Search, BookHeart
+  Home, BookOpenText, BookMarked, MessageCircle, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles, Search, BookHeart, Image as ImageIcon
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -54,6 +56,7 @@ import { glossaryTermsData, type GlossaryTerm } from '@/content/glossary-terms';
 import { quizQuestionsData, type QuizQuestion } from '@/content/quiz-questions';
 import { clinicalCasesData, type ClinicalCase, type CaseQuestion } from '@/content/clinical-cases';
 import { hematologySearch } from '@/ai/flows/hematology-search-flow';
+import { generateImage } from '@/ai/flows/image-generator-flow';
 import { askTutor } from '@/ai/flows/tutor-flow';
 
 type PageName = 
@@ -74,6 +77,7 @@ type PageName =
   | "calculo-diferencial"
   | "calculo-indices"
   | "recursos"
+  | "banco-imagenes"
   | "ajustes";
 
 interface CurrentPageDetail {
@@ -101,7 +105,7 @@ const navItems = [
   { id: "casos-clinicos", label: "Casos Clínicos", icon: BookHeart },
   { id: "simuladores", label: "Simuladores", icon: FlaskConical },
   { id: "calculos", label: "Cálculos", icon: Calculator },
-  { id: "recursos", label: "Recursos", icon: LinkIcon },
+  { id: "banco-imagenes", label: "Banco de Imágenes IA", icon: ImageIcon },
   { id: "ajustes", label: "Ajustes", icon: Settings },
 ];
 
@@ -139,11 +143,7 @@ function AppLogo() {
         fill="currentColor"
         className="h-9 w-9 text-primary"
       >
-        <path
-          fillRule="evenodd"
-          d="M12.963 2.286a.75.75 0 00-1.071 0 26.226 26.226 0 00-5.858 6.854 27.838 27.838 0 00-3.32 9.426C2.25 21.015 4.885 24 8.25 24h7.5c3.365 0 6-2.985 5.513-5.434a27.838 27.838 0 00-3.32-9.426 26.226 26.226 0 00-5.858-6.854z"
-          clipRule="evenodd"
-        />
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-1.13-1.24-1.86-2.81-2.11-4.49H16v-2h-5.01c.25-1.68.98-3.25 2.11-4.49.24-.27.39-.62.39-1.01C13.5 2.67 12.83 2 12 2z" />
       </svg>
       <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
     </div>
@@ -394,6 +394,11 @@ export default function HomeApp() {
   const [aiSearchQuery, setAiSearchQuery] = useState("");
   const [aiSearchResult, setAiSearchResult] = useState<string | null>(null);
   const [isAiSearching, setIsAiSearching] = useState(false);
+
+  // AI Image Bank state
+  const [imageBankPrompt, setImageBankPrompt] = useState("");
+  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
+  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
 
 
   // Phlebotomy simulator state
@@ -825,6 +830,26 @@ export default function HomeApp() {
       setIsAiSearching(false);
     }
   }, [aiSearchQuery, toast]);
+  
+  const handleImageGeneration = async () => {
+    if (!imageBankPrompt.trim() || isGeneratingImage) return;
+
+    setIsGeneratingImage(true);
+    setGeneratedImageUrl(null);
+    const toastId = toast.loading('Generando imagen... por favor espera.');
+
+    try {
+      const result = await generateImage({ prompt: imageBankPrompt });
+      setGeneratedImageUrl(result.imageUri);
+      toast.success('¡Imagen generada con éxito!', { id: toastId });
+    } catch (error) {
+      console.error("AI image generation error:", error);
+      toast.error('Error al generar la imagen. Intenta de nuevo.', { id: toastId });
+    } finally {
+      setIsGeneratingImage(false);
+    }
+  };
+
 
   const renderContent = () => {
     switch (currentPage) {
@@ -834,7 +859,7 @@ export default function HomeApp() {
             <Card className="shadow-xl">
               <CardHeader>
                 <CardTitle className="text-4xl font-headline text-primary">HematoGO</CardTitle>
-                <CardDescription className="text-lg">Guía interactiva para el estudio de la Hematología Clínica</CardDescription>
+                <CardDescription className="text-lg">Tu compañero de estudio para la Hematología Clínica</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <p className="text-lg leading-relaxed">
@@ -1748,53 +1773,54 @@ export default function HomeApp() {
             <ErythrocyteIndicesCalculator />
           </PageContainer>
         );
-      case "recursos":
+      case "banco-imagenes":
         return (
-          <PageContainer title="Recursos Externos">
+          <PageContainer title="Banco de Imágenes IA">
             <Card className="shadow-lg">
               <CardHeader>
                 <CardTitle className="text-3xl font-bold text-primary flex items-center">
-                   <LinkIcon className="text-4xl mr-3" /> Sitios Web y Atlas Recomendados
+                  <ImageIcon className="text-4xl mr-3" /> Generador de Imágenes Hematológicas
                 </CardTitle>
                 <CardDescription>
-                  Una colección de enlaces útiles para expandir tu conocimiento en hematología.
+                  Escribe un concepto hematológico y la IA generará una imagen fotorrealista.
+                  Prueba con "esquistocitos", "neutrófilo hipersegmentado" o "médula ósea con fibrosis".
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="p-4 border rounded-lg hover:shadow-md transition-shadow hover:border-accent/50">
-                  <h4 className="font-semibold text-lg text-primary mb-1">Atlas de Histología (University of Michigan)</h4>
-                  <p className="text-sm text-muted-foreground mb-2">Excelente recurso visual para morfología celular, incluyendo frotis sanguíneos.</p>
-                  <Button asChild variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
-                    <a href="https://histologyguide.com/" target="_blank" rel="noopener noreferrer">
-                      Visitar Atlas de Histología <ExternalLink className="inline h-4 w-4 ml-1" />
-                    </a>
+                <div className="flex w-full items-center space-x-2">
+                  <Input
+                    id="image-prompt"
+                    type="text"
+                    value={imageBankPrompt}
+                    onChange={(e) => setImageBankPrompt(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleImageGeneration()}
+                    placeholder="Describe la imagen a generar..."
+                    className="text-base"
+                    disabled={isGeneratingImage}
+                  />
+                  <Button onClick={handleImageGeneration} disabled={isGeneratingImage || !imageBankPrompt.trim()}>
+                    {isGeneratingImage ? <Sparkles className="mr-2 h-4 w-4 animate-spin" /> : <WandSparkles className="mr-2 h-4 w-4" />}
+                    Generar
                   </Button>
                 </div>
-                <div className="p-4 border rounded-lg hover:shadow-md transition-shadow hover:border-accent/50">
-                  <h4 className="font-semibold text-lg text-primary mb-1">BloodLine Image Atlas (ASH)</h4>
-                  <p className="text-sm text-muted-foreground mb-2">Completo atlas de imágenes de la Sociedad Americana de Hematología (ASH).</p>
-                   <Button asChild variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
-                    <a href="https://imagebank.hematology.org/" target="_blank" rel="noopener noreferrer">
-                      Visitar BloodLine (ASH) <ExternalLink className="inline h-4 w-4 ml-1" />
-                    </a>
-                  </Button>
+                
+                <div className="w-full aspect-video bg-muted/50 rounded-lg flex items-center justify-center border-2 border-dashed">
+                  {isGeneratingImage && (
+                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                       <Skeleton className="h-[250px] w-[450px] rounded-lg" />
+                       <p>Generando imagen, esto puede tardar un momento...</p>
+                    </div>
+                  )}
+                  {!isGeneratingImage && generatedImageUrl && (
+                    <img src={generatedImageUrl} alt={imageBankPrompt} className="max-h-full max-w-full object-contain rounded-md" />
+                  )}
+                   {!isGeneratingImage && !generatedImageUrl && (
+                    <div className="text-center text-muted-foreground">
+                      <ImageIcon className="mx-auto h-12 w-12 mb-2" />
+                      <p>La imagen generada aparecerá aquí.</p>
+                    </div>
+                  )}
                 </div>
-                 <div className="p-4 border rounded-lg hover:shadow-md transition-shadow hover:border-accent/50">
-                  <h4 className="font-semibold text-lg text-primary mb-1">Hematology.org (ASH)</h4>
-                  <p className="text-sm text-muted-foreground mb-2">Sitio principal de la Sociedad Americana de Hematología, con guías, noticias y recursos educativos.</p>
-                   <Button asChild variant="link" className="p-0 h-auto text-base text-accent hover:text-accent/80">
-                    <a href="https://www.hematology.org/" target="_blank" rel="noopener noreferrer">
-                      Visitar ASH <ExternalLink className="inline h-4 w-4 ml-1" />
-                    </a>
-                  </Button>
-                </div>
-                 <Alert>
-                   <Info className="h-4 w-4" />
-                   <AlertTitle className="font-headline">En Expansión</AlertTitle>
-                   <AlertDescription>
-                     Esta lista se expandirá con más recursos valiosos. ¡Si tienes sugerencias, háznoslo saber! (Funcionalidad de sugerencia próximamente).
-                   </AlertDescription>
-                 </Alert>
               </CardContent>
             </Card>
           </PageContainer>
@@ -1937,6 +1963,7 @@ export default function HomeApp() {
 
   return (
     <SidebarProvider defaultOpen>
+       <HotToaster position="top-center" reverseOrder={false} />
       <div className="flex min-h-screen bg-background">
         <Sidebar collapsible="icon" className="shadow-lg no-print">
           <SidebarHeader>
@@ -2029,11 +2056,7 @@ export default function HomeApp() {
                 fill="currentColor"
                 className="h-6 w-6 text-primary"
               >
-                <path
-                  fillRule="evenodd"
-                  d="M12.963 2.286a.75.75 0 00-1.071 0 26.226 26.226 0 00-5.858 6.854 27.838 27.838 0 00-3.32 9.426C2.25 21.015 4.885 24 8.25 24h7.5c3.365 0 6-2.985 5.513-5.434a27.838 27.838 0 00-3.32-9.426 26.226 26.226 0 00-5.858-6.854z"
-                  clipRule="evenodd"
-                />
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-1.13-1.24-1.86-2.81-2.11-4.49H16v-2h-5.01c.25-1.68.98-3.25 2.11-4.49.24-.27.39-.62.39-1.01C13.5 2.67 12.83 2 12 2z" />
               </svg>
               <h1 className="text-lg font-bold font-headline text-primary">HematoGO</h1>
             </div>

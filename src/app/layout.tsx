@@ -10,7 +10,7 @@ const isProd = process.env.NODE_ENV === 'production';
 
 export const metadata: Metadata = {
   title: 'HematoGO',
-  description: 'Guía interactiva para el estudio de la Hematología Clínica',
+  description: 'Compañero interactivo para el estudio de la Hematología Clínica',
   ...(isProd && { manifest: '/manifest.webmanifest' })
 };
 
