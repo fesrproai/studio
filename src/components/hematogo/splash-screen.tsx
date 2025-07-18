@@ -13,7 +13,7 @@ function SplashScreenLogo() {
           fill="currentColor"
           className="h-24 w-24 sm:h-32 sm:w-32 text-primary"
         >
-           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-1.13-1.24-1.86-2.81-2.11-4.49H16v-2h-5.01c.25-1.68.98-3.25 2.11-4.49.24-.27.39-.62.39-1.01C13.5 2.67 12.83 2 12 2z" />
+           <path d="M12,2C9.5,2,7,3,7,6c0,2.5,2.5,5,5,5s5-2.5,5-5C17,3,14.5,2,12,2z M12,13c-3.1,0-8,1.6-8,4.9V22h16v-4.1C20,14.6,15.1,13,12,13z" />
         </svg>
         <h1 className="text-4xl sm:text-5xl font-bold font-headline text-primary">HematoGO</h1>
        </div>

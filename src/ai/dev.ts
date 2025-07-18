@@ -3,3 +3,4 @@
 import './flows/hematology-search-flow';
 import './flows/image-generator-flow';
 import './flows/tutor-flow';
+import './flows/clinical-case-generator-flow';

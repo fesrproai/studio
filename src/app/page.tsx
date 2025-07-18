@@ -58,6 +58,7 @@ import { clinicalCasesData, type ClinicalCase, type CaseQuestion } from '@/conte
 import { hematologySearch } from '@/ai/flows/hematology-search-flow';
 import { generateImage } from '@/ai/flows/image-generator-flow';
 import { askTutor } from '@/ai/flows/tutor-flow';
+import { generateClinicalCase } from '@/ai/flows/clinical-case-generator-flow';
 
 type PageName = 
   | "inicio"
@@ -67,6 +68,7 @@ type PageName =
   | "flashcards"
   | "tutor"
   | "casos-clinicos"
+  | "generador-casos"
   | "detalle-caso"
   | "simuladores"
   | "simulador-toma-muestra"
@@ -76,7 +78,6 @@ type PageName =
   | "calculos"
   | "calculo-diferencial"
   | "calculo-indices"
-  | "recursos"
   | "banco-imagenes"
   | "ajustes";
 
@@ -143,7 +144,7 @@ function AppLogo() {
         fill="currentColor"
         className="h-9 w-9 text-primary"
       >
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-1.13-1.24-1.86-2.81-2.11-4.49H16v-2h-5.01c.25-1.68.98-3.25 2.11-4.49.24-.27.39-.62.39-1.01C13.5 2.67 12.83 2 12 2z" />
+        <path d="M12,2C9.5,2,7,3,7,6c0,2.5,2.5,5,5,5s5-2.5,5-5C17,3,14.5,2,12,2z M12,13c-3.1,0-8,1.6-8,4.9V22h16v-4.1C20,14.6,15.1,13,12,13z" />
       </svg>
       <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
     </div>
@@ -451,6 +452,10 @@ export default function HomeApp() {
     feedback: {},
   });
 
+  // AI Case Generator State
+  const [caseGeneratorPrompt, setCaseGeneratorPrompt] = useState("");
+  const [isGeneratingCase, setIsGeneratingCase] = useState(false);
+
   useEffect(() => {
     // Initialize and shuffle data on client mount
     setShuffledFlashcards(shuffleArray(glossaryTermsData));
@@ -755,10 +760,11 @@ export default function HomeApp() {
       const section = thematicSectionsData.find(s => s.id === detail.id);
       return section ? `${section.title}` : "Detalle de Tema";
     }
-     if (page === "detalle-caso" && detail?.id) {
-      const clinicalCase = clinicalCasesData.find(c => c.id === detail.id);
+     if (page === "detalle-caso" && detail?.data) {
+      const clinicalCase = detail.data as ClinicalCase;
       return clinicalCase ? `Caso: ${clinicalCase.caseTitle}` : "Detalle de Caso";
     }
+    if (page === "generador-casos") return "Generador de Casos Clínicos IA";
     if (page === "simulador-toma-muestra") return "Simulador: Toma de Muestra";
     if (page === "simulador-microhematocrito") return "Simulador: Microhematocrito";
     if (page === "simulador-hemograma") return "Simulador: Hemograma";
@@ -847,6 +853,24 @@ export default function HomeApp() {
       toast.error('Error al generar la imagen. Intenta de nuevo.', { id: toastId });
     } finally {
       setIsGeneratingImage(false);
+    }
+  };
+
+  const handleCaseGeneration = async () => {
+    if (!caseGeneratorPrompt.trim() || isGeneratingCase) return;
+
+    setIsGeneratingCase(true);
+    const toastId = toast.loading('Generando caso clínico con IA... Esto puede tardar un momento.');
+
+    try {
+      const generatedCase = await generateClinicalCase({ topic: caseGeneratorPrompt });
+      toast.success('¡Caso clínico generado con éxito!', { id: toastId });
+      navigateTo("detalle-caso", { id: generatedCase.id, data: generatedCase });
+    } catch (error) {
+      console.error("AI clinical case generation error:", error);
+      toast.error('Error al generar el caso clínico. Por favor, intenta de nuevo.', { id: toastId });
+    } finally {
+      setIsGeneratingCase(false);
     }
   };
 
@@ -1207,15 +1231,35 @@ export default function HomeApp() {
       case "casos-clinicos":
         return (
           <PageContainer title="Casos Clínicos de Estudio">
+             <div className="mb-8">
+                <Card 
+                  className="cursor-pointer transition-all duration-200 ease-in-out hover:shadow-xl hover:scale-[1.03] bg-gradient-to-br from-primary/80 to-accent/80 text-primary-foreground"
+                  onClick={() => navigateTo("generador-casos")}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && navigateTo("generador-casos")}
+                >
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-3 text-2xl font-headline">
+                      <WandSparkles className="h-8 w-8" />
+                      Generador de Casos Clínicos con IA
+                    </CardTitle>
+                    <CardDescription className="text-primary-foreground/90">
+                      Crea casos de estudio únicos y personalizados sobre cualquier tema de hematología para poner a prueba tus conocimientos.
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
+            </div>
+             <h2 className="text-2xl font-bold mb-4 text-primary font-headline">Casos Predefinidos</h2>
              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {clinicalCasesData.map((clinicalCase) => (
                   <Card 
                     key={clinicalCase.id} 
                     className="cursor-pointer transition-all duration-200 ease-in-out hover:shadow-xl hover:scale-[1.03] hover:border-accent/30 flex flex-col"
-                    onClick={() => navigateTo("detalle-caso", { id: clinicalCase.id })}
+                    onClick={() => navigateTo("detalle-caso", { id: clinicalCase.id, data: clinicalCase })}
                     role="button"
                     tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && navigateTo("detalle-caso", { id: clinicalCase.id })}
+                    onKeyDown={(e) => e.key === 'Enter' && navigateTo("detalle-caso", { id: clinicalCase.id, data: clinicalCase })}
                   >
                     <CardHeader className="pb-2">
                        <CardTitle className="text-xl font-headline text-primary">{clinicalCase.caseTitle}</CardTitle>
@@ -1235,8 +1279,53 @@ export default function HomeApp() {
             </div>
           </PageContainer>
         );
+      case "generador-casos":
+        return (
+          <PageContainer title="Generador de Casos Clínicos IA" onBack={() => navigateTo("casos-clinicos")}>
+            <Card className="shadow-lg max-w-2xl mx-auto">
+              <CardHeader>
+                <CardTitle className="text-3xl font-bold text-primary flex items-center">
+                  <WandSparkles className="text-4xl mr-3" /> Generador de Casos Clínicos
+                </CardTitle>
+                <CardDescription>
+                  Escribe un tema o diagnóstico hematológico y la IA generará un caso de estudio completo para que lo resuelvas.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="case-prompt" className="text-base">Tema del Caso Clínico</Label>
+                  <Input
+                    id="case-prompt"
+                    type="text"
+                    value={caseGeneratorPrompt}
+                    onChange={(e) => setCaseGeneratorPrompt(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleCaseGeneration()}
+                    placeholder="Ej: Anemia megaloblástica, leucemia mieloide crónica..."
+                    className="text-base"
+                    disabled={isGeneratingCase}
+                  />
+                  <p className="text-sm text-muted-foreground">Sé tan específico como quieras. Prueba "Policitemia Vera" o "Talasemia menor".</p>
+                </div>
+                
+                <Button onClick={handleCaseGeneration} disabled={isGeneratingCase || !caseGeneratorPrompt.trim()} className="w-full" size="lg">
+                  {isGeneratingCase ? <Sparkles className="mr-2 h-5 w-5 animate-spin" /> : <BrainCircuit className="mr-2 h-5 w-5" />}
+                  {isGeneratingCase ? "Generando Caso..." : "Generar Caso con IA"}
+                </Button>
+              </CardContent>
+              <CardFooter>
+                  <Alert variant="default" className="bg-accent/10 border-accent/30">
+                    <Info className="h-5 w-5 text-accent" />
+                    <AlertTitle className="font-headline text-accent">¿Cómo funciona?</AlertTitle>
+                    <AlertDescription className="text-accent/90">
+                      La IA creará una historia clínica, resultados de laboratorio, interpretación y preguntas de opción múltiple totalmente nuevos basados en el tema que proporciones.
+                    </AlertDescription>
+                  </Alert>
+              </CardFooter>
+            </Card>
+          </PageContainer>
+        );
       case "detalle-caso": {
-        const clinicalCase = clinicalCasesData.find(c => c.id === currentPageDetail?.id);
+        const clinicalCase = currentPageDetail?.data as ClinicalCase;
         if (clinicalCase) {
           return (
             <PageContainer title={`Caso: ${clinicalCase.caseTitle}`} onBack={() => navigateTo("casos-clinicos")} onPrint={() => window.print()}>
@@ -2010,7 +2099,7 @@ export default function HomeApp() {
                 <SidebarMenuItem key={item.id}>
                   <SidebarMenuButton
                     onClick={() => navigateTo(item.id as PageName)}
-                    isActive={currentPage === item.id || (currentPage === "detalle-tema" && item.id === "contenido-temas") || (currentPage.startsWith("simulador") && item.id === "simuladores") || (currentPage.startsWith("calculo") && item.id === "calculos") || (currentPage === "detalle-caso" && item.id === "casos-clinicos")}
+                    isActive={currentPage === item.id || (currentPage === "detalle-tema" && item.id === "contenido-temas") || (currentPage.startsWith("simulador") && item.id === "simuladores") || (currentPage.startsWith("calculo") && item.id === "calculos") || (currentPage.startsWith("generador") && item.id === "casos-clinicos") || (currentPage === "detalle-caso" && item.id === "casos-clinicos")}
                     tooltip={item.label}
                     aria-label={item.label}
                   >
@@ -2056,7 +2145,7 @@ export default function HomeApp() {
                 fill="currentColor"
                 className="h-6 w-6 text-primary"
               >
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-1.13-1.24-1.86-2.81-2.11-4.49H16v-2h-5.01c.25-1.68.98-3.25 2.11-4.49.24-.27.39-.62.39-1.01C13.5 2.67 12.83 2 12 2z" />
+                <path d="M12,2C9.5,2,7,3,7,6c0,2.5,2.5,5,5,5s5-2.5,5-5C17,3,14.5,2,12,2z M12,13c-3.1,0-8,1.6-8,4.9V22h16v-4.1C20,14.6,15.1,13,12,13z" />
               </svg>
               <h1 className="text-lg font-bold font-headline text-primary">HematoGO</h1>
             </div>
@@ -2067,3 +2156,4 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
+
