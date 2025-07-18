@@ -121,8 +121,11 @@ body {
   body {
     @apply bg-background text-foreground font-body;
   }
-  h1, h2, h3, h4, h5, h6, .font-headline {
-    @apply font-headline;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Belleza', sans-serif;
+  }
+  .font-headline {
+    font-family: 'Belleza', sans-serif;
   }
 }
 
