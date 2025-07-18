@@ -132,15 +132,16 @@ const thematicIcons: { [key: string]: React.ElementType } = {
 
 function AppLogo() {
   return (
-    <div className="flex items-center gap-2 px-2 py-3">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-10 w-10 text-primary">
-        <path fill="currentColor" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
-        <circle cx="32" cy="33" r="12" fill="#FFFFFF"/>
-        <circle cx="32" cy="33" r="7" fill="hsl(var(--primary) / 0.3)"/>
+    <div className="flex items-center gap-2 px-3 py-3">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="h-9 w-9 text-primary"
+      >
+        <path d="M12.25,2.007c-2.333,2.625-4.25,5.292-5.417,7.875C4.75,15.125,4.75,18.5,8,22h8c3.25-3.5,3.25-6.875,1.167-12.125C15.833,6.583,13.75,3.75,12.25,2.007Z" />
       </svg>
-      <div className="flex flex-col">
-        <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
-      </div>
+      <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
     </div>
   );
 }
@@ -1573,7 +1574,7 @@ export default function HomeApp() {
                     </AlertDescription>
                   </Alert>
                 )}
-              </CardFooter>
+              </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                 <Button onClick={resetHemogramSimulator} variant="secondary">
                   <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
@@ -2018,10 +2019,13 @@ export default function HomeApp() {
           <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 md:hidden no-print sidebar-header-mobile">
             <SidebarTrigger className="sm:hidden" />
             <div className="flex items-center gap-2">
-               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-6 w-6 text-primary">
-                <path fill="currentColor" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
-                <circle cx="32" cy="33" r="12" fill="#FFFFFF"/>
-                <circle cx="32" cy="33" r="7" fill="hsl(var(--primary) / 0.3)"/>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-6 w-6 text-primary"
+              >
+                <path d="M12.25,2.007c-2.333,2.625-4.25,5.292-5.417,7.875C4.75,15.125,4.75,18.5,8,22h8c3.25-3.5,3.25-6.875,1.167-12.125C15.833,6.583,13.75,3.75,12.25,2.007Z" />
               </svg>
               <h1 className="text-lg font-bold font-headline text-primary">HematoGO</h1>
             </div>
@@ -2032,3 +2036,5 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
+
+    

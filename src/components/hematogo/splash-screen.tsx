@@ -3,16 +3,24 @@
 
 import { useEffect, useState } from 'react';
 
-// Using an inline SVG for the logo, similar to AppLogo in page.tsx
 function SplashScreenLogo() {
   return (
     <div className="flex flex-col items-center justify-center">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="h-24 w-24 sm:h-32 sm:w-32 text-primary">
-        <path fill="currentColor" d="M32,7A25,25 0 0,0 7,32C7,45.8 19.575,59.65 32,59.65C44.425,59.65 57,45.8 57,32A25,25 0 0,0 32,7Z"/>
-        <circle cx="32" cy="33" r="12" fill="#FFFFFF"/>
-        <circle cx="32" cy="33" r="7" fill="#4A4A4A" fillOpacity="0.3"/>
-      </svg>
-      <h1 className="text-4xl sm:text-5xl font-bold font-headline text-primary mt-3">HematoGO</h1>
+       <div className="flex items-center gap-2">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="h-24 w-24 sm:h-32 sm:w-32 text-primary"
+        >
+          <path
+            fillRule="evenodd"
+            d="M12.963 2.286a.75.75 0 00-1.071 0 26.226 26.226 0 00-5.858 6.854 27.838 27.838 0 00-3.32 9.426C2.25 21.015 4.885 24 8.25 24h7.5c3.365 0 6-2.985 5.513-5.434a27.838 27.838 0 00-3.32-9.426 26.226 26.226 0 00-5.858-6.854z"
+            clipRule="evenodd"
+          />
+        </svg>
+        <h1 className="text-4xl sm:text-5xl font-bold font-headline text-primary mt-3">HematoGO</h1>
+       </div>
     </div>
   );
 }
