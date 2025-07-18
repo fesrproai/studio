@@ -48,7 +48,7 @@ import ReactMarkdown from 'react-markdown';
 
 
 import { 
-  Home, BookOpenText, BookMarked, MessageCircle, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles, Search, BookHeart, Image as ImageIcon
+  Home, BookOpenText, BookMarked, MessageCircle, FlaskConical, Microscope, Syringe, TestTube, BarChart3, AlertCircle, FileText, Settings, User, LogOut, LifeBuoy, Users, Dna, ShieldCheck, AlertTriangle, Biohazard, Droplet, TestTubeDiagonal, ThermometerSnowflake, ListChecks, Cog, BellRing, BrainCircuit, PlaySquare, CheckCircle, Info, MoveRight, RotateCcw, Lightbulb, Sparkles, Filter, Layers, Beaker, Calculator, ScanSearch, AlignVerticalSpaceAround, UsersRound, LogIn, ExternalLink, ChevronRight, CircuitBoard, Gauge, Undo2, Target, Link as LinkIcon, HelpCircle, FileQuestion, BookCopy, Shuffle, History, ArrowLeft, Printer, WandSparkles, Search, BookHeart, Image as ImageIcon, Volume2, Hourglass
 } from 'lucide-react';
 
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
@@ -59,6 +59,7 @@ import { hematologySearch } from '@/ai/flows/hematology-search-flow';
 import { generateImage } from '@/ai/flows/image-generator-flow';
 import { askTutor } from '@/ai/flows/tutor-flow';
 import { generateClinicalCase } from '@/ai/flows/clinical-case-generator-flow';
+import { generateCaseAudio } from '@/ai/flows/audio-generator-flow';
 
 type PageName = 
   | "inicio"
@@ -138,14 +139,16 @@ const thematicIcons: { [key: string]: React.ElementType } = {
 function AppLogo() {
   return (
     <div className="flex items-center gap-2 px-3 py-3">
-       <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className="h-9 w-9 text-primary"
-      >
-        <path d="M12,2C9.5,2,7,3,7,6c0,2.5,2.5,5,5,5s5-2.5,5-5C17,3,14.5,2,12,2z M12,13c-3.1,0-8,1.6-8,4.9V22h16v-4.1C20,14.6,15.1,13,12,13z" />
-      </svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="h-9 w-9 text-primary"
+        >
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-5z"
+                transform="scale(1.2) translate(-2, -2)" />
+          <path d="M12,4c-3.14,1.84-5,5.2-5,9.19C7,17.18,9.82,20,12,20s5-2.82,5-6.81C17,9.2,15.14,5.84,12,4z" opacity="0.6"/>
+        </svg>
       <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
     </div>
   );
@@ -455,6 +458,10 @@ export default function HomeApp() {
   // AI Case Generator State
   const [caseGeneratorPrompt, setCaseGeneratorPrompt] = useState("");
   const [isGeneratingCase, setIsGeneratingCase] = useState(false);
+
+  // Case Audio State
+  const [caseAudioUrl, setCaseAudioUrl] = useState<string | null>(null);
+  const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
 
   useEffect(() => {
     // Initialize and shuffle data on client mount
@@ -790,6 +797,7 @@ export default function HomeApp() {
     }
     if (page === 'detalle-caso') {
       resetCaseQuiz();
+      setCaseAudioUrl(null); // Reset audio URL on new case navigation
     }
     
     setGlossarySearchTerm(""); 
@@ -873,6 +881,22 @@ export default function HomeApp() {
       setIsGeneratingCase(false);
     }
   };
+
+  const handleAudioGeneration = useCallback(async (clinicalCase: ClinicalCase) => {
+    if (!clinicalCase || isGeneratingAudio) return;
+
+    setIsGeneratingAudio(true);
+    setCaseAudioUrl(null);
+    try {
+      const result = await generateCaseAudio(clinicalCase);
+      setCaseAudioUrl(result.audioUri);
+    } catch (error) {
+      console.error("AI audio generation error:", error);
+      toast.error('Error al generar el audio del caso.');
+    } finally {
+      setIsGeneratingAudio(false);
+    }
+  }, [isGeneratingAudio]);
 
 
   const renderContent = () => {
@@ -1326,13 +1350,33 @@ export default function HomeApp() {
         );
       case "detalle-caso": {
         const clinicalCase = currentPageDetail?.data as ClinicalCase;
+        
+        useEffect(() => {
+          if (clinicalCase) {
+            handleAudioGeneration(clinicalCase);
+          }
+        }, [clinicalCase?.id]); // Re-generate audio if case ID changes
+
         if (clinicalCase) {
           return (
             <PageContainer title={`Caso: ${clinicalCase.caseTitle}`} onBack={() => navigateTo("casos-clinicos")} onPrint={() => window.print()}>
                <div className="space-y-6">
                   <Card>
-                    <CardHeader>
+                    <CardHeader className="flex flex-row justify-between items-center">
                       <CardTitle className="text-xl font-headline text-primary flex items-center gap-2"><History className="h-6 w-6"/> Historia Clínica</CardTitle>
+                       <div className="flex items-center gap-2">
+                        {isGeneratingAudio && (
+                          <div className="flex items-center gap-2 text-muted-foreground text-sm">
+                            <Hourglass className="h-4 w-4 animate-spin" />
+                            <span>Generando audio...</span>
+                          </div>
+                        )}
+                        {caseAudioUrl && !isGeneratingAudio && (
+                          <audio controls src={caseAudioUrl} className="h-8">
+                            Tu navegador no soporta el elemento de audio.
+                          </audio>
+                        )}
+                      </div>
                     </CardHeader>
                     <CardContent>
                       <p className="text-base leading-relaxed whitespace-pre-line">{clinicalCase.clinicalHistory}</p>
@@ -2145,7 +2189,9 @@ export default function HomeApp() {
                 fill="currentColor"
                 className="h-6 w-6 text-primary"
               >
-                <path d="M12,2C9.5,2,7,3,7,6c0,2.5,2.5,5,5,5s5-2.5,5-5C17,3,14.5,2,12,2z M12,13c-3.1,0-8,1.6-8,4.9V22h16v-4.1C20,14.6,15.1,13,12,13z" />
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-5z"
+                      transform="scale(1.2) translate(-2, -2)" />
+                <path d="M12,4c-3.14,1.84-5,5.2-5,9.19C7,17.18,9.82,20,12,20s5-2.82,5-6.81C17,9.2,15.14,5.84,12,4z" opacity="0.6"/>
               </svg>
               <h1 className="text-lg font-bold font-headline text-primary">HematoGO</h1>
             </div>
@@ -2156,4 +2202,3 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
-

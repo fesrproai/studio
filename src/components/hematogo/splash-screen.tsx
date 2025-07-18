@@ -7,14 +7,16 @@ function SplashScreenLogo() {
   return (
     <div className="flex flex-col items-center justify-center">
        <div className="flex items-center gap-3">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className="h-24 w-24 sm:h-32 sm:w-32 text-primary"
-        >
-           <path d="M12,2C9.5,2,7,3,7,6c0,2.5,2.5,5,5,5s5-2.5,5-5C17,3,14.5,2,12,2z M12,13c-3.1,0-8,1.6-8,4.9V22h16v-4.1C20,14.6,15.1,13,12,13z" />
-        </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-24 w-24 sm:h-32 sm:w-32 text-primary"
+          >
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-5z"
+                  transform="scale(1.2) translate(-2, -2)" />
+            <path d="M12,4c-3.14,1.84-5,5.2-5,9.19C7,17.18,9.82,20,12,20s5-2.82,5-6.81C17,9.2,15.14,5.84,12,4z" opacity="0.6"/>
+          </svg>
         <h1 className="text-4xl sm:text-5xl font-bold font-headline text-primary">HematoGO</h1>
        </div>
     </div>
