@@ -25,7 +25,6 @@ const lookUpGlossaryTerm = ai.defineTool(
     outputSchema: z.string(),
   },
   async (input) => {
-    console.log(`[Tool Call] Looking up glossary term: ${input.term}`);
     const searchTerm = input.term.toLowerCase();
     const foundTerm = glossaryTermsData.find(
       (item) => item.term.toLowerCase() === searchTerm
