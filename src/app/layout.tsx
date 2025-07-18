@@ -6,10 +6,12 @@ import { AuthProvider } from '@/contexts/auth-context';
 import { FontSizeProvider } from '@/contexts/font-size-context'; // Added
 import { Toaster } from "@/components/ui/toaster";
 
+const isProd = process.env.NODE_ENV === 'production';
+
 export const metadata: Metadata = {
   title: 'HematoGO: Guía de Hematología',
   description: 'Guía interactiva para el estudio de la Hematología Clínica',
-  manifest: '/manifest.json'
+  ...(isProd && { manifest: '/manifest.json' })
 };
 
 export default function RootLayout({
