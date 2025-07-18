@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/toaster";
 export const metadata: Metadata = {
   title: 'HematoGO: Guía de Hematología',
   description: 'Guía interactiva para el estudio de la Hematología Clínica',
+  manifest: '/manifest.json'
 };
 
 export default function RootLayout({
