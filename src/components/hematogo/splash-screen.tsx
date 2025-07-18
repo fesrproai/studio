@@ -13,7 +13,6 @@ function SplashScreenLogo() {
         <circle cx="32" cy="33" r="7" fill="#4A4A4A" fillOpacity="0.3"/>
       </svg>
       <h1 className="text-4xl sm:text-5xl font-bold font-headline text-primary mt-3">HematoGO</h1>
-      <p className="text-lg sm:text-xl text-muted-foreground mt-1">Guía de Hematología</p>
     </div>
   );
 }

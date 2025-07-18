@@ -9,7 +9,7 @@ import { Toaster } from "@/components/ui/toaster";
 const isProd = process.env.NODE_ENV === 'production';
 
 export const metadata: Metadata = {
-  title: 'HematoGO: Guía de Hematología',
+  title: 'HematoGO',
   description: 'Guía interactiva para el estudio de la Hematología Clínica',
   ...(isProd && { manifest: '/manifest.webmanifest' })
 };

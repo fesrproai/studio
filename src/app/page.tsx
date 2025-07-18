@@ -140,7 +140,6 @@ function AppLogo() {
       </svg>
       <div className="flex flex-col">
         <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
-        <p className="text-xs text-muted-foreground">Guía de Hematología</p>
       </div>
     </div>
   );
@@ -1574,7 +1573,7 @@ export default function HomeApp() {
                     </AlertDescription>
                   </Alert>
                 )}
-              </CardContent>
+              </CardFooter>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                 <Button onClick={resetHemogramSimulator} variant="secondary">
                   <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
