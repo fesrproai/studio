@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 function SplashScreenLogo() {
   return (
     <div className="flex flex-col items-center justify-center">
-       <div className="flex items-center gap-2">
+       <div className="flex items-center gap-3">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -19,7 +19,7 @@ function SplashScreenLogo() {
             clipRule="evenodd"
           />
         </svg>
-        <h1 className="text-4xl sm:text-5xl font-bold font-headline text-primary mt-3">HematoGO</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold font-headline text-primary">HematoGO</h1>
        </div>
     </div>
   );

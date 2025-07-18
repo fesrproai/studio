@@ -133,13 +133,17 @@ const thematicIcons: { [key: string]: React.ElementType } = {
 function AppLogo() {
   return (
     <div className="flex items-center gap-2 px-3 py-3">
-      <svg
+       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
         fill="currentColor"
         className="h-9 w-9 text-primary"
       >
-        <path d="M12.25,2.007c-2.333,2.625-4.25,5.292-5.417,7.875C4.75,15.125,4.75,18.5,8,22h8c3.25-3.5,3.25-6.875,1.167-12.125C15.833,6.583,13.75,3.75,12.25,2.007Z" />
+        <path
+          fillRule="evenodd"
+          d="M12.963 2.286a.75.75 0 00-1.071 0 26.226 26.226 0 00-5.858 6.854 27.838 27.838 0 00-3.32 9.426C2.25 21.015 4.885 24 8.25 24h7.5c3.365 0 6-2.985 5.513-5.434a27.838 27.838 0 00-3.32-9.426 26.226 26.226 0 00-5.858-6.854z"
+          clipRule="evenodd"
+        />
       </svg>
       <h1 className="text-xl font-bold font-headline text-primary">HematoGO</h1>
     </div>
@@ -2019,13 +2023,17 @@ export default function HomeApp() {
           <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 md:hidden no-print sidebar-header-mobile">
             <SidebarTrigger className="sm:hidden" />
             <div className="flex items-center gap-2">
-              <svg
+               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 className="h-6 w-6 text-primary"
               >
-                <path d="M12.25,2.007c-2.333,2.625-4.25,5.292-5.417,7.875C4.75,15.125,4.75,18.5,8,22h8c3.25-3.5,3.25-6.875,1.167-12.125C15.833,6.583,13.75,3.75,12.25,2.007Z" />
+                <path
+                  fillRule="evenodd"
+                  d="M12.963 2.286a.75.75 0 00-1.071 0 26.226 26.226 0 00-5.858 6.854 27.838 27.838 0 00-3.32 9.426C2.25 21.015 4.885 24 8.25 24h7.5c3.365 0 6-2.985 5.513-5.434a27.838 27.838 0 00-3.32-9.426 26.226 26.226 0 00-5.858-6.854z"
+                  clipRule="evenodd"
+                />
               </svg>
               <h1 className="text-lg font-bold font-headline text-primary">HematoGO</h1>
             </div>
@@ -2036,5 +2044,3 @@ export default function HomeApp() {
     </SidebarProvider>
   );
 }
-
-    
