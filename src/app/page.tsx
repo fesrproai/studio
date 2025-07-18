@@ -52,7 +52,7 @@ import {
 import { thematicSectionsData, type ThematicSection } from '@/content/thematic-sections';
 import { glossaryTermsData, type GlossaryTerm } from '@/content/glossary-terms';
 import { quizQuestionsData, type QuizQuestion } from '@/content/quiz-questions';
-import { clinicalCasesData, type ClinicalCase } from '@/content/clinical-cases';
+import { clinicalCasesData, type ClinicalCase, type CaseQuestion } from '@/content/clinical-cases';
 import { hematologySearch } from '@/ai/flows/hematology-search-flow';
 import { askTutor } from '@/ai/flows/tutor-flow';
 
@@ -84,6 +84,11 @@ interface CurrentPageDetail {
 interface ChatMessage {
   role: 'user' | 'model';
   content: string;
+}
+
+interface CaseQuizState {
+  selectedAnswers: { [questionId: string]: string };
+  feedback: { [questionId: string]: { isCorrect: boolean; checked: boolean } };
 }
 
 
@@ -429,6 +434,12 @@ export default function HomeApp() {
   const [tutorQuery, setTutorQuery] = useState("");
   const [isTutorThinking, setIsTutorThinking] = useState(false);
   const chatContainerRef = React.useRef<HTMLDivElement>(null);
+  
+  // Clinical Case Quiz State
+  const [caseQuizState, setCaseQuizState] = useState<CaseQuizState>({
+    selectedAnswers: {},
+    feedback: {},
+  });
 
   useEffect(() => {
     // Initialize and shuffle data on client mount
@@ -649,6 +660,47 @@ export default function HomeApp() {
       setIsQuizFinished(true);
     }
   }, [currentQuizQuestionIndex, quizQuestions.length]);
+  
+  // --- Clinical Case Quiz Handlers ---
+  const handleCaseQuizAnswerChange = (questionId: string, selectedOption: string) => {
+    setCaseQuizState(prevState => ({
+      ...prevState,
+      selectedAnswers: {
+        ...prevState.selectedAnswers,
+        [questionId]: selectedOption,
+      },
+      // Reset feedback when a new option is selected
+      feedback: {
+        ...prevState.feedback,
+        [questionId]: { isCorrect: false, checked: false },
+      }
+    }));
+  };
+
+  const handleCheckCaseQuizAnswer = (question: CaseQuestion) => {
+    const selectedAnswer = caseQuizState.selectedAnswers[question.id];
+    if (!selectedAnswer) {
+      toast({
+        variant: "destructive",
+        title: "Sin respuesta",
+        description: "Por favor, selecciona una opción.",
+      });
+      return;
+    }
+    
+    const isCorrect = selectedAnswer === question.correctAnswer;
+    setCaseQuizState(prevState => ({
+      ...prevState,
+      feedback: {
+        ...prevState.feedback,
+        [question.id]: { isCorrect, checked: true },
+      },
+    }));
+  };
+  
+  const resetCaseQuiz = () => {
+    setCaseQuizState({ selectedAnswers: {}, feedback: {} });
+  };
 
 
   const handleSignInWithGoogle = async () => {
@@ -719,6 +771,9 @@ export default function HomeApp() {
     }
     if (page === 'simulador-frotis') {
       handleShuffleFrotisCells();
+    }
+    if (page === 'detalle-caso') {
+      resetCaseQuiz();
     }
     
     setGlossarySearchTerm(""); 
@@ -1206,6 +1261,58 @@ export default function HomeApp() {
                       <p className="text-base leading-relaxed whitespace-pre-line">{clinicalCase.diagnosticInterpretation}</p>
                     </CardContent>
                   </Card>
+                  
+                   <Card>
+                    <CardHeader>
+                      <CardTitle className="text-xl font-headline text-primary flex items-center gap-2"><FileQuestion className="h-6 w-6"/> Comprueba tu Conocimiento</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                      {clinicalCase.questions.map((q, index) => {
+                        const feedback = caseQuizState.feedback[q.id];
+                        const selectedAnswer = caseQuizState.selectedAnswers[q.id];
+                        return (
+                          <div key={q.id} className="p-4 border rounded-lg space-y-4">
+                            <p className="font-semibold text-base">{index + 1}. {q.question}</p>
+                            <RadioGroup
+                              value={selectedAnswer || ''}
+                              onValueChange={(val) => handleCaseQuizAnswerChange(q.id, val)}
+                              disabled={feedback?.checked}
+                              className="space-y-2"
+                            >
+                              {q.options.map(opt => (
+                                <Label
+                                  key={opt}
+                                  htmlFor={`${q.id}-${opt}`}
+                                  className={`flex items-center space-x-3 p-3 border rounded-md cursor-pointer transition-colors ${
+                                    feedback?.checked && opt === q.correctAnswer ? 'border-green-500 bg-green-500/10' :
+                                    feedback?.checked && opt === selectedAnswer && !feedback?.isCorrect ? 'border-red-500 bg-red-500/10' :
+                                    'hover:bg-muted/50'
+                                  }`}
+                                >
+                                  <RadioGroupItem value={opt} id={`${q.id}-${opt}`} />
+                                  <span>{opt}</span>
+                                </Label>
+                              ))}
+                            </RadioGroup>
+                            
+                            {!feedback?.checked && (
+                              <Button onClick={() => handleCheckCaseQuizAnswer(q)} disabled={!selectedAnswer}>
+                                <CheckCircle className="mr-2 h-4 w-4"/> Verificar Respuesta
+                              </Button>
+                            )}
+
+                            {feedback?.checked && (
+                              <Alert variant={feedback.isCorrect ? 'default' : 'destructive'} className={feedback.isCorrect ? 'bg-green-500/10 border-green-500/30' : 'bg-red-500/10 border-red-500/30'}>
+                                {feedback.isCorrect ? <CheckCircle className="h-5 w-5 text-green-600"/> : <AlertTriangle className="h-5 w-5 text-red-600"/>}
+                                <AlertTitle className="font-bold">{feedback.isCorrect ? "¡Correcto!" : "Incorrecto"}</AlertTitle>
+                                <AlertDescription>{q.explanation}</AlertDescription>
+                              </Alert>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </CardContent>
+                  </Card>
                 </div>
             </PageContainer>
           );
@@ -1473,7 +1580,7 @@ export default function HomeApp() {
                     </AlertDescription>
                   </Alert>
                 )}
-              </CardContent>
+              </CardFooter>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                 <Button onClick={resetHemogramSimulator} variant="secondary">
                   <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
@@ -1828,6 +1935,9 @@ export default function HomeApp() {
     if (pageId === "flashcards") {
       handleShuffleFlashcards();
       handleRestartQuiz();
+    }
+    if (pageId === "detalle-caso") {
+      resetCaseQuiz();
     }
   }, [currentPage, handleShuffleFlashcards, resetPhlebotomySimulator, resetMicrohematocritSimulator, resetHemogramSimulator, resetFrotisSimulator, handleRestartQuiz]); 
 
