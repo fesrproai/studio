@@ -20,12 +20,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // This effect runs only on the client
     const storedTheme = localStorage.getItem("hematogo-theme") as Theme | null;
-    const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    
     if (storedTheme) {
       setThemeState(storedTheme);
     } else {
-      setThemeState(preferredTheme);
+      setThemeState('light'); // Always default to light if no theme is stored
     }
   }, []);
 
