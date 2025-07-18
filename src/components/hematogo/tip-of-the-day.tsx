@@ -24,15 +24,18 @@ export function TipOfTheDay() {
 
   useEffect(() => {
     // This ensures Math.random runs only on the client after hydration
+    // to prevent hydration mismatch errors.
     const randomIndex = Math.floor(Math.random() * hematologyTips.length);
     setTip(hematologyTips[randomIndex]);
-    // Start animation after a short delay to ensure it's visible
+
+    // Start animation after a short delay to ensure it's visible on first render
     const timer = setTimeout(() => setIsVisible(true), 100);
     return () => clearTimeout(timer);
   }, []); // Empty dependency array ensures this runs once on mount (client-side)
 
   if (!tip) {
-    // Optionally return a skeleton or null while loading the tip
+    // Return a skeleton or null while waiting for the client-side effect to run.
+    // This prevents rendering anything on the server for this component.
     return null; 
   }
 

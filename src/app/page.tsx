@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
@@ -925,7 +924,7 @@ export default function HomeApp() {
             </div>
           </PageContainer>
         );
-      case "detalle-tema":
+      case "detalle-tema": {
         const section = thematicSectionsData.find(s => s.id === currentPageDetail?.id);
         if (section) {
           return (
@@ -935,7 +934,7 @@ export default function HomeApp() {
           );
         }
         return <PageContainer title="Error"><p>Sección no encontrada.</p></PageContainer>;
-      
+      }
       case "glosario":
         return (
           <PageContainer title="Glosario de Términos">
@@ -975,8 +974,7 @@ export default function HomeApp() {
             )}
           </PageContainer>
         );
-      
-      case "flashcards":
+      case "flashcards": {
         const currentFlashcard = shuffledFlashcards[currentFlashcardIndex];
         const currentQuizQuestion = quizQuestions[currentQuizQuestionIndex];
         const quizProgress = isQuizFinished ? 100 : (currentQuizQuestionIndex / quizQuestions.length) * 100;
@@ -1099,7 +1097,7 @@ export default function HomeApp() {
             </Tabs>
           </PageContainer>
         );
-
+      }
       case "tutor":
         return (
           <PageContainer title="Tutor IA HematoBot">
@@ -1176,7 +1174,6 @@ export default function HomeApp() {
             </div>
           </PageContainer>
         );
-
       case "casos-clinicos":
         return (
           <PageContainer title="Casos Clínicos de Estudio">
@@ -1208,8 +1205,7 @@ export default function HomeApp() {
             </div>
           </PageContainer>
         );
-
-      case "detalle-caso":
+      case "detalle-caso": {
         const clinicalCase = clinicalCasesData.find(c => c.id === currentPageDetail?.id);
         if (clinicalCase) {
           return (
@@ -1319,21 +1315,20 @@ export default function HomeApp() {
           );
         }
         return <PageContainer title="Error"><p>Caso clínico no encontrado.</p></PageContainer>;
-
+      }
       case "simuladores":
-        const simulators = [
-          { id: "toma-muestra", title: "Toma de Muestra (Venosa/Capilar)", description: "Procedimiento paso a paso.", page: "simulador-toma-muestra" as PageName, icon: Syringe },
-          { id: "microhematocrito", title: "Lectura de Microhematocrito", description: "Interpretación visual.", page: "simulador-microhematocrito" as PageName, icon: TestTube },
-          { id: "hemograma", title: "Interpretación de Hemograma", description: "Análisis básico de parámetros.", page: "simulador-hemograma" as PageName, icon: BarChart3 },
-          { id: "frotis", title: "Identificación de Células en Frotis", description: "Observa y reconoce células sanguíneas.", page: "simulador-frotis" as PageName, icon: Microscope },
-        ];
         return (
           <PageContainer title="Simuladores Interactivos">
             <p className="mb-6 text-muted-foreground">
               Pon a prueba tus conocimientos con estos simuladores diseñados para reforzar tu aprendizaje en técnicas y conceptos clave de hematología.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {simulators.map(sim => {
+              {[
+                { id: "toma-muestra", title: "Toma de Muestra (Venosa/Capilar)", description: "Procedimiento paso a paso.", page: "simulador-toma-muestra" as PageName, icon: Syringe },
+                { id: "microhematocrito", title: "Lectura de Microhematocrito", description: "Interpretación visual.", page: "simulador-microhematocrito" as PageName, icon: TestTube },
+                { id: "hemograma", title: "Interpretación de Hemograma", description: "Análisis básico de parámetros.", page: "simulador-hemograma" as PageName, icon: BarChart3 },
+                { id: "frotis", title: "Identificación de Células en Frotis", description: "Observa y reconoce células sanguíneas.", page: "simulador-frotis" as PageName, icon: Microscope },
+              ].map(sim => {
                 const SimIcon = sim.icon;
                 return (
                  <Card 
@@ -1366,9 +1361,8 @@ export default function HomeApp() {
             </div>
           </PageContainer>
         );
-      
       case "simulador-toma-muestra":
-         return (
+        return (
           <PageContainer title="Simulador: Toma de Muestra Venosa" onBack={() => navigateTo("simuladores")}>
             <Card className="shadow-lg">
               <CardHeader>
@@ -1431,9 +1425,8 @@ export default function HomeApp() {
             </Card>
           </PageContainer>
         );
-
       case "simulador-microhematocrito":
-         return (
+        return (
           <PageContainer title="Simulador: Lectura de Microhematocrito" onBack={() => navigateTo("simuladores")}>
             <Card className="shadow-lg">
               <CardHeader>
@@ -1503,9 +1496,8 @@ export default function HomeApp() {
             </Card>
           </PageContainer>
         );
-
       case "simulador-hemograma":
-         return (
+        return (
           <PageContainer title="Simulador: Interpretación Básica de Hemograma" onBack={() => navigateTo("simuladores")}>
             <Card className="shadow-lg">
               <CardHeader>
@@ -1581,7 +1573,7 @@ export default function HomeApp() {
                     </AlertDescription>
                   </Alert>
                 )}
-              </CardFooter>
+              </CardContent>
               <CardFooter className="flex-col sm:flex-row gap-2 justify-between">
                 <Button onClick={resetHemogramSimulator} variant="secondary">
                   <RotateCcw className="mr-2 h-4 w-4" /> Reiniciar
@@ -1598,8 +1590,7 @@ export default function HomeApp() {
             </Card>
           </PageContainer>
         );
-      
-      case "simulador-frotis":
+      case "simulador-frotis": {
         const currentCell = shuffledFrotisCells[currentFrotisCellIndex];
         if (!currentCell) {
           return <PageContainer title="Cargando Simulador..."><p>Preparando las células...</p></PageContainer>
@@ -1689,19 +1680,18 @@ export default function HomeApp() {
             </Card>
           </PageContainer>
         );
-      
+      }
       case "calculos":
-        const calculationTools = [
-          { id: "diferencial", title: "Contador Diferencial", description: "Piano de conteo para fórmula leucocitaria.", page: "calculo-diferencial" as PageName, icon: Users },
-          { id: "indices", title: "Índices Eritrocitarios", description: "Calcula VCM, HCM y CHCM.", page: "calculo-indices" as PageName, icon: Calculator },
-        ];
         return (
           <PageContainer title="Herramientas de Cálculo Hematológico">
              <p className="mb-6 text-muted-foreground">
               Selecciona una herramienta para realizar cálculos hematológicos comunes de forma interactiva.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {calculationTools.map(tool => {
+              {[
+                { id: "diferencial", title: "Contador Diferencial", description: "Piano de conteo para fórmula leucocitaria.", page: "calculo-diferencial" as PageName, icon: Users },
+                { id: "indices", title: "Índices Eritrocitarios", description: "Calcula VCM, HCM y CHCM.", page: "calculo-indices" as PageName, icon: Calculator },
+              ].map(tool => {
                 const ToolIcon = tool.icon;
                 return (
                  <Card 
@@ -1741,21 +1731,18 @@ export default function HomeApp() {
              </Alert>
           </PageContainer>
         );
-        
       case "calculo-diferencial":
         return (
           <PageContainer title="Contador Diferencial" onBack={() => navigateTo("calculos")}>
             <DifferentialCounter />
           </PageContainer>
         );
-
       case "calculo-indices":
         return (
           <PageContainer title="Calculadora de Índices Eritrocitarios" onBack={() => navigateTo("calculos")}>
             <ErythrocyteIndicesCalculator />
           </PageContainer>
         );
-        
       case "recursos":
         return (
           <PageContainer title="Recursos Externos">
@@ -1807,7 +1794,6 @@ export default function HomeApp() {
             </Card>
           </PageContainer>
         );
-
       case "ajustes":
         return (
           <PageContainer title="Ajustes">
@@ -1884,8 +1870,6 @@ export default function HomeApp() {
             </div>
           </PageContainer>
         );
-
-
       default:
         return (
           <PageContainer title="Página no encontrada">
